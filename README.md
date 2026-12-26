@@ -2,7 +2,7 @@
 
 **VINYL DIG — DISCOVER KYOTO**
 
-京都市内のレコードショップを発見するための、モバイルファーストなインタラクティブマップです。
+京都市内（11区限定）のレコードショップを発見するための、モバイルファーストなインタラクティブマップです。京都市外の店舗は掲載対象外です。
 
 ## 現在の実装
 - MapLibre GL JS と OpenFreeMap の地図表示
@@ -23,3 +23,7 @@ GitHub Pagesで公開します。公開URL: https://vinyldigstore-sketch.github.
 
 ## Deployment
 GitHub Pages is configured to be enabled automatically by the deployment workflow.
+
+
+## 対象エリア
+京都市11区（北区・上京区・左京区・中京区・東山区・下京区・南区・右京区・伏見区・山科区・西京区）。宇治市・向日市・長岡京市など京都市外は対象外です。
