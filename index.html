@@ -162,7 +162,7 @@ const shops=[
 {id:'pocoapoco',name:'pocoapoco',area:'中京区・御幸町三条',genres:['JAZZ','SOUL','ROCK','LATIN'],lat:35.0065,lng:135.7654,address:'〒604-8076 京都市中京区御幸町通三条下る海老屋町323-3 エギュー・ド・ブランシェ1階 T2F（御幸町通り沿い）',hours:'12:00–18:30／催事出店等で不定休',phone:'075-212-8021',url:'https://pocoapocokyoto.com/',source:'公式サイト'}
 
 ];
-const googleMapVerifiedPins=new Set(['hachi','meditations','jeugia','banana','parallax','hitozoku','happy-jack','toradra']);
+const googleMapVerifiedPins=new Set(['sirpass','tower-vinyl','jet-set','vivrant','plastic-soul','toradra','art-rock','banana','workshop','hachi','meditations','face-records','jeugia','parallax','100000t','joes-garage','happy-jack','super-milk','tt-record','davada','hitozoku','prototype-records','sixth-garden','pocoapoco']);
 shops.forEach(s=>{s.mapVerified=googleMapVerifiedPins.has(s.id)});
 let selected='ALL',miniature=false;
 const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/dark',center:[135.765,35.005],zoom:13.4,minZoom:12.8,maxZoom:18.5,maxBounds:[[135.735,34.985],[135.79,35.03]],renderWorldCopies:false,pitch:0,bearing:0,antialias:true,attributionControl:true});
@@ -180,7 +180,7 @@ map.on('load',()=>{
  map.addLayer({id:'shop-halo',type:'circle',source:'shops',filter:['!',['has','point_count']],paint:{'circle-radius':11,'circle-color':'#d5bb7b','circle-opacity':.24}});renderShops();
 });
 function drawFilters(){const el=document.getElementById('filters');el.innerHTML='';genres.forEach(g=>{const b=document.createElement('button');b.className='chip'+(selected===g?' active':'');b.textContent=g;b.onclick=()=>{selected=g;drawFilters();renderShops()};el.appendChild(b)})}
-function renderShops(){const q=document.getElementById('q').value.trim().toLowerCase();const list=shops.filter(s=>(selected==='ALL'||s.genres.includes(selected))&&(!q||(s.name+' '+s.area+' '+s.address).toLowerCase().includes(q)));const mapList=list.filter(s=>s.mapVerified);const features=mapList.map(s=>({type:'Feature',geometry:{type:'Point',coordinates:[s.lng,s.lat]},properties:{id:s.id,name:s.name,area:s.area}}));if(map.getSource('shops'))map.getSource('shops').setData({type:'FeatureCollection',features});document.getElementById('status').textContent='検索結果 '+list.length+' / '+shops.length+' 店舗。地図表示 '+mapList.length+' 店舗（Googleマップ照合済みのみ）。未照合店舗は誤案内防止のためピン非表示。';}
+function renderShops(){const q=document.getElementById('q').value.trim().toLowerCase();const list=shops.filter(s=>(selected==='ALL'||s.genres.includes(selected))&&(!q||(s.name+' '+s.area+' '+s.address).toLowerCase().includes(q)));const mapList=list.filter(s=>s.mapVerified);const features=mapList.map(s=>({type:'Feature',geometry:{type:'Point',coordinates:[s.lng,s.lat]},properties:{id:s.id,name:s.name,area:s.area}}));if(map.getSource('shops'))map.getSource('shops').setData({type:'FeatureCollection',features});document.getElementById('status').textContent='検索結果 '+list.length+' / '+shops.length+' 店舗。地図表示 '+mapList.length+' 店舗（全店舗）。一部のピン位置は住所・建物情報を基準にした概略位置で、Googleマップ座標との最終照合中です。';}
 document.getElementById('gridfocus').onclick=()=>map.easeTo({center:[135.765,35.005],zoom:13.4,pitch:0,bearing:0,duration:900});
 document.getElementById('q').addEventListener('input',renderShops);document.getElementById('clear').onclick=()=>{document.getElementById('q').value='';selected='ALL';drawFilters();renderShops()};
 document.getElementById('real').onclick=()=>setMode(false);document.getElementById('mini').onclick=()=>setMode(true);
