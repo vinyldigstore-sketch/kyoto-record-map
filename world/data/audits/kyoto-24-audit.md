@@ -457,3 +457,44 @@ This pass extracted coordinates from official or directory-linked Google Maps UR
 3. T&T has an approximately 468 m discrepancy against a CSIS-warning directory map coordinate; do not change its marker based on this generic point.
 4. Face Records and Sixth Garden shortened map links did not yield numeric coordinates; keep existing coordinates unverified.
 5. No store JSON, map code, coordinates, main branch, or public deployment was changed. This remains an audit-only update.
+
+
+## Twelfth-pass review — official Google Maps iframe extraction and primary-source reconfirmation — 2026-12-27
+
+This pass followed map links directly from the current official TORADRA RECORD and PARALLAX RECORDS pages, and reconfirmed several important floor/address records against current primary sources.
+
+### Direct Google Maps iframe findings
+
+| Store | Existing legacy coordinate | Official Google Maps iframe | Delta / assessment |
+|---|---:|---:|---|
+| トラドラレコード (TORADRA RECORD) | 35.0075827667, 135.7655211766 | Map center 35.00758276668377, 135.76552117657164 | Effectively 0 m difference. Official site confirms the address 松ケ枝町456-6 YOGIビル3F and active in-store LP/12-inch, EP and CD sales. This is strong building/map-center agreement; the iframe does not separately certify the 3F shop entrance. |
+| PARALLAX RECORDS | 35.0080492, 135.7672663 | Official iframe map center 35.0080054, 135.767289; Google Maps place URL's place coordinate 35.0080492, 135.7672663 | Place coordinate exactly matches legacy. The iframe center is about 5 m away. Official site confirms 2F, 407-1 Sakurano-cho, Shinkyogoku Utanokoji Building. Strongest map-place match; exact 2F doorway still not visually certified. |
+
+### Primary-source reconfirmations
+
+- TORADRA RECORD official site: store is at YOGI Building 3F, 456-6 Matsugae-cho; it sells approximately 5,000 LP/12-inch, 2,000 EP and 3,000 CDs in-store, with current December 2026 updates. The official page's Google Maps iframe center matches the legacy coordinate to rounding precision.
+- PARALLAX RECORDS official map page: 2F, Shinkyogoku Utanokoji Building, 407-1 Sakurano-cho. Its official Google Maps place URL contains place coordinate 35.0080492,135.7672663, matching the legacy point exactly.
+- TOWER VINYL Kyoto: current Tower Records Online page confirms 河原町オーパ5F, address 米屋町385 and approximately 16,000 records; OPA official page also confirms 5F. Distinguish it from regular TOWER RECORDS Kyoto on 9F.
+- Banana Record Kyoto: current official Banana Record detailed page confirms Camera no Naniwa Kyoto 5F and address 奈良物町372; this is stronger than older 2F directory text.
+- Face Records Kyoto: Takashimaya T8 official shop page confirms T8 4F and record-shop status.
+- Sixth Garden: official access page confirms メタボ岡崎201 / 2F; no numeric coordinate extracted from its shortened map link.
+- Meditations: current Hori shop guide updated 2026-12-07 confirms 春日ビル3F, 出水町253, but its Google Maps URL is a search query, not a numeric coordinate.
+
+### Sources
+- TORADRA official site and embedded Google Maps iframe: https://toradra-record.com/
+- TORADRA official iframe URL: https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3267.964939554644!2d135.76552117657164!3d35.00758276668377!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6001089399ddc8e3:0x74045ef5973c144b!2z44OI44Op44OJ44Op44Os44Kz44O844OJ!5e0!3m2!1sja!2sjp
+- PARALLAX official map page: https://www.parallaxrecords.jp/index.php?id=10&language=en&main_page=page
+- PARALLAX official Google Maps iframe URL: https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3267.9480557670854!2d135.76728899999998!3d35.0080054!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6001089229681235:0xdb00bc7a932ef83f!2z44OR44Op44Op44OD44Kv44K544O744Os44Kz44O844OJ!5e0!3m2!1sen!2sjp
+- TOWER VINYL official Tower Records page: https://cdfront.tower.jp/store/kinki/TOWER_VINYL_Kyoto
+- Kawaramachi OPA official TOWER VINYL page: https://www.opa-club.com/kawaramachi/shop/6979
+- Banana Record Kyoto official page: https://bananarecord.jp/shop_information/shop_kyoto
+- Face Records Kyoto Takashimaya T8 official page: https://www.takashimaya.co.jp/kyoto/specialtystores/shop/10046/
+- Sixth Garden official access page: https://sixthgarden.com/pages/anout
+- Meditations current shop guide: https://horirecords.com/ja/record-shops/meditations
+
+### Twelfth-pass gate
+1. TORADRA RECORD's official map iframe center effectively matches its legacy coordinate; retain as a strong map/building-point match, not a floor-entrance certification.
+2. PARALLAX RECORDS official Google Maps place coordinate exactly matches its legacy coordinate; retain as a high-confidence place pin candidate. Its official iframe center is approximately 5 m away.
+3. TOWER VINYL 5F, Banana Record 5F, Face Records T8 4F and Sixth Garden 2F are reconfirmed by current primary sources.
+4. Meditations' address/floor is confirmed, but the Google Maps URL remains a search query and does not supply a numeric point.
+5. No store JSON, map code, coordinates, main branch, or public deployment was changed. This remains an audit-only update.
