@@ -14,6 +14,11 @@
 #map{position:absolute;inset:0;background:#ded2b8}#map canvas{filter:sepia(.22) saturate(.76) contrast(1.12) brightness(1.01)}#map:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(94,78,49,.025) 0,rgba(94,78,49,.025) 1px,transparent 1px,transparent 5px),linear-gradient(90deg,rgba(239,226,199,.13),rgba(107,92,63,.08));mix-blend-mode:multiply}
 .top{position:absolute;z-index:3;top:env(safe-area-inset-top,12px);left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.brand,.mode{pointer-events:auto;background:#f2e8d4ee;border:1px solid #a99a7c;border-radius:2px;box-shadow:0 8px 28px #594a3030}.brand{padding:13px 16px}.eyebrow{font-size:9px;letter-spacing:.24em;color:var(--gold)}h1{font:500 17px Georgia,serif;letter-spacing:.09em;margin:5px 0 0}.mode{display:flex;padding:4px;gap:3px}.mode button,.search button{border:0;background:transparent;color:var(--muted);padding:9px 11px;font-size:11px;letter-spacing:.05em}.mode button.active{background:var(--gold);color:#171714}
 .panel{position:absolute;z-index:2;left:14px;top:112px;width:min(310px,calc(100vw - 28px));background:#f0e6d1ed;border:1px solid #a99a7c;padding:15px;backdrop-filter:blur(12px);box-shadow:0 12px 36px #594a3030}.panel-toggle{display:none}.panel h2{font:500 15px Georgia,serif;letter-spacing:.08em;margin:0 0 12px}.search{display:flex;border:1px solid #b7a88d;background:#e8dcc3}.search input{min-width:0;flex:1;background:transparent;border:0;padding:11px;color:#38372f;outline:none;font-size:13px}.search button{color:var(--gold)}.filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chip{border:1px solid #a99a7c;background:transparent;color:#5c594d;border-radius:2px;padding:6px 8px;font-size:10px}.chip.active{background:#526d50;color:#f6ecd8;border-color:#526d50}.grid-note{border:1px solid #b7a88d;background:linear-gradient(135deg,#e7dbc2,#f4ead6);padding:10px 11px;margin:0 0 12px;display:grid;gap:5px}.grid-note b{font:500 13px Georgia,serif;letter-spacing:.08em;color:#526d50}.grid-note span{font-size:10px;color:var(--cream);line-height:1.5}.grid-note small{font-size:9px;color:var(--muted);line-height:1.5}.grid-note button{justify-self:start;margin-top:4px;padding:6px 9px;background:transparent;border:1px solid #75836a;color:#526d50;font-size:10px}.status{font-size:11px;line-height:1.7;color:var(--muted);margin:13px 0 0}.foot{position:absolute;z-index:2;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.foot span{font-size:9px;letter-spacing:.16em;color:#4c4b40;background:#f0e6d1e8;padding:8px 10px;border:1px solid #a99a7c}.maplibregl-ctrl-group{background:#f0e6d1!important;border:1px solid #a99a7c!important}.maplibregl-popup-content{background:#f2e8d4;color:#38372f;border:1px solid #75836a;font-size:12px;box-shadow:0 5px 20px #594a3030}.maplibregl-popup-tip{border-top-color:#f2e8d4!important}
+.landmark-marker{width:72px;display:flex;flex-direction:column;align-items:center;cursor:pointer;filter:drop-shadow(0 2px 2px #51452c55)}
+.landmark-art{width:56px;height:46px;display:flex;align-items:center;justify-content:center;background:#f1e7d4e8;border:1px solid #9c9278;border-radius:3px}
+.landmark-art svg{width:52px;height:42px}
+.landmark-label{margin-top:3px;padding:2px 5px;background:#f4ead8e8;border:1px solid #b5a78c;color:#3f4939;font:600 9px/1.2 Georgia,serif;white-space:nowrap}
+.landmark-popup h3{font:600 15px Georgia,serif;margin:0 0 5px;color:#526d50}.landmark-popup p{margin:0;font-size:11px;line-height:1.5}
 @media(max-width:600px){.panel{top:auto;bottom:76px;width:calc(100vw - 28px);max-height:48vh;overflow:auto;padding:10px 12px}.panel.collapsed{max-height:none;padding:8px 10px}.panel.collapsed>*:not(.panel-toggle){display:none}.panel-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;border:0;background:transparent;color:#526d50;font:600 11px Georgia,serif;letter-spacing:.1em;padding:5px 2px}.panel h2{font-size:13px;margin:0 0 8px}.grid-note{display:none}.brand{padding:10px 12px}h1{font-size:14px}.mode button{padding:8px 7px;font-size:10px}.foot{bottom:calc(12px + env(safe-area-inset-bottom,0px))}.foot #scale{display:none}}
 </style>
 </head>
@@ -40,7 +45,7 @@ const shops=[
 {id:'jeugia',name:'JEUGIA [Basic.]',area:'下京区',genres:['JAZZ','ROCK'],lat:35.0048,lng:135.7595,address:'京都市下京区四条通烏丸東入ル長刀鉾町33 京都フコク生命四条烏丸ビルB1F',hours:'11:00–20:00／元日休（公式店舗ページ）',phone:'075-221-2541',url:'https://recordstoreday.jp/storeinfoarea/京都府/',source:'Record Store Day Japan'}
 ];
 let selected='ALL',miniature=false;
-const map=new maplibregl.Map({container:'map',style:{version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© OpenStreetMap contributors'}},layers:[{id:'osm-raster',type:'raster',source:'osm',minzoom:0,maxzoom:19,paint:{'raster-saturation':-0.28,'raster-contrast':0.10,'raster-brightness-min':0.66,'raster-brightness-max':1.0,'raster-fade-duration':250}}]},center:[135.7618,35.0078],zoom:12.75,pitch:0,bearing:0,antialias:true,attributionControl:true});
+const map=new maplibregl.Map({container:'map',style:{version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© OpenStreetMap contributors'}},layers:[{id:'osm-raster',type:'raster',source:'osm',minzoom:0,maxzoom:19,paint:{'raster-saturation':-0.28,'raster-contrast':0.10,'raster-brightness-min':0.66,'raster-brightness-max':1.0,'raster-fade-duration':250}}]},center:[135.7555,35.0065],zoom:11.65,pitch:0,bearing:0,antialias:true,attributionControl:true});
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right');
 map.on('error',e=>{document.getElementById('status').textContent='地図タイルの読み込みに失敗しました。通信環境をご確認ください。';});
 map.on('load',()=>{
@@ -49,11 +54,39 @@ map.on('load',()=>{
  if(label)map.setLayoutProperty(label.id,'text-field',['coalesce',['get','name:ja'],['get','name']]);
  map.addSource('shops',{type:'geojson',data:{type:'FeatureCollection',features:[]},cluster:true,clusterMaxZoom:14,clusterRadius:42});
  map.addLayer({id:'shop-clusters',type:'circle',source:'shops',filter:['has','point_count'],paint:{'circle-color':'#526d50','circle-radius':['step',['get','point_count'],17,5,21,10,25],'circle-stroke-color':'#f2e8d5','circle-stroke-width':2}});map.addLayer({id:'shop-cluster-count',type:'symbol',source:'shops',filter:['has','point_count'],layout:{'text-field':['get','point_count_abbreviated'],'text-font':['Open Sans Bold'],'text-size':12},paint:{'text-color':'#fff8e8'}});map.addLayer({id:'shop-points',type:'circle',source:'shops',filter:['!',['has','point_count']],paint:{'circle-radius':8,'circle-color':'#526d50','circle-stroke-color':'#f2e8d5','circle-stroke-width':2}});
- map.addLayer({id:'shop-halo',type:'circle',source:'shops',filter:['!',['has','point_count']],paint:{'circle-radius':15,'circle-color':'#526d50','circle-opacity':.18}});renderShops();
+ map.addLayer({id:'shop-halo',type:'circle',source:'shops',filter:['!',['has','point_count']],paint:{'circle-radius':15,'circle-color':'#526d50','circle-opacity':.18}});renderShops();addLandmarks();
 });
+const landmarks=[
+{id:'imperial',name:'京都御所',kind:'palace',lng:135.7621,lat:35.0254,desc:'京都御苑の中心に位置する歴史的な御所。'},
+{id:'nijo',name:'二条城',kind:'castle',lng:135.7483,lat:35.0142,desc:'徳川家ゆかりの城郭。二の丸御殿と庭園で知られる。'},
+{id:'yasaka',name:'八坂神社',kind:'torii',lng:135.7786,lat:35.0037,desc:'祇園の中心にある神社。祇園祭で知られる。'},
+{id:'kiyomizu',name:'清水寺',kind:'temple',lng:135.7850,lat:34.9949,desc:'東山の舞台から京都市街を望む寺院。'},
+{id:'tower',name:'京都タワー',kind:'tower',lng:135.7593,lat:34.9875,desc:'京都駅前に立つランドマークタワー。'},
+{id:'station',name:'京都駅',kind:'station',lng:135.7588,lat:34.9855,desc:'京都の玄関口となる主要駅。'},
+{id:'fushimi',name:'伏見稲荷大社',kind:'torii',lng:135.7727,lat:34.9671,desc:'千本鳥居で知られる稲荷信仰の総本宮。'},
+{id:'kinkaku',name:'金閣寺',kind:'temple',lng:135.7292,lat:35.0394,desc:'金箔の舎利殿と鏡湖池で知られる寺院。'},
+{id:'ginkaku',name:'銀閣寺',kind:'temple',lng:135.7982,lat:35.0270,desc:'東山文化を伝える庭園と銀閣。'},
+{id:'arashiyama',name:'嵐山・渡月橋',kind:'bridge',lng:135.6778,lat:35.0094,desc:'桂川と渡月橋、山並みが広がる景勝地。'}
+];
+function landmarkSVG(kind){
+const roof='<path d="M8 25L30 11L52 25Z" fill="#526d50" stroke="#394b39" stroke-width="1.4"/>';
+if(kind==='tower')return '<svg viewBox="0 0 60 46"><path d="M30 3L24 13H36Z" fill="#c7a76d" stroke="#526d50"/><path d="M27 13H33L38 39H22Z" fill="#526d50" stroke="#394b39"/><path d="M24 21H36M23 28H37M22 35H38" stroke="#eee3cc" stroke-width="2"/></svg>';
+if(kind==='torii')return '<svg viewBox="0 0 60 46"><path d="M8 12H52L48 7H12Z" fill="#a34e3d" stroke="#6e382f"/><path d="M14 14V40M46 14V40M10 21H50" stroke="#a34e3d" stroke-width="4"/><path d="M20 40H40" stroke="#526d50" stroke-width="3"/></svg>';
+if(kind==='bridge')return '<svg viewBox="0 0 60 46"><path d="M4 30Q30 4 56 30" fill="none" stroke="#526d50" stroke-width="5"/><path d="M5 32H55" stroke="#c7a76d" stroke-width="3"/><path d="M10 33V39M50 33V39" stroke="#526d50" stroke-width="2"/><path d="M4 42Q30 36 56 42" fill="none" stroke="#7296a0" stroke-width="3"/></svg>';
+if(kind==='station')return '<svg viewBox="0 0 60 46"><path d="M6 38V20L30 8L54 20V38Z" fill="#e4d8bd" stroke="#526d50" stroke-width="1.5"/><path d="M6 20H54M12 25H48V38H12Z" fill="#526d50"/><path d="M18 27H26V38H18ZM34 27H42V38H34Z" fill="#eee3cc"/></svg>';
+return '<svg viewBox="0 0 60 46"><path d="M8 40H52M15 36H45V40H15Z" fill="#8a7959"/><path d="M18 36V26H42V36Z" fill="#526d50" stroke="#394b39"/>'+roof+'<path d="M18 21L30 13L42 21Z" fill="#c7a76d" stroke="#526d50"/><path d="M25 13L30 7L35 13Z" fill="#526d50" stroke="#394b39"/><path d="M28 7L30 3L32 7Z" fill="#c7a76d"/></svg>';
+}
+function addLandmarks(){
+landmarks.forEach(place=>{
+const el=document.createElement('button');el.type='button';el.className='landmark-marker';el.setAttribute('aria-label',place.name);
+el.innerHTML='<span class="landmark-art">'+landmarkSVG(place.kind)+'</span><span class="landmark-label">'+place.name+'</span>';
+el.addEventListener('click',ev=>{ev.stopPropagation();const html='<div class="landmark-popup"><h3>'+place.name+'</h3><p>'+place.desc+'</p></div>';new maplibregl.Popup({offset:24,maxWidth:'220px'}).setLngLat([place.lng,place.lat]).setHTML(html).addTo(map);});
+new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([place.lng,place.lat]).addTo(map);
+});
+}
 function drawFilters(){const el=document.getElementById('filters');el.innerHTML='';genres.forEach(g=>{const b=document.createElement('button');b.className='chip'+(selected===g?' active':'');b.textContent=g;b.onclick=()=>{selected=g;drawFilters();renderShops()};el.appendChild(b)})}
 function renderShops(){const q=document.getElementById('q').value.trim().toLowerCase();const list=shops.filter(s=>(selected==='ALL'||s.genres.includes(selected))&&(!q||(s.name+' '+s.area+' '+s.address).toLowerCase().includes(q)));const features=list.map(s=>({type:'Feature',geometry:{type:'Point',coordinates:[s.lng,s.lat]},properties:{id:s.id,name:s.name,area:s.area}}));if(map.getSource('shops'))map.getSource('shops').setData({type:'FeatureCollection',features});document.getElementById('status').textContent='京都市内 '+list.length+' / '+shops.length+' 店舗を表示中';}
-document.getElementById('gridfocus').onclick=()=>map.easeTo({center:[135.7618,35.0078],zoom:12.75,pitch:0,bearing:0,duration:900});
+document.getElementById('gridfocus').onclick=()=>map.easeTo({center:[135.7555,35.0065],zoom:11.65,pitch:0,bearing:0,duration:900});
 document.getElementById('q').addEventListener('input',renderShops);document.getElementById('clear').onclick=()=>{document.getElementById('q').value='';selected='ALL';drawFilters();renderShops()};
 document.getElementById('real').onclick=()=>setMode(false);document.getElementById('mini').onclick=()=>setMode(true);
 function setMode(v){miniature=v;document.getElementById('real').classList.toggle('active',!v);document.getElementById('mini').classList.toggle('active',v);map.easeTo({pitch:v?48:0,bearing:v?-8:0,zoom:v?13.0:13.15,duration:900});document.getElementById('scale').textContent=v?'MINIATURE · KYOTO CITY':'KYOTO CITY · 11 WARDS'}
