@@ -42,7 +42,7 @@ const shops=[
 let selected='ALL',miniature=false;
 const map=new maplibregl.Map({container:'map',style:{version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© OpenStreetMap contributors'}},layers:[{id:'osm-raster',type:'raster',source:'osm',minzoom:0,maxzoom:19,paint:{'raster-saturation':-0.28,'raster-contrast':0.10,'raster-brightness-min':0.66,'raster-brightness-max':1.0,'raster-fade-duration':250}}]},center:[135.7618,35.0078],zoom:12.75,pitch:0,bearing:0,antialias:true,attributionControl:true});
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right');
-const geolocate=new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:true,timeout:12000,maximumAge:15000},trackUserLocation:false,showUserLocation:true,showAccuracyCircle:true,fitBoundsOptions:{maxZoom:15.5}});
+const geolocate=new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:true,timeout:12000,maximumAge:15000},trackUserLocation:true,showUserLocation:true,showAccuracyCircle:true,fitBoundsOptions:{maxZoom:15.5}});
 map.addControl(geolocate,'bottom-right');
 geolocate.on('geolocate',()=>{document.getElementById('status').textContent='現在地を表示中です。緑の現在地マーカーからレコード店を探せます。'});
 geolocate.on('error',()=>{document.getElementById('status').textContent='現在地を取得できません。ブラウザの位置情報許可とGPS設定をご確認ください。'});
