@@ -535,3 +535,73 @@ Current Google Maps business result identifies T&T RECORD at KOGA FLAT 201, 280 
 4. TORADRA official iframe center remains effectively identical to legacy coordinate; classify as a high-confidence building/map-center point only.
 5. T&T's current Google Maps listing confirms KOGA FLAT 201 but no numeric coordinate was extracted; the old 468 m discrepancy remains unresolved.
 6. No store JSON, map code, coordinates, main branch, or public deployment was changed. This remains an audit-only update.
+
+
+## Fourteenth-pass review — 24-store migration readiness classification — 2026-12-27
+
+This pass assigns each of the 24 legacy records to a practical migration-readiness queue. It is a triage classification, not a verified promotion. The migration rule remains strict: exact current storefront pin, primary-source record, required fields, and all schema gates must be satisfied before public dataset migration.
+
+### New evidence incorporated in this pass
+
+- T&T RECORD's current Google Maps listing identifies KOGA FLAT 201, 280 Takoyakushicho, with phone 075-221-3350 and plus code 2Q75+44 Kyoto. Its current social profile has recent December 2026 opening notices. The address/business is supported, but the available map coordinates remain conflicting: the legacy point, the Album Sweet CSIS-warning point, and nearby address geocoding do not establish the shop entrance. Keep the point quarantined pending a visual place-pin check. Sources: https://www.google.co.jp/maps?q=京都府京都市中京区室町通二条下る蛸薬師町280番地久我フラット201号 ; https://teapawt.net/tandtrecord2024 ; https://album-sweet.com/record-shops/1373 .
+- DAVADA COFFEE & RECORDS remains supported as an operating coffee and record shop at 469-11 Zaimokucho, Shimogyo Ward. Current listings confirm vinyl/CD retail and recent visitor activity; the two candidate coordinate points still differ by about 102 m. Keep the pin unresolved rather than choosing the generic directory coordinate. Sources: https://tasteofkansai.com/ja/cafe/davada-coffee-records/ ; https://recoya.net/ja/stores/davada-coffeerecords/ ; https://llamalabo.shop-pro.jp/?mode=sk .
+- SIRPASS KYOTO's current public profile and recent posts primarily describe fashion/apparel, including clothing sales and collaborations. The reviewed evidence does not establish an ongoing record retail offer. It therefore remains in the eligibility hold queue, not the verified record-store set. Source: https://www.fashionshops10.com/JP/Kyoto-shi/102422255542992/Sirpass-Kyoto .
+
+### Queue A — normalized business/address candidate; exact storefront pin still required (15)
+
+These records have current business/address/floor or strong map-place evidence sufficient to prepare normalized draft records. They are not approved for public migration until the exact storefront/floor pin and remaining required fields are checked.
+
+| Legacy ID | Store | Current migration note |
+|---|---|---|
+| tower-vinyl | TOWER VINYL京都店 | 5F confirmed; keep distinct from TOWER RECORDS Kyoto 9F. Existing/map coordinates are building-area only. |
+| plastic-soul | Plastic Soul Records | Official address and used-record retail confirmed; exact entrance pin outstanding. |
+| toradra | トラドラレコード | Official address/3F and official map center effectively match legacy point; 3F entrance still not visually certified. |
+| art-rock | ART ROCK NO.1 | Current official address/7F confirmed; official embedded map is stale and quarantined. Use no old iframe point. |
+| banana | バナナレコード京都店 | Current 5F is strongest supported floor; old 2F text is stale/conflicting. |
+| hachi | Hachi Record Shop and Bar | Official access page distinguishes 1F bar and 2F record shop; official Google Maps place coordinate matches legacy point. |
+| meditations | Meditations | Current address/3F confirmed; map URL is search-type, not an entrance coordinate. |
+| face-records | Face Records 京都店 | Takashimaya T8 4F confirmed; exact in-building shop pin outstanding. |
+| jeugia | JEUGIA [Basic.] | B1F confirmed; normalize address/building and verify current retail entrance. |
+| parallax | PARALLAX RECORDS | Official place coordinate exactly matches legacy; 2F doorway still not visually certified. |
+| 100000t | 100000tアローントコ | Official Morris Building 2F address and photo directions confirm shop approach; numeric entrance pin not extracted. |
+| happy-jack | HAPPY JACK | Official address and 3F confirmed; omit room 302 unless owner confirms. |
+| hitozoku | ヒト族レコード | Official address/2F and embedded map center exactly match legacy point; floor entrance still needs visual check. |
+| sixth-garden | Sixth Garden Records | Official address, building and room 201/2F confirmed; short map URL not resolved. |
+| pocoapoco | pocoapoco | Official address and ground-floor retail supported; unusual T2F notation needs owner confirmation before normalization. |
+
+### Queue B — coordinate/address conflict, relocation, or current pin not safe to carry forward (8)
+
+These records require a manual Google Maps place-pin / storefront check before their coordinates can be used in the migrated dataset.
+
+| Legacy ID | Store | Blocking issue |
+|---|---|---|
+| jet-set | JET SET KYOTO | Current 4F supported, but legacy vs linked geocoder point differs about 81 m; official search URL exposes no exact pin. |
+| vivrant | Vivrant Disc Store | Current Teramachi Ayanokoji Building 4F address supported; legacy vs directory point differs about 154 m. Official map link is a search URL. |
+| workshop | WORKSHOP records | Address/3F supported, but current hours and exact building/entrance pin need primary-source confirmation. |
+| joes-garage | Joe’s Garage | Address/floor supported by listings but unit/building notation differs; exact active storefront pin needs confirmation. |
+| super-milk | SUPER MILK | Confirmed relocation to Koto Building 3F 302; old legacy coordinate is quarantined and no replacement coordinate is assigned. |
+| tt-record | T&T Record | KOGA FLAT 201 current listing supported; legacy point and CSIS-warning directory coordinate conflict substantially. |
+| davada | DAVADA COFFEE & RECORDS | Current shop/address and vinyl sales supported; candidate map points differ about 102 m. |
+| prototype-records | PROTOTYPE RECORDS | Address/floor supported by a business listing, but current official source and exact entrance pin are not established. |
+
+### Queue C — venue eligibility hold (1)
+
+| Legacy ID | Store | Blocking issue |
+|---|---|---|
+| sirpass | SIRPASS KYOTO | Current public evidence is primarily apparel/fashion; ongoing record sales as a shop are not established. Keep out of the record-store migration until record inventory/sales and the relevant retail location are confirmed. |
+
+### Final readiness count
+
+- Queue A: 15 records — normalized draft-data candidates; still blocked from public migration by exact storefront pin / field-completeness gate.
+- Queue B: 8 records — manual location reconciliation required before coordinate use.
+- Queue C: 1 record — record-store eligibility not established.
+- Fully verified for public migration: 0 / 24 under the strict DATA_MODEL gate.
+
+This 15 / 8 / 1 split is a work-priority classification only. It does not change any record's formal needs_review status and does not imply the 15 Queue A points are entrance-verified.
+
+### Fourteenth-pass gate
+1. Prepare normalized draft data first for Queue A, but do not publish it or mark it verified.
+2. Resolve Queue B with direct place-pin and storefront/entrance confirmation; never auto-select a coordinate from a generic geocoder or directory.
+3. Keep SIRPASS out of the record-store dataset unless current record sales are independently confirmed.
+4. Do not change any legacy coordinate in the live Kyoto map during this triage.
+5. No store JSON was created, no store record was migrated, no map code or coordinates were changed, main remains unchanged, and no public deployment was made. This is an audit-only update.
