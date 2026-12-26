@@ -19,3 +19,7 @@
 
 ## 公開
 GitHub Pagesで公開します。初回公開後にURLを確認してください。
+
+
+## Deployment
+GitHub Pages is configured to be enabled automatically by the deployment workflow.
