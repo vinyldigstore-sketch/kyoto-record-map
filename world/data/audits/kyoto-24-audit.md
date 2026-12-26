@@ -605,3 +605,32 @@ This 15 / 8 / 1 split is a work-priority classification only. It does not change
 3. Keep SIRPASS out of the record-store dataset unless current record sales are independently confirmed.
 4. Do not change any legacy coordinate in the live Kyoto map during this triage.
 5. No store JSON was created, no store record was migrated, no map code or coordinates were changed, main remains unchanged, and no public deployment was made. This is an audit-only update.
+
+
+## Fifteenth-pass correction — SIRPASS KYOTO record retail eligibility — 2026-12-27
+
+The previous fourteenth-pass classification placed SIRPASS KYOTO in Queue C because the evidence reviewed at that time appeared apparel-led and did not establish ongoing record sales. This was too restrictive. The user has explicitly confirmed that SIRPASS KYOTO sells records. A current Google Business result also classifies it as a record store and describes vinyl records and cassettes, curated music selections, and listening before purchase. The current public shop profile confirms the operating business address as 〒600-8841 京都市下京区朱雀正会町12 and provides current shop updates and contact details.
+
+Sources:
+- Current Google Business result: https://www.google.com/maps/search/?api=1&query=SIRPASS+KYOTO
+- Current public shop profile and updates: https://www.fashionshops10.com/JP/Kyoto-shi/102422255542992/Sirpass-Kyoto
+- Shop online store: https://sirpass-stores.myshopify.com/
+
+### Corrected decision
+
+- Record-store eligibility: **CONFIRMED** for inclusion as a mixed fashion/music retail venue that sells records.
+- Venue positioning: retain its fashion/culture identity as descriptive secondary tags; do not treat FASHION or CULTURE as primary music genres.
+- Primary genre: still requires editorial classification from the actual record stock; do not infer a single primary genre from the store's fashion identity.
+- Address: 〒600-8841 京都市下京区朱雀正会町12.
+- Coordinate: legacy value 34.9903, 135.7437 was previously identified as an approximate area/representative point, not a storefront pin. Keep it quarantined until the actual shop entrance/place pin is checked.
+- Formal status: needs_review remains until the exact storefront pin and all DATA_MODEL requirements are met.
+
+### Superseding migration-readiness count
+
+This correction supersedes the fourteenth-pass Queue C classification and count:
+- Queue A: **16** records — normalized business/address candidates; exact storefront pin and remaining required fields still required.
+- Queue B: **8** records — address/coordinate conflict, relocation, or pin reconciliation required.
+- Queue C: **0** records — no current venue-eligibility hold remains among these 24 based on the evidence now available.
+- Fully verified for public migration: **0 / 24**. SIRPASS's retail eligibility is confirmed, but its entrance coordinate is not.
+
+No store JSON was created, no coordinates or map code were changed, main remains unchanged, and no public deployment was made. This is an audit-only correction.
