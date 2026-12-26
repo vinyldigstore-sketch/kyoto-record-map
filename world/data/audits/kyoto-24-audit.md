@@ -237,3 +237,43 @@ The current `main/index.html` coordinate pairs were extracted for all 24 stores.
 6. No record is promoted to `verified` in this pass. Exact entrance checks remain open for all eligible stores.
 
 **No map code, coordinates, store JSON, main branch, or public deployment was changed. This is an audit-only update.**
+
+
+## Sixth-pass official map-link reconciliation — 2026-12-27
+
+This pass checked the current official store pages and their map links where available. It resolves one previously open address conflict and confirms one current relocation address, but it still does not certify an entrance-level coordinate unless a map pin coordinate can be independently read and visually checked.
+
+### Vivrant Disc Store — official source resolves the address conflict
+
+The current official Vivrant Disc Store legal disclosure (特定商取引法に基づく表記) explicitly lists the physical shop and pickup address as 〒600-8031 京都府京都市下京区貞安前之町586 寺町綾小路ビル4F and provides a direct Google Maps link. The official page also lists the shop's vinyl categories, hours, and Wednesday closure. This matches the current Google Business listing and the legacy address/coordinate in main/index.html. The Record Store Day Japan Kyoto directory still lists 〒601-8043 京都市南区東九条西札辻町12-8; in light of the current official legal disclosure, treat that directory address as stale/outdated for the current shop location, not as a second current branch. Keep the current address and legacy coordinate as `needs_review` until the official Google Maps pin is opened and its building entrance location is independently checked. Official source: https://vivrantdiscstore.com/help/tradelaw
+
+### SUPER MILK — current location confirmed; entrance coordinate still pending
+
+The current official SUPER MILK site confirms the relocation to 富小路通り六角下る 皇都ビル3F 302 and publishes a Google Maps link. Its current shop information does not state the street number, while the current Google Business listing resolves the building address as 〒604-8064 京都市中京区骨屋之町556 皇都ビル302号. The old legacy coordinate 35.0058, 135.7657 and old address must remain quarantined. Use the normalized current address as the geocoding target, but do not assign a new coordinate until the official map link or building entrance pin is checked. Official source: https://super-milk.com/
+
+### Additional independent map evidence
+
+- TOWER VINYL Kyoto: Mapcarta/OpenStreetMap building point for Kawaramachi OPA is 35.00449, 135.76882. The legacy store point is 35.0044758, 135.768937, approximately 11 m east of the building point. This supports the general building location but does not prove the 5F shop entrance; keep `needs_review`.
+- ART ROCK NO.1: Mapcarta/OpenStreetMap business feature reports 35.0129, 135.76878, exactly matching the legacy point. The current official site confirms the store is in Assolti Kawaramachi Nijo Building 7F at Ichinofunairi-cho 374 and describes the building position near the southwest corner of the Kawaramachi Nijo intersection. This is strong business-location corroboration, but the point's floor/entrance precision has not been visually checked; keep `needs_review` until final pin validation.
+- JET SET KYOTO: Current Record Store Day Japan listing and current structured business listing both confirm Unity Kawaramachi Building 4F, 410 Shimomaruyacho. The conflicting Recoya 6F listing is not supported by these current sources and should not be used. Legacy coordinate remains `needs_review` pending exact map pin/entrance comparison.
+- Plastic Soul Records: Current official About page confirms 〒603-8401 京都市北区大宮上ノ岸町64-2 and describes the shop as a used-record store. Legacy coordinate remains `needs_review`; address verification alone is not a storefront-pin verification.
+
+### Status changes
+
+1. Vivrant Disc Store: current official address is resolved as 寺町綾小路ビル4F; older RSD directory address is marked stale. Coordinate remains `needs_review`.
+2. SUPER MILK: current address is resolved as 皇都ビル3F 302 / 〒604-8064 骨屋之町556; old point remains quarantined. Coordinate remains `needs_review` until the official map pin is validated.
+3. TOWER VINYL: building-level coordinate corroboration added; not entrance-verified.
+4. ART ROCK NO.1: business feature coordinate corroboration added; not entrance-verified.
+5. JET SET: 4F retained; 6F third-party listing rejected as conflicting legacy information.
+6. Plastic Soul: current official address corroborated; coordinate remains `needs_review`.
+
+**No coordinate, store JSON, map code, main branch, or public deployment was changed. This is an audit-only update.**
+
+### Sources reviewed
+- Vivrant official legal disclosure and Google Maps link: https://vivrantdiscstore.com/help/tradelaw
+- SUPER MILK official location and Google Maps link: https://super-milk.com/
+- TOWER VINYL / Kawaramachi OPA building point: https://mapcarta.com/ja/W205749227
+- ART ROCK NO.1 current official address and access: https://artrock-1.com/
+- ART ROCK NO.1 map feature: https://mapcarta.com/N11761482215
+- JET SET KYOTO: https://recordstoreday.jp/storeinfo/jet-set-kyoto/
+- Plastic Soul Records official address: https://www.plasticsoulrecord.com/about
