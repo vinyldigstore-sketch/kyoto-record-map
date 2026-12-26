@@ -18,7 +18,7 @@
 静的HTML/CSS/JavaScript、MapLibre GL JS。ビルド工程・APIキーは不要です。
 
 ## 公開
-GitHub Pagesで公開します。初回公開後にURLを確認してください。
+GitHub Pagesで公開します。公開URL: https://vinyldigstore-sketch.github.io/kyoto-record-map/
 
 
 ## Deployment
