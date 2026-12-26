@@ -354,3 +354,35 @@ This pass checked additional direct Google Maps place/search results and current
 4. Joe’s Garage unit/address notation needs manual confirmation before changing any coordinates.
 5. Banana Record’s current floor candidate remains 5F; flag the contradictory 2F sentence as stale page content.
 6. No store JSON, map code, coordinates, main branch, or public deployment was changed. This is an audit-only report update.
+
+
+## Ninth-pass review — primary-source access links and floor-level corrections — 2026-12-27
+
+This pass opened current official access pages and followed their Google Maps links where available. It produced one exact direct Google Maps place coordinate and resolved an important floor-level conflict.
+
+### Findings
+
+| Store | Current primary-source finding | Map evidence / decision |
+|---|---|---|
+| Hachi Record Shop and Bar | Current official access page states 〒600-8118 京都市下京区平居町19 1・2階; 1F is the bar and 2F is the record shop. This supersedes the older RSD listing that labels the shop as 1F. | Official Google Maps link resolves to a place result with coordinate 34.9950157, 135.7663158, exactly matching the legacy coordinate. Strong place-pin match; record-shop floor is 2F, not 1F. Exact floor entrance still not visually certified. |
+| Sixth Garden Records | Current official access page states 〒606-8392 京都市左京区聖護院山王町18 メタボ岡崎201, 2F, and provides a Google Maps link. | The shortened Google Maps URL could not be resolved by this web retrieval. Keep the official address/floor; no new numeric coordinate or entrance verification. |
+| 100000tアローントコ | Current official page states 上本能寺前町485 モーリスビル2F, near Kyoto City Hall; it explicitly says the shop is on 2F and provides a Google Maps directions link. | The Google Maps destination URL is a directions URL by place name and exposes no numeric coordinate in the retrieved page. Keep 2F and current official address; no coordinate promoted. |
+| トラドラレコード | Current official site confirms retail sales of LPs/12-inch records, EPs and CDs, and gives 〒604-8034 京都市中京区新京極通三条下る松ケ枝町456-6 YOGIビル3F. | Address, floor and shop eligibility are primary-source confirmed. No direct numeric place coordinate extracted in this pass. |
+| Plastic Soul Records | Current official site confirms a used-record shop at 〒603-8401 京都市北区大宮上ノ岸町64-2, with in-store records and café space. | Address and shop eligibility confirmed. No direct numeric place coordinate extracted in this pass. |
+| Meditations | RSD Japan listing confirms 春日ビル3F at 出水町253, but this is an older directory record. | Keep existing address/floor as a supported lead; current official Google Maps place pin not extracted in this pass. |
+
+### Sources
+- Hachi official access page: https://sakahachi.jp/hachi/
+- Hachi official Google Maps destination: https://www.google.ca/maps/place/八/@34.9945727,135.7657443,19.16z/data=!4m8!1m2!2m1!1zaGFjaGkg5YWr!3m4!1s0x600108bbd601d57d:0xb80b01c7cd54e90f!8m2!3d34.9950157!4d135.7663158
+- Sixth Garden official access page: https://sixthgarden.com/pages/anout
+- 100000t official shop page: https://100000t.net/
+- Toradra official site: https://toradra-record.com/
+- Plastic Soul official site: https://www.plasticsoulrecord.com/
+- Meditations RSD listing: https://recordstoreday.jp/storeinfo/meditations/
+
+### Ninth-pass gate
+1. Hachi's legacy coordinate is confirmed by the official Google Maps place result; update the normalized floor to 2F for the record shop and 1F for the bar in any future data migration.
+2. Sixth Garden's official address and 2F are confirmed, but its shortened Google Maps link did not yield a retrievable coordinate; do not guess.
+3. 100000t's official 2F and address are confirmed; its directions URL does not provide a numeric coordinate in this retrieval.
+4. Toradra and Plastic Soul have current primary-source support for store eligibility, address and floor/address as applicable, but their exact map coordinates remain unverified.
+5. No store JSON, map code, coordinates, main branch, or public deployment was changed. This remains an audit-only update.
