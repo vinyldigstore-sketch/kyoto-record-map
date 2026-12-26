@@ -111,3 +111,23 @@ This section supersedes the preliminary discrepancy notes above where newer/curr
 - JET SET KYOTO: 4F confirmed by current listing and RSD directory; 6F is not supported by the current sources reviewed. Keep `needs_review` pending exact entrance pin check.
 
 **Important:** This second-pass review improves address/floor confidence for these four records but does not upgrade any record to `verified`. Exact storefront coordinates, source capture and the remaining schema fields are still required. No store JSON was created, no map code was changed, and no public deployment was made.
+
+
+## Third-pass legacy coordinate review — 2026-12-27
+
+The four priority records were compared against the coordinate values currently hard-coded in main/index.html. This is a source-level comparison only; the live map was not changed.
+
+| Store | Legacy coordinate (lat, lng) | Independent location evidence | Coordinate decision |
+|---|---:|---|---|
+| Vivrant Disc Store | 35.0018, 135.7662 | Current Google business listing identifies the Teramachi Ayanokoji Building 4F address, while the RSD listing still gives a different Minami-ku address. The search results reviewed did not expose a reliable independent coordinate for the storefront entrance. | **needs_review** — legacy point is plausible for the Teramachi address but not independently certified as the 4F storefront entrance. Owner/official confirmation still required. |
+| ART ROCK NO.1 | 35.0129, 135.76878 | Current official address and current business listing identify Ichinofunairi-cho 374, Assolti Kawaramachi Nijo Building 7F. Mapcarta independently lists the same coordinate (35.0129, 135.76878) for ART ROCK NO.1. | **needs_review, high coordinate confidence** — independent map listing matches the legacy coordinate and current address. A visual check of the building entrance/7F shop is still required before verified. |
+| TOWER VINYL京都店 | 35.0044758, 135.768937 | TOWER RECORDS official store page and Kawaramachi OPA floor guide confirm Kawaramachi OPA 5F; the current business listing confirms the same building/floor. The sources reviewed did not provide an independent storefront coordinate. | **needs_review** — address/floor are strong; legacy coordinate remains unverified against the 5F shop position and may represent the building rather than the shop entrance. |
+| JET SET KYOTO | 35.0096, 135.7684 | Current business listing and RSD listing agree on Unity Kawaramachi Building 4F. The sources reviewed did not provide an independent storefront coordinate. | **needs_review** — address/floor are strong; legacy coordinate remains unverified against the building entrance/shop position. |
+
+### Coordinate verification standard
+
+- An address match or a business search result is not, by itself, proof that a latitude/longitude pair marks the storefront entrance.
+- Building-centroid or street-level coordinates must not be described as exact shop pins.
+- For ART ROCK, the independent coordinate match is useful corroboration but still does not replace a visual entrance check.
+- For Vivrant, do not use the conflicting RSD address to relocate the pin; first obtain current owner/official confirmation.
+- No coordinate values were changed in main/index.html or in the feature branch map implementation. No store record was promoted to verified.
