@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171714">
+<meta name="description" content="VINYL DIG — DISCOVER KYOTO. 京都のレコードショップを探す3Dレコードマップ。">
+<title>KYOTO RECORD MAP — VINYL DIG</title>
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+:root{color-scheme:dark;--bg:#171714;--panel:#201f1b;--line:#39372f;--cream:#e8dfca;--muted:#a8a08e;--gold:#bd9b61}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--cream);font-family:Inter,-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}body{overflow:hidden}
+#map{position:absolute;inset:0}
+.top{position:absolute;z-index:3;top:env(safe-area-inset-top,12px);left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.brand,.mode{pointer-events:auto;background:#171714eF;border:1px solid #494538;border-radius:4px;box-shadow:0 8px 28px #0006}.brand{padding:13px 16px}.eyebrow{font-size:9px;letter-spacing:.24em;color:var(--gold)}h1{font:500 17px Georgia,serif;letter-spacing:.09em;margin:5px 0 0}.mode{display:flex;padding:4px;gap:3px}.mode button,.search button{border:0;background:transparent;color:var(--muted);padding:9px 11px;font-size:11px;letter-spacing:.05em}.mode button.active{background:var(--gold);color:#171714}
+.panel{position:absolute;z-index:2;left:14px;top:112px;width:min(310px,calc(100vw - 28px));background:#1b1a17ed;border:1px solid var(--line);padding:15px;backdrop-filter:blur(12px);box-shadow:0 12px 36px #0006}.panel h2{font:500 15px Georgia,serif;letter-spacing:.08em;margin:0 0 12px}.search{display:flex;border:1px solid #504a3d;background:#11110f}.search input{min-width:0;flex:1;background:transparent;border:0;padding:11px;color:var(--cream);outline:none;font-size:13px}.search button{color:var(--gold)}.filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chip{border:1px solid #514b3e;background:transparent;color:#c4bba8;border-radius:2px;padding:6px 8px;font-size:10px}.chip.active{background:#bd9b61;color:#171714;border-color:#bd9b61}.status{font-size:11px;line-height:1.7;color:var(--muted);margin:13px 0 0}.foot{position:absolute;z-index:2;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.foot span{font-size:9px;letter-spacing:.16em;color:#ded4bf;background:#171714d9;padding:8px 10px;border:1px solid #494538}.maplibregl-ctrl-group{background:#201f1b!important;border:1px solid #514b3e!important}.maplibregl-ctrl button span{filter:invert(.8)}.maplibregl-popup-content{background:#201f1b;color:var(--cream);border:1px solid var(--gold);font-size:12px}.maplibregl-popup-tip{border-top-color:#201f1b!important}
+@media(max-width:600px){.panel{top:auto;bottom:75px;width:calc(100vw - 28px)}.brand{padding:10px 12px}h1{font-size:14px}.mode button{padding:8px 7px;font-size:10px}.foot{bottom:calc(12px + env(safe-area-inset-bottom,0px))}}
+</style>
+</head>
+<body>
+<div id="map" aria-label="京都市の地図"></div>
+<header class="top"><div class="brand"><div class="eyebrow">VINYL DIG — DISCOVER KYOTO</div><h1>KYOTO RECORD MAP</h1></div><div class="mode" aria-label="地図表示切替"><button id="real" class="active">REAL 3D</button><button id="mini">MINIATURE</button></div></header>
+<section class="panel"><h2>FIND YOUR NEXT DIG</h2><div class="search"><input id="q" type="search" placeholder="店名・エリアで検索" aria-label="店名・エリアで検索"><button id="clear">CLEAR</button></div><div class="filters" id="filters"></div><p class="status" id="status">京都市全域を表示中。店舗情報は確認できたものから順次掲載します。未確認の店舗情報は掲載しません。</p></section>
+<footer class="foot"><span>KYOTO, JAPAN</span><span id="scale">MAP · CITYWIDE</span></footer>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+const genres=['ALL','HIP-HOP','R&B','SOUL','FUNK','JAZZ','DISCO','HOUSE','TECHNO','ROCK'];
+const shops=[]; // 店舗は住所・営業情報等を確認してから登録する
+let selected='ALL',miniature=false;
+const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[135.7681,35.0116],zoom:11.2,pitch:55,bearing:-12,antialias:true,attributionControl:true});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right');
+map.on('load',()=>{
+ const layers=map.getStyle().layers;
+ const label=layers.find(l=>l.type==='symbol'&&l.layout&&l.layout['text-field']);
+ if(label)map.setLayoutProperty(label.id,'text-field',['coalesce',['get','name:ja'],['get','name']]);
+ map.addSource('shops',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+ map.addLayer({id:'shop-points',type:'circle',source:'shops',paint:{'circle-radius':8,'circle-color':'#bd9b61','circle-stroke-color':'#f2e8d5','circle-stroke-width':2}});
+ map.addLayer({id:'shop-halo',type:'circle',source:'shops',paint:{'circle-radius':15,'circle-color':'#bd9b61','circle-opacity':.16}});
+});
+function drawFilters(){const el=document.getElementById('filters');el.innerHTML='';genres.forEach(g=>{const b=document.createElement('button');b.className='chip'+(selected===g?' active':'');b.textContent=g;b.onclick=()=>{selected=g;drawFilters();renderShops()};el.appendChild(b)})}
+function renderShops(){const q=document.getElementById('q').value.trim().toLowerCase();const list=shops.filter(s=>(selected==='ALL'||s.genres.includes(selected))&&(!q||(s.name+' '+s.area).toLowerCase().includes(q)));const features=list.map(s=>({type:'Feature',geometry:{type:'Point',coordinates:[s.lng,s.lat]},properties:{name:s.name,area:s.area}}));if(map.getSource('shops'))map.getSource('shops').setData({type:'FeatureCollection',features});document.getElementById('status').textContent=shops.length?'表示 '+list.length+' 店舗':'掲載準備中：確認済み店舗データはまだ登録されていません。情報の正確性を優先しています。'}
+document.getElementById('q').addEventListener('input',renderShops);document.getElementById('clear').onclick=()=>{document.getElementById('q').value='';selected='ALL';drawFilters();renderShops()};
+document.getElementById('real').onclick=()=>setMode(false);document.getElementById('mini').onclick=()=>setMode(true);
+function setMode(v){miniature=v;document.getElementById('real').classList.toggle('active',!v);document.getElementById('mini').classList.toggle('active',v);map.easeTo({pitch:v?68:55,bearing:v?-18:-12,zoom:v?12.1:11.2,duration:900});document.getElementById('scale').textContent=v?'MINIATURE · CONCEPT':'MAP · CITYWIDE'}
+drawFilters();map.on('click','shop-points',e=>{const p=e.features[0].properties;new maplibregl.Popup().setLngLat(e.lngLat).setHTML('<strong>'+p.name+'</strong><br>'+p.area).addTo(map)});
+</script>
+</body></html>
