@@ -320,3 +320,37 @@ This pass extracted the coordinate query values embedded in Google Maps links ex
 - TOWER VINYL Kyoto Album Sweet map page: https://album-sweet.com/record-shops/1364
 - Meditations Album Sweet map page: https://album-sweet.com/record-shops/154
 - Banana Record Kyoto Album Sweet map page: https://album-sweet.com/record-shops/157
+
+
+## Eighth-pass review — direct Google Maps place results and address conflicts — 2026-12-27
+
+This pass checked additional direct Google Maps place/search results and current official shop pages. A Google Maps place result is stronger evidence than a generic geocoder point, but a building-level pin still does not prove the exact floor entrance for an upstairs shop.
+
+### Additional coordinate and address findings
+
+| Store | Evidence | Assessment |
+|---|---|---|
+| PARALLAX RECORDS | Google Maps place result exposes the place coordinate 35.0080492, 135.7672663 and the address 桜之町407-1 新京極詩の小路ビル2F. This exactly matches the legacy coordinate. Official Parallax map page independently confirms the same address and 2F. | Strong map-place/address agreement. Keep as a high-confidence place pin candidate, but do not claim the 2F shop entrance itself has been visually verified. |
+| T&T RECORD | Direct Google Maps result identifies T&T RECORD at 〒604-0021 京都市中京区蛸薬師町280 KOGA FLAT 201 and phone 075-221-3350. Album Sweet page also identifies KOGA FLAT and warns that some map coordinates use CSIS geocoding. | Address and business identity supported. No numeric direct place coordinate extracted in this pass; retain needs_review. |
+| HAPPY JACK | Current official site confirms 〒604-8071 京都市中京区永楽町224 とーべえビル3F. A third-party listing adds room 302, but the official site only says 3F. | Normalize to building + 3F; omit 302 until owner confirmation. No coordinate promoted. |
+| Joe’s Garage | Current December 2026 specialist directory describes 帯屋町572 富紗屋ビル2F. Yahoo! Maps result instead renders 帯屋町572-202. | Same general location but unit/building notation differs. Preserve official/current 2F address form and flag exact map pin/unit for manual confirmation. |
+| Banana Record Kyoto | Current official detailed page and Camera no Naniwa host page both state 5F, but the same host page contains an older descriptive paragraph saying 2F. | 5F remains the stronger current floor value because the official detailed address and facility address both specify 5F. Record the stale 2F paragraph as an internal page inconsistency; do not use it to downgrade to 2F. |
+
+### Additional source links
+- PARALLAX RECORDS Google Maps place result: https://www.google.co.jp/maps/place/パララックス・レコード/
+- PARALLAX RECORDS official map/address: https://www.parallaxrecords.jp/index.php?id=10&language=ja&main_page=page
+- T&T RECORD Google Maps result: https://www.google.co.jp/maps?q=京都府京都市中京区室町通二条下る蛸薬師町280番地久我フラット401号
+- T&T RECORD Album Sweet page: https://album-sweet.com/record-shops/1373
+- HAPPY JACK official site: https://www.happyj.net/
+- Joe’s Garage current directory page: https://horirecords.com/ja/record-shops/joes-garage
+- Joe’s Garage Yahoo! Maps result: https://map.yahoo.co.jp/v3/place/bh-JoJYJrAQ
+- Banana Record Kyoto official page: https://bananarecord.jp/shop_information/shop_kyoto
+- Camera no Naniwa host page: https://www.cameranonaniwa.co.jp/store/banana-kyoto/
+
+### Eighth-pass gate
+1. PARALLAX RECORDS is the only additional store in this pass with a direct Google Maps place coordinate exactly matching the legacy coordinate; retain as a high-confidence map-place candidate, not a floor-entrance-certified point.
+2. T&T RECORD address is corroborated, but coordinate remains unverified.
+3. HAPPY JACK normalized address should not include room 302 without primary-source confirmation.
+4. Joe’s Garage unit/address notation needs manual confirmation before changing any coordinates.
+5. Banana Record’s current floor candidate remains 5F; flag the contradictory 2F sentence as stale page content.
+6. No store JSON, map code, coordinates, main branch, or public deployment was changed. This is an audit-only report update.
