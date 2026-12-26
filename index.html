@@ -106,17 +106,19 @@ h1{color:#f0eadb}
 .shop-card-link+ .shop-card-link{background:#9b8050}
 @media(max-width:600px){.panel-toggle{color:#d4bd8a}}
 
+.sirpass-nav{display:inline-block;margin-top:8px;padding:5px 8px;border:1px solid #b69a63;color:#d4bd8a;text-decoration:none;font-size:9px;letter-spacing:.16em;background:#17211b}.sirpass-nav:hover{background:#526d50;color:#fff8e8}
 </style>
 </head>
 <body>
 <div id="map" aria-label="京都市の地図"></div>
-<header class="top"><div class="brand"><div class="eyebrow">VINYL DIG — DISCOVER KYOTO</div><h1>KYOTO RECORD MAP</h1></div><div class="mode" aria-label="地図表示切替"><button id="real" class="active">REAL 3D</button><button id="mini">MINIATURE</button></div></header>
+<header class="top"><div class="brand"><div class="eyebrow">VINYL DIG — DISCOVER KYOTO</div><h1>KYOTO RECORD MAP</h1><a class="sirpass-nav" href="https://www.sirpass.jp/" target="_blank" rel="noopener">SIRPASS KYOTO ↗</a></div><div class="mode" aria-label="地図表示切替"><button id="real" class="active">REAL 3D</button><button id="mini">MINIATURE</button></div></header>
 <section class="panel collapsed" id="searchpanel"><button class="panel-toggle" id="paneltoggle" type="button"><span>FIND YOUR NEXT DIG · SEARCH & GENRE</span><span id="panelarrow">＋</span></button><h2>THE GRID OF KYOTO</h2><div class="grid-note"><b>田の字エリア</b><span>御池通〜五条通 × 堀川通〜河原町通</span><small>東西と南北の通りが交差する、京都の中心街を歩く。</small><button id="gridfocus" type="button">碁盤の目の中心へ戻る ↗</button></div><h2 style="margin-top:15px">FIND YOUR NEXT DIG</h2><div class="search"><input id="q" type="search" placeholder="店名・京都市内のエリアで検索" aria-label="店名・エリアで検索"><button id="clear">CLEAR</button></div><div class="filters" id="filters"></div><p class="status" id="status">京都中心部の碁盤の目を基準にレコード店を探せます。営業時間・臨時休業は訪問前に公式情報をご確認ください。</p></section>
 <footer class="foot"><span>KYOTO CITY · 11 WARDS ONLY</span><span id="scale">KYOTO CITY · 11 WARDS</span></footer>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 const genres=['ALL','HIP-HOP','R&B','SOUL','FUNK','JAZZ','DISCO','HOUSE','TECHNO','ROCK','CITY POP','J-POP','AMBIENT','REGGAE','LATIN','INDIE POP'];
 const shops=[
+{id:'sirpass',name:'SIRPASS KYOTO',area:'下京区・七条エリア',genres:['FASHION','CULTURE'],lat:34.9903,lng:135.7437,address:'〒600-8841 京都市下京区朱雀正会町12（七条通付近）',hours:'水・土・日・祝 13:00–19:00（訪問前に要確認）',phone:'075-285-4828',url:'https://www.sirpass.jp/',source:'公式案内・店舗掲載情報（位置は町域代表点を基準とした概略）'},
 {id:'tower-vinyl',name:'TOWER VINYL京都店',area:'中京区',genres:['HIP-HOP','R&B','SOUL','FUNK','JAZZ','DISCO','HOUSE','TECHNO','ROCK','CITY POP','J-POP'],lat:35.0038,lng:135.7682,address:'京都市中京区河原町通四条上る米屋町385 河原町オーパ5F',hours:'11:00–21:00／不定休',phone:'075-366-5951',url:'https://cdfront.tower.jp/store/kinki/TOWER_VINYL_Kyoto',source:'公式店舗情報'},
 {id:'jet-set',name:'JET SET KYOTO',area:'中京区',genres:['HIP-HOP','R&B','SOUL','JAZZ','HOUSE','TECHNO','REGGAE','ROCK','INDIE POP'],lat:35.0096,lng:135.7684,address:'京都市中京区河原町三条上ル下丸屋町410 ユニティー河原町ビル4F',hours:'12:00–20:00／1月1日休',phone:'075-253-3530',url:'https://recordstoreday.jp/storeinfoarea/京都府/',source:'Record Store Day Japan'},
 {id:'vivrant',name:'Vivrant Disc Store',area:'下京区',genres:['HIP-HOP','R&B','SOUL','FUNK','JAZZ'],lat:35.0029,lng:135.7685,address:'〒600-8031 京都市下京区貞安前之町586 寺町綾小路ビル4F',hours:'13:00–20:00／営業日は公式情報で要確認',phone:'090-6378-9341',url:'https://vivrantdiscstore.com/',source:'現行店舗情報・地図事業者情報（旧住所情報と不一致）'},
