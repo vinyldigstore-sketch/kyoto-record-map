@@ -1,4 +1,5 @@
 name: Deploy KYOTO RECORD MAP to GitHub Pages
+# Deployment retry requested after map rendering recovery
 
 on:
   push:
