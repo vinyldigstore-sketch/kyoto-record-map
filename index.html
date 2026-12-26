@@ -15,9 +15,9 @@
 .top{position:absolute;z-index:3;top:env(safe-area-inset-top,12px);left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.brand,.mode{pointer-events:auto;background:#f2e8d4ee;border:1px solid #a99a7c;border-radius:2px;box-shadow:0 8px 28px #594a3030}.brand{padding:13px 16px}.eyebrow{font-size:9px;letter-spacing:.24em;color:var(--gold)}h1{font:500 17px Georgia,serif;letter-spacing:.09em;margin:5px 0 0}.mode{display:flex;padding:4px;gap:3px}.mode button,.search button{border:0;background:transparent;color:var(--muted);padding:9px 11px;font-size:11px;letter-spacing:.05em}.mode button.active{background:var(--gold);color:#171714}
 .panel{position:absolute;z-index:2;left:14px;top:112px;width:min(310px,calc(100vw - 28px));background:#f0e6d1ed;border:1px solid #a99a7c;padding:15px;backdrop-filter:blur(12px);box-shadow:0 12px 36px #594a3030}.panel-toggle{display:none}.panel h2{font:500 15px Georgia,serif;letter-spacing:.08em;margin:0 0 12px}.search{display:flex;border:1px solid #b7a88d;background:#e8dcc3}.search input{min-width:0;flex:1;background:transparent;border:0;padding:11px;color:#38372f;outline:none;font-size:13px}.search button{color:var(--gold)}.filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chip{border:1px solid #a99a7c;background:transparent;color:#5c594d;border-radius:2px;padding:6px 8px;font-size:10px}.chip.active{background:#526d50;color:#f6ecd8;border-color:#526d50}.grid-note{border:1px solid #b7a88d;background:linear-gradient(135deg,#e7dbc2,#f4ead6);padding:10px 11px;margin:0 0 12px;display:grid;gap:5px}.grid-note b{font:500 13px Georgia,serif;letter-spacing:.08em;color:#526d50}.grid-note span{font-size:10px;color:var(--cream);line-height:1.5}.grid-note small{font-size:9px;color:var(--muted);line-height:1.5}.grid-note button{justify-self:start;margin-top:4px;padding:6px 9px;background:transparent;border:1px solid #75836a;color:#526d50;font-size:10px}.status{font-size:11px;line-height:1.7;color:var(--muted);margin:13px 0 0}.foot{position:absolute;z-index:2;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.foot span{font-size:9px;letter-spacing:.16em;color:#4c4b40;background:#f0e6d1e8;padding:8px 10px;border:1px solid #a99a7c}.maplibregl-ctrl-group{background:#f0e6d1!important;border:1px solid #a99a7c!important}.maplibregl-popup-content{background:#f2e8d4;color:#38372f;border:1px solid #75836a;font-size:12px;box-shadow:0 5px 20px #594a3030}.maplibregl-popup-tip{border-top-color:#f2e8d4!important}
 .landmark-marker{width:76px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer;background:transparent;border:0;padding:0;filter:drop-shadow(0 1px 1px #fff4)}
-.landmark-art{width:96px;height:64px;display:flex;align-items:flex-end;justify-content:center;background:transparent;border:0}
+.landmark-art{width:120px;height:75px;display:flex;align-items:flex-end;justify-content:center;background:transparent;border:0}
 .landmark-art svg{width:86px;height:64px;overflow:visible}
-.landmark-photo{background-image:url('https://raw.githubusercontent.com/vinyldigstore-sketch/kyoto-record-map/main/assets/landmarks/kyoto-landmarks.webp');background-repeat:no-repeat;background-size:480px 128px}
+.landmark-photo{background-image:url('assets/landmarks/kyoto-landmarks.webp');background-repeat:no-repeat;background-size:480px 150px;background-position:0 0}
 .landmark-marker{width:96px}
 .landmark-label{margin-top:-1px;padding:2px 5px;background:#f5ecd9e8;color:#354535;font:600 9px/1.2 Georgia,serif;white-space:nowrap}
 .landmark-marker:active .landmark-art{transform:scale(1.08)}
@@ -60,18 +60,18 @@ map.on('load',()=>{
  map.addLayer({id:'shop-halo',type:'circle',source:'shops',filter:['!',['has','point_count']],paint:{'circle-radius':15,'circle-color':'#526d50','circle-opacity':.18}});renderShops();addLandmarks();
 });
 const landmarks=[
-{id:'imperial',name:'京都御所',kind:'palace',sprite:1,lng:135.7621,lat:35.0254,desc:'京都御苑の中心に位置する歴史的な御所。'},
-{id:'nijo',name:'二条城',kind:'castle',sprite:2,lng:135.7483,lat:35.0142,desc:'徳川家ゆかりの城郭。二の丸御殿と庭園で知られる。'},
+{id:'imperial',name:'京都御所',kind:'palace',artIndex:3,lng:135.7621,lat:35.0254,desc:'京都御苑の中心に位置する歴史的な御所。'},
+{id:'nijo',name:'二条城',kind:'castle',artIndex:1,lng:135.7483,lat:35.0142,desc:'徳川家ゆかりの城郭。二の丸御殿と庭園で知られる。'},
 {id:'yasaka',name:'八坂神社',kind:'yasaka',lng:135.7786,lat:35.0037,desc:'祇園の中心にある神社。祇園祭で知られる。'},
-{id:'kiyomizu',name:'清水寺',kind:'kiyomizu',sprite:4,lng:135.7850,lat:34.9949,desc:'東山の舞台から京都市街を望む寺院。'},
-{id:'tower',name:'京都タワー',kind:'tower',sprite:5,lng:135.7593,lat:34.9875,desc:'京都駅前に立つランドマークタワー。'},
-{id:'station',name:'京都駅',kind:'station',sprite:6,lng:135.7588,lat:34.9855,desc:'京都の玄関口となる主要駅。'},
-{id:'fushimi',name:'伏見稲荷大社',kind:'fushimi',sprite:8,lng:135.7727,lat:34.9671,desc:'千本鳥居で知られる稲荷信仰の総本宮。'},
-{id:'kinkaku',name:'金閣寺',kind:'kinkaku',sprite:0,lng:135.7292,lat:35.0394,desc:'金箔の舎利殿と鏡湖池で知られる寺院。'},
+{id:'kiyomizu',name:'清水寺',kind:'kiyomizu',artIndex:2,lng:135.7850,lat:34.9949,desc:'東山の舞台から京都市街を望む寺院。'},
+{id:'tower',name:'京都タワー',kind:'tower',artIndex:6,lng:135.7593,lat:34.9875,desc:'京都駅前に立つランドマークタワー。'},
+{id:'station',name:'京都駅',kind:'station',artIndex:6,lng:135.7588,lat:34.9855,desc:'京都の玄関口となる主要駅。'},
+{id:'fushimi',name:'伏見稲荷大社',kind:'fushimi',artIndex:4,lng:135.7727,lat:34.9671,desc:'千本鳥居で知られる稲荷信仰の総本宮。'},
+{id:'kinkaku',name:'金閣寺',kind:'kinkaku',lng:135.7292,lat:35.0394,desc:'金箔の舎利殿と鏡湖池で知られる寺院。'},
 {id:'ginkaku',name:'銀閣寺',kind:'ginkaku',lng:135.7982,lat:35.0270,desc:'東山文化を伝える庭園と銀閣。'},
-{id:'arashiyama',name:'嵐山',kind:'bridge',sprite:3,lng:135.6778,lat:35.0094,desc:'桂川と渡月橋、山並みが広がる景勝地。'},
-{id:'toji',name:'東寺',kind:'temple',sprite:7,lng:135.7478,lat:34.9805,desc:'五重塔で知られる世界遺産の寺院。'},
-{id:'conference',name:'京都国際会館',kind:'palace',sprite:9,lng:135.7850,lat:35.0618,desc:'宝ヶ池に位置する国際会議施設。'}
+{id:'arashiyama',name:'嵐山',kind:'bridge',artIndex:0,lng:135.6778,lat:35.0094,desc:'桂川と渡月橋、山並みが広がる景勝地。'},
+{id:'toji',name:'東寺',kind:'temple',artIndex:5,lng:135.7478,lat:34.9805,desc:'五重塔で知られる世界遺産の寺院。'},
+{id:'conference',name:'京都国際会館',kind:'palace',artIndex:7,lng:135.7850,lat:35.0618,desc:'宝ヶ池に位置する国際会議施設。'}
 ];
 function landmarkSVG(kind){
 const forest='#526c50',deep='#354b3d',sage='#87947b',sand='#c9b58a',roof='#6c765f',river='#6d9aaa',paper='#eee4cf',brick='#a75d46';
@@ -94,7 +94,7 @@ function addLandmarks(){
 landmarks.forEach(place=>{
 const el=document.createElement('button');
 el.type='button';el.className='landmark-marker';el.setAttribute('aria-label',place.name);
-const art=place.sprite!==undefined?'<span class="landmark-art landmark-photo" style="background-position:-'+((place.sprite%5)*96)+'px -'+(Math.floor(place.sprite/5)*64)+'px"></span>':'<span class="landmark-art">'+landmarkSVG(place.kind)+'</span>';el.innerHTML=art+'<span class="landmark-label">'+place.name+'</span>';
+const art=place.artIndex!==undefined?'<span class="landmark-art landmark-photo" style="background-position:-'+((place.artIndex%4)*120)+'px -'+(Math.floor(place.artIndex/4)*75)+'px"></span>':'<span class="landmark-art">'+landmarkSVG(place.kind)+'</span>';el.innerHTML=art+'<span class="landmark-label">'+place.name+'</span>';
 el.addEventListener('click',ev=>{
 ev.stopPropagation();
 const html='<div class="landmark-popup"><h3>'+place.name+'</h3><p>'+place.desc+'</p></div>';
