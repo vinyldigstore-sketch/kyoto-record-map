@@ -277,3 +277,46 @@ The current official SUPER MILK site confirms the relocation to 富小路通り�
 - ART ROCK NO.1 map feature: https://mapcarta.com/N11761482215
 - JET SET KYOTO: https://recordstoreday.jp/storeinfo/jet-set-kyoto/
 - Plastic Soul Records official address: https://www.plasticsoulrecord.com/about
+
+
+## Seventh-pass Google Maps embedded-coordinate comparison — 2026-12-27
+
+This pass extracted the coordinate query values embedded in Google Maps links exposed by Album Sweet store pages, and compared them with the 24 legacy coordinate pairs in main/index.html. Important caveat: the source pages themselves state that some coordinates use the University of Tokyo CSIS simple-geocoding experiment. These are therefore address/geocoder comparison points, not proof of a shop entrance pin. They are useful for finding inconsistencies, but must not be promoted to `verified` without checking the actual Google Maps place pin / entrance.
+
+### Coordinate deltas observed
+
+| Store | Legacy main coordinate | Album Sweet Google Maps embed coordinate | Approx. distance | Assessment |
+|---|---:|---:|---:|---|
+| ART ROCK NO.1 | 35.012900, 135.768780 | 35.012615, 135.768753 | 32 m | Both are near the current Assolti Kawaramachi Nijo Building address. Use as a discrepancy alert only; not entrance-certified. |
+| Vivrant Disc Store | 35.001800, 135.766200 | 35.003120, 135.766693 | 154 m | Significant mismatch. Current official legal disclosure gives the Teramachi-Ayanokoji Building 4F address and direct Google Maps search link, while Album Sweet's embedded point appears to be a generic geocoded address point. Do not replace the legacy coordinate with the Album Sweet point. Inspect the official Google Maps destination manually. |
+| JET SET KYOTO | 35.009600, 135.768400 | 35.010254, 135.768784 | 81 m | Both are in the Kawaramachi-Sanjo area, but the delta is large enough to require exact place-pin review. Do not select either automatically. |
+| TOWER VINYL Kyoto | 35.004476, 135.768937 | 35.004379, 135.769104 | 19 m | Close building-level agreement with Kawaramachi OPA 5F. Still not a floor-level entrance coordinate. |
+| Meditations | 35.019519, 135.769182 | 35.019409, 135.769241 | 13 m | Close address-level agreement for Kasuga Building. Still not a verified entrance pin. |
+| Banana Record Kyoto | 35.003933, 135.766231 | 35.003834, 135.765976 | 26 m | Close building-area agreement, but the Album Sweet listing says 2F while current Banana detailed page, Camera no Naniwa facility page, and business listing say 5F. Use 5F as current floor candidate; do not infer entrance from geocoder point. |
+
+### Official Google Maps link review
+
+- SUPER MILK official access link opens a Google Maps search for `京都市中京区 皇都ビル` rather than exposing a coordinate in the page source. The official site confirms the new shop is at 富小路通り六角下る 皇都ビル3F 302. The old coordinate is quarantined; no replacement coordinate is assigned. Official source: https://super-milk.com/ .
+- ART ROCK NO.1 Album Sweet Google Maps embed query exposes 35.012615, 135.768753. The legacy coordinate 35.0129, 135.76878 is about 32 m away. The official ART ROCK site confirms Assolti Kawaramachi Nijo Building 7F at Ichinofunairi-cho 374. The official current address should govern; coordinate selection awaits direct map pin/entrance review. Sources: https://artrock-1.com/ and https://album-sweet.com/record-shops/113 .
+- Vivrant Disc Store official legal disclosure confirms the current address at 〒600-8031 京都市下京区貞安前之町586 寺町綾小路ビル4F and provides a Google Maps link. The Album Sweet embed point is 154 m away from the legacy point, and its own page warns that some store coordinates use CSIS geocoding. Therefore the 154 m delta is not evidence that either point is the storefront entrance. Official source: https://vivrantdiscstore.com/help/tradelaw .
+
+### Current gate
+
+1. No coordinate in this seventh pass is promoted to `verified`.
+2. Keep SUPER MILK old coordinate quarantined; normalized address is the official new 皇都ビル3F 302 location.
+3. Keep Vivrant, JET SET and ART ROCK in the manual entrance-pin queue due coordinate deltas of approximately 154 m, 81 m and 32 m respectively.
+4. TOWER VINYL, Meditations and Banana have close address-area coordinate agreement (about 19 m, 13 m and 26 m), but remain `needs_review` because building-area/geocoder agreement is not an entrance check.
+5. The existing legacy map's `googleMapVerifiedPins` and `mapVerified` flags remain invalid as verification evidence.
+
+**No coordinates, store JSON, map code, main branch, or public deployment were changed. This remains an audit-only update.**
+
+### Source links
+- SUPER MILK official Google Maps access link: https://super-milk.com/
+- ART ROCK NO.1 official site: https://artrock-1.com/
+- ART ROCK NO.1 Album Sweet map page: https://album-sweet.com/record-shops/113
+- Vivrant Disc Store official legal disclosure: https://vivrantdiscstore.com/help/tradelaw
+- Vivrant Disc Store Album Sweet map page: https://album-sweet.com/record-shops/153
+- JET SET KYOTO Album Sweet map page: https://album-sweet.com/record-shops/155
+- TOWER VINYL Kyoto Album Sweet map page: https://album-sweet.com/record-shops/1364
+- Meditations Album Sweet map page: https://album-sweet.com/record-shops/154
+- Banana Record Kyoto Album Sweet map page: https://album-sweet.com/record-shops/157
