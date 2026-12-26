@@ -386,3 +386,37 @@ This pass opened current official access pages and followed their Google Maps li
 3. 100000t's official 2F and address are confirmed; its directions URL does not provide a numeric coordinate in this retrieval.
 4. Toradra and Plastic Soul have current primary-source support for store eligibility, address and floor/address as applicable, but their exact map coordinates remain unverified.
 5. No store JSON, map code, coordinates, main branch, or public deployment was changed. This remains an audit-only update.
+
+
+## Tenth-pass review — official Google Maps destinations for priority stores — 2026-12-27
+
+This pass followed the Google Maps links exposed by current official access pages / current shop guides for Vivrant Disc Store, JET SET Kyoto, ART ROCK NO.1 and SUPER MILK. The important outcome is that a Google Maps URL can itself be stale or merely a search query; it must not be treated as proof of a current storefront pin.
+
+### Priority-store results
+
+| Store | Primary-source / map-link result | Coordinate decision |
+|---|---|---|
+| Vivrant Disc Store | Current shop guide updated 2026-12-07 states 〒600-8031 京都市下京区貞安前之町586 寺町綾小路ビル4F. Its Google Maps link is a search URL for the full current address and shop name, not a coordinate-bearing place URL. Current Business listing independently matches the same address and 4F. Older Record Store Day Japan listing still points to the former Minami-ku address and must not be used. | Address and 4F confirmed. No exact numeric pin extracted from the official Google Maps search destination. Retain needs_review for entrance coordinate; discard the old Minami-ku address as stale. |
+| JET SET Kyoto | Current shop guide updated 2026-12-07 states 下丸屋町410 ユニティー河原町ビル4F. Its Google Maps link is a search URL for the address + store name, not a coordinate-bearing pin. Current Business listing independently matches 4F. Older directory pages still show 6F, but current shop guide, current Business listing, RSD listing and other current store guides converge on 4F. | 4F confirmed as current floor. No numeric place coordinate extracted from the official destination; retain needs_review for entrance pin. Do not use 6F. |
+| ART ROCK NO.1 | Current official page confirms 一之船入町374 アソルティ河原町二条ビル7F and identifies the building as the southwest corner of Kawaramachi Nijo intersection, south of the 7-Eleven. However, the Google Maps iframe embedded on the same official page resolves to center coordinates 35.0079113741, 135.7634049510 and a place ID different from the current business listing. That point is near the former Shirokabe-cho/FSS Building address, not the current Ichinofunairi-cho address. Current Business listing identifies the correct current address and 7F; OSM/Mapcarta has a current-address point near 35.0129, 135.76878. | Critical stale-map defect: quarantine the official-page iframe coordinates; do not use 35.007911, 135.763405. Keep current official address and 7F. Existing 35.0129,135.76878 is consistent with the current building area but remains only a building/place candidate, not a verified entrance pin. The official site needs its embedded map corrected by the shop. |
+| SUPER MILK | Current official page confirms relocation to 富小路通六角下る 皇都ビル3F 302 and provides a Google Maps search URL for 皇都ビル, not a coordinate-bearing place pin. Current Business listing matches 〒604-8064 京都市中京区骨屋之町556 皇都ビル302号. | New address, floor and room confirmed. Old legacy coordinate remains quarantined. No replacement numeric coordinate extracted from the official map search destination. |
+
+### Sources
+- Vivrant current shop guide / Google Maps search link: https://horirecords.com/ja/record-shops/vivrant-disc-store
+- Vivrant current Business listing: Google Business result for Vivrant Disc Store, 〒600-8031 京都市下京区貞安前之町586 寺町綾小路ビル4F.
+- Vivrant outdated RSD listing: https://recordstoreday.jp/storeinfo/vivrant-disc-store/
+- JET SET current shop guide / Google Maps search link: https://horirecords.com/ja/record-shops/jet-set-kyoto
+- JET SET current Business listing: Google Business result for JET SET Kyoto Store, 〒604-8006 京都市中京区下丸屋町410 ユニティー河原町ビル4F.
+- JET SET older 6F directory example: https://www.ekiten.jp/shop_1531601/
+- ART ROCK official current page and embedded map: https://artrock-1.com/
+- ART ROCK current Business listing: Google Business result for ART ROCK NO.1, 〒604-0924 京都市中京区一之船入町374 7F.
+- ART ROCK OSM/Mapcarta current building-area point: https://mapcarta.com/N11761482215
+- ART ROCK official 2022 relocation notice: https://artrock-1.com/2022/10/15/information-12/
+- SUPER MILK official current page and map search link: https://super-milk.com/
+
+### Tenth-pass gate
+1. Vivrant and JET SET have current address/floor confirmation, but their Google Maps links are search URLs; exact numeric entrance coordinates remain unverified.
+2. ART ROCK's official page contains a stale embedded map destination. Its map iframe coordinate 35.007911, 135.763405 is associated with the former location and must be quarantined. The current address is 一之船入町374 アソルティ河原町二条ビル7F.
+3. SUPER MILK's new address and 3F 302 location are confirmed; old coordinate stays quarantined and no replacement is guessed.
+4. Do not infer exact shop-floor entrance pins from building-level coordinates or search URLs.
+5. No store JSON, map code, coordinates, main branch, or public deployment was changed. This is an audit-only update.
