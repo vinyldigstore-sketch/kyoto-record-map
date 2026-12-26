@@ -420,3 +420,40 @@ This pass followed the Google Maps links exposed by current official access page
 3. SUPER MILK's new address and 3F 302 location are confirmed; old coordinate stays quarantined and no replacement is guessed.
 4. Do not infer exact shop-floor entrance pins from building-level coordinates or search URLs.
 5. No store JSON, map code, coordinates, main branch, or public deployment was changed. This is an audit-only update.
+
+
+## Eleventh-pass review — additional embedded map coordinate comparison — 2026-12-27
+
+This pass extracted coordinates from official or directory-linked Google Maps URLs for Hitozoku Record, DAVADA COFFEE & RECORDS and T&T RECORD, and checked the current official Face Records / Sixth Garden access links.
+
+### Coordinate comparisons
+
+| Store | Legacy coordinate | Linked Google Maps coordinate | Approx. delta | Assessment |
+|---|---:|---:|---:|---|
+| Hitozoku Record | 35.0071005804, 135.7680239153 | 35.007100580356926, 135.7680239152586 | effectively 0 m | Exact numeric match. The current official site has a Google Maps iframe and confirms the record shop address at 森川タバコ店2F, 271-4 北車屋町. This is strong address/place-point consistency, but the embedded map center is not independent proof of the 2F entrance. Keep needs_review until the exact store pin is visually checked. |
+| DAVADA COFFEE & RECORDS | 34.9897, 135.7648 | 34.989043, 135.764019 | about 102 m | Noticeable discrepancy. The linked map URL uses a direct coordinate query; address sources converge on 材木町469-11. Neither point is certified as the storefront entrance. Keep both as comparison evidence; do not replace legacy coordinate automatically. |
+| T&T RECORD | 35.0090, 135.7598 | 35.012901, 135.757858 | about 468 m | Large discrepancy. Album Sweet explicitly warns that some store coordinates use CSIS simple geocoding. The coordinate must be treated as a generic/geocoded point, not a storefront pin. Do not move the map marker based on it. Current address listing says KOGA FLAT 201, 蛸薬師町280. |
+
+### Official map-link limitations
+
+- Face Records Kyoto official page confirms Kyoto Takashimaya S.C. T8 4F and provides a shortened Google Maps URL. The short URL was not resolvable by this retrieval, so no coordinate is assigned from it.
+- Sixth Garden official page confirms メタボ岡崎201 / 2F and provides a shortened Google Maps URL. The short URL was not resolvable by this retrieval, so no coordinate is assigned.
+- Hitozoku official page exposes an iframe URL with coordinates 35.007100580356926, 135.7680239152586 and current business calendar entries. Its address is 森川タバコ店2F, 271-4 北車屋町.
+- DAVADA directory map link exposes query coordinate 34.989043, 135.764019. The current address is 材木町469-11.
+- T&T Album Sweet Google Map link exposes 35.012901, 135.757858, while the page explicitly states that some store coordinates use CSIS geocoding. Current business listing identifies KOGA FLAT 201 at 蛸薬師町280.
+
+### Sources
+- Hitozoku official site and map iframe: https://hitozoku.com/
+- Hitozoku official map iframe URL: https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3267.984202209552!2d135.7680239152586!3d35.007100580356926
+- DAVADA directory page and map link: https://recoya.net/en/stores/davada-coffeerecords/
+- DAVADA map coordinate URL: https://maps.google.com/maps?q=34.989043%2C135.764019
+- T&T RECORD Album Sweet page and map link: https://album-sweet.com/record-shops/1373
+- Face Records Kyoto official access page: https://kyoto.facerecords.com/
+- Sixth Garden official access page: https://sixthgarden.com/pages/anout
+
+### Eleventh-pass gate
+1. Hitozoku's official embedded map center exactly matches the legacy coordinate; this is a strong consistency result but still not a floor-entrance certification.
+2. DAVADA has an approximately 102 m coordinate discrepancy; hold for manual Google Maps place-pin inspection.
+3. T&T has an approximately 468 m discrepancy against a CSIS-warning directory map coordinate; do not change its marker based on this generic point.
+4. Face Records and Sixth Garden shortened map links did not yield numeric coordinates; keep existing coordinates unverified.
+5. No store JSON, map code, coordinates, main branch, or public deployment was changed. This remains an audit-only update.
