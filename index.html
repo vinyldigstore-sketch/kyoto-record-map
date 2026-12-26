@@ -15,6 +15,56 @@
 .top{position:absolute;z-index:3;top:env(safe-area-inset-top,12px);left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.brand,.mode{pointer-events:auto;background:#f2e8d4ee;border:1px solid #a99a7c;border-radius:2px;box-shadow:0 8px 28px #594a3030}.brand{padding:13px 16px}.eyebrow{font-size:9px;letter-spacing:.24em;color:var(--gold)}h1{font:500 17px Georgia,serif;letter-spacing:.09em;margin:5px 0 0}.mode{display:flex;padding:4px;gap:3px}.mode button,.search button{border:0;background:transparent;color:var(--muted);padding:9px 11px;font-size:11px;letter-spacing:.05em}.mode button.active{background:var(--gold);color:#171714}
 .panel{position:absolute;z-index:2;left:14px;top:112px;width:min(310px,calc(100vw - 28px));background:#f0e6d1ed;border:1px solid #a99a7c;padding:15px;backdrop-filter:blur(12px);box-shadow:0 12px 36px #594a3030}.panel-toggle{display:none}.panel h2{font:500 15px Georgia,serif;letter-spacing:.08em;margin:0 0 12px}.search{display:flex;border:1px solid #b7a88d;background:#e8dcc3}.search input{min-width:0;flex:1;background:transparent;border:0;padding:11px;color:#38372f;outline:none;font-size:13px}.search button{color:var(--gold)}.filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chip{border:1px solid #a99a7c;background:transparent;color:#5c594d;border-radius:2px;padding:6px 8px;font-size:10px}.chip.active{background:#526d50;color:#f6ecd8;border-color:#526d50}.grid-note{border:1px solid #b7a88d;background:linear-gradient(135deg,#e7dbc2,#f4ead6);padding:10px 11px;margin:0 0 12px;display:grid;gap:5px}.grid-note b{font:500 13px Georgia,serif;letter-spacing:.08em;color:#526d50}.grid-note span{font-size:10px;color:var(--cream);line-height:1.5}.grid-note small{font-size:9px;color:var(--muted);line-height:1.5}.grid-note button{justify-self:start;margin-top:4px;padding:6px 9px;background:transparent;border:1px solid #75836a;color:#526d50;font-size:10px}.status{font-size:11px;line-height:1.7;color:var(--muted);margin:13px 0 0}.foot{position:absolute;z-index:2;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.foot span{font-size:9px;letter-spacing:.16em;color:#4c4b40;background:#f0e6d1e8;padding:8px 10px;border:1px solid #a99a7c}.maplibregl-ctrl-group{background:#f0e6d1!important;border:1px solid #a99a7c!important}.maplibregl-popup-content{background:#f2e8d4;color:#38372f;border:1px solid #75836a;font-size:12px;box-shadow:0 5px 20px #594a3030}.maplibregl-popup-tip{border-top-color:#f2e8d4!important}
 @media(max-width:600px){.panel{top:auto;bottom:76px;width:calc(100vw - 28px);max-height:48vh;overflow:auto;padding:10px 12px}.panel.collapsed{max-height:none;padding:8px 10px}.panel.collapsed>*:not(.panel-toggle){display:none}.panel-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;border:0;background:transparent;color:#526d50;font:600 11px Georgia,serif;letter-spacing:.1em;padding:5px 2px}.panel h2{font-size:13px;margin:0 0 8px}.grid-note{display:none}.brand{padding:10px 12px}h1{font-size:14px}.mode button{padding:8px 7px;font-size:10px}.foot{bottom:calc(12px + env(safe-area-inset-bottom,0px))}.foot #scale{display:none}}
+
+/* DESIGN POLISH — editorial map, refined shop markers and responsive panels */
+.brand{border-color:#9f9278;box-shadow:0 10px 32px rgba(55,45,29,.16)}
+.eyebrow{font-weight:600;letter-spacing:.26em}
+h1{letter-spacing:.12em}
+.mode{border-color:#9f9278;box-shadow:0 10px 32px rgba(55,45,29,.14)}
+.mode button{border-radius:1px;transition:background .2s,color .2s}
+.mode button.active{background:#435b43;color:#fff8e8}
+.panel{border-color:#a99a7c;box-shadow:0 16px 42px rgba(55,45,29,.17)}
+.panel h2{letter-spacing:.11em}
+.search:focus-within{outline:2px solid rgba(82,109,80,.25);outline-offset:2px}
+.search input::placeholder{color:#8a816f}
+.chip{transition:background .18s,border-color .18s,color .18s}
+.chip:focus-visible,.mode button:focus-visible,.search button:focus-visible,.panel-toggle:focus-visible{outline:2px solid #526d50;outline-offset:2px}
+.chip.active{background:#435b43;border-color:#435b43}
+.foot span{backdrop-filter:blur(8px);box-shadow:0 4px 18px rgba(55,45,29,.08)}
+.maplibregl-ctrl-group{overflow:hidden;box-shadow:0 5px 18px rgba(55,45,29,.16)!important}
+.maplibregl-ctrl-group button{width:34px;height:34px}
+.maplibregl-ctrl-group button+button{border-top:1px solid #c8baa0}
+.maplibregl-popup{max-width:min(330px,calc(100vw - 34px))!important}
+.maplibregl-popup-content{padding:0!important;border:1px solid #9c8d70!important;border-radius:2px!important;overflow:hidden;box-shadow:0 14px 36px rgba(42,35,24,.22)!important}
+.maplibregl-popup-close-button{right:7px;top:5px;color:#526d50;font-size:20px;padding:3px 7px}
+.maplibregl-popup-tip{border-top-color:#f2e8d4!important}
+.shop-card{min-width:230px;max-width:290px;padding:16px 16px 14px;background:linear-gradient(145deg,#f5ecd9,#e9ddc4)}
+.shop-card-kicker{font-size:9px;letter-spacing:.2em;color:#526d50;margin-bottom:7px}
+.shop-card-title{font:600 17px Georgia,serif;line-height:1.3;letter-spacing:.02em;padding-right:14px}
+.shop-card-area{font-size:10px;color:#777363;margin-top:5px}
+.shop-card-genres{display:flex;flex-wrap:wrap;gap:5px;margin:11px 0}
+.shop-card-genres span{font-size:9px;letter-spacing:.05em;border:1px solid #b7a88d;padding:4px 6px;color:#565346}
+.shop-card-detail{font-size:11px;line-height:1.65;color:#4b493f;margin-top:7px;overflow-wrap:anywhere}
+.shop-card-source{font-size:9px;color:#8a816f;margin-top:10px;border-top:1px solid #d0c2a8;padding-top:8px}
+.shop-card-link{display:inline-block;margin-top:10px;padding:8px 11px;background:#435b43;color:#fff8e8!important;text-decoration:none;font-size:10px;letter-spacing:.06em}
+@media(max-width:600px){
+ .top{left:10px;right:10px}
+ .brand{padding:9px 11px}
+ .eyebrow{font-size:8px;letter-spacing:.19em}
+ h1{font-size:13px;letter-spacing:.08em}
+ .mode{padding:3px;gap:2px}
+ .mode button{padding:8px 7px;font-size:9px}
+ .panel{left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom,0px));width:auto;max-height:44vh;padding:11px 12px}
+ .panel.collapsed{padding:8px 10px}
+ .filters{gap:5px}
+ .chip{padding:7px 8px;font-size:9px}
+ .status{font-size:10px;margin-top:9px}
+ .foot{left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom,0px))}
+ .foot span{font-size:8px;padding:6px 8px}
+ .maplibregl-ctrl-bottom-right{right:7px;bottom:calc(7px + env(safe-area-inset-bottom,0px))}
+ .shop-card{min-width:205px;max-width:260px;padding:14px}
+}
+
 </style>
 </head>
 <body>
@@ -52,8 +102,8 @@ map.on('load',()=>{
  const label=layers.find(l=>l.type==='symbol'&&l.layout&&l.layout['text-field']);
  if(label)map.setLayoutProperty(label.id,'text-field',['coalesce',['get','name:ja'],['get','name']]);
  map.addSource('shops',{type:'geojson',data:{type:'FeatureCollection',features:[]},cluster:true,clusterMaxZoom:14,clusterRadius:42});
- map.addLayer({id:'shop-clusters',type:'circle',source:'shops',filter:['has','point_count'],paint:{'circle-color':'#526d50','circle-radius':['step',['get','point_count'],17,5,21,10,25],'circle-stroke-color':'#f2e8d5','circle-stroke-width':2}});map.addLayer({id:'shop-cluster-count',type:'symbol',source:'shops',filter:['has','point_count'],layout:{'text-field':['get','point_count_abbreviated'],'text-font':['Open Sans Bold'],'text-size':12},paint:{'text-color':'#fff8e8'}});map.addLayer({id:'shop-points',type:'circle',source:'shops',filter:['!',['has','point_count']],paint:{'circle-radius':8,'circle-color':'#526d50','circle-stroke-color':'#f2e8d5','circle-stroke-width':2}});
- map.addLayer({id:'shop-halo',type:'circle',source:'shops',filter:['!',['has','point_count']],paint:{'circle-radius':15,'circle-color':'#526d50','circle-opacity':.18}});renderShops();
+ map.addLayer({id:'shop-clusters',type:'circle',source:'shops',filter:['has','point_count'],paint:{'circle-color':'#526d50','circle-radius':['step',['get','point_count'],17,5,21,10,25],'circle-stroke-color':'#f2e8d5','circle-stroke-width':2}});map.addLayer({id:'shop-cluster-count',type:'symbol',source:'shops',filter:['has','point_count'],layout:{'text-field':['get','point_count_abbreviated'],'text-font':['Open Sans Bold'],'text-size':12},paint:{'text-color':'#fff8e8'}});map.addLayer({id:'shop-points',type:'circle',source:'shops',filter:['!',['has','point_count']],paint:{'circle-radius':7,'circle-color':'#435b43','circle-stroke-color':'#f7eedc','circle-stroke-width':2.5}});
+ map.addLayer({id:'shop-halo',type:'circle',source:'shops',filter:['!',['has','point_count']],paint:{'circle-radius':14,'circle-color':'#435b43','circle-opacity':.22}});renderShops();
 });
 function drawFilters(){const el=document.getElementById('filters');el.innerHTML='';genres.forEach(g=>{const b=document.createElement('button');b.className='chip'+(selected===g?' active':'');b.textContent=g;b.onclick=()=>{selected=g;drawFilters();renderShops()};el.appendChild(b)})}
 function renderShops(){const q=document.getElementById('q').value.trim().toLowerCase();const list=shops.filter(s=>(selected==='ALL'||s.genres.includes(selected))&&(!q||(s.name+' '+s.area+' '+s.address).toLowerCase().includes(q)));const features=list.map(s=>({type:'Feature',geometry:{type:'Point',coordinates:[s.lng,s.lat]},properties:{id:s.id,name:s.name,area:s.area}}));if(map.getSource('shops'))map.getSource('shops').setData({type:'FeatureCollection',features});document.getElementById('status').textContent='京都市内 '+list.length+' / '+shops.length+' 店舗を表示中';}
@@ -61,6 +111,6 @@ document.getElementById('gridfocus').onclick=()=>map.easeTo({center:[135.7618,35
 document.getElementById('q').addEventListener('input',renderShops);document.getElementById('clear').onclick=()=>{document.getElementById('q').value='';selected='ALL';drawFilters();renderShops()};
 document.getElementById('real').onclick=()=>setMode(false);document.getElementById('mini').onclick=()=>setMode(true);
 function setMode(v){miniature=v;document.getElementById('real').classList.toggle('active',!v);document.getElementById('mini').classList.toggle('active',v);map.easeTo({pitch:v?48:0,bearing:v?-8:0,zoom:v?13.0:13.15,duration:900});document.getElementById('scale').textContent=v?'MINIATURE · KYOTO CITY':'KYOTO CITY · 11 WARDS'}
-drawFilters();document.getElementById('paneltoggle').onclick=()=>{const p=document.getElementById('searchpanel');p.classList.toggle('collapsed');document.getElementById('panelarrow').textContent=p.classList.contains('collapsed')?'＋':'－'};map.on('click','shop-clusters',e=>{const f=map.queryRenderedFeatures(e.point,{layers:['shop-clusters']})[0];if(!f)return;map.getSource('shops').getClusterExpansionZoom(f.properties.cluster_id,(err,z)=>{if(!err)map.easeTo({center:f.geometry.coordinates,zoom:z+0.5,duration:650})})});map.on('click','shop-points',e=>{const p=e.features[0].properties;const s=shops.find(x=>x.id===p.id);if(!s)return;const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));const html='<div style="min-width:220px"><strong style="font:600 15px Georgia">'+esc(s.name)+'</strong><p style="margin:7px 0">'+esc(s.area)+' · '+esc(s.genres.join(' / '))+'</p><p style="margin:7px 0">'+esc(s.address)+'</p><p style="margin:7px 0">'+esc(s.hours)+'</p><p style="margin:7px 0">'+esc(s.phone)+'</p><small>出典：'+esc(s.source)+'</small><p style="margin:9px 0 0"><a href="'+esc(s.url)+'" target="_blank" rel="noopener" style="color:#bd9b61">店舗情報・公式サイト ↗</a></p></div>';new maplibregl.Popup({maxWidth:'300px'}).setLngLat(e.lngLat).setHTML(html).addTo(map)});
+drawFilters();document.getElementById('paneltoggle').onclick=()=>{const p=document.getElementById('searchpanel');p.classList.toggle('collapsed');document.getElementById('panelarrow').textContent=p.classList.contains('collapsed')?'＋':'－'};map.on('click','shop-clusters',e=>{const f=map.queryRenderedFeatures(e.point,{layers:['shop-clusters']})[0];if(!f)return;map.getSource('shops').getClusterExpansionZoom(f.properties.cluster_id,(err,z)=>{if(!err)map.easeTo({center:f.geometry.coordinates,zoom:z+0.5,duration:650})})});map.on('click','shop-points',e=>{const p=e.features[0].properties;const s=shops.find(x=>x.id===p.id);if(!s)return;const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));const html='<div class="shop-card"><div class="shop-card-kicker">VINYL DIG · KYOTO RECORD GUIDE</div><div class="shop-card-title">'+esc(s.name)+'</div><div class="shop-card-area">'+esc(s.area)+'</div><div class="shop-card-genres">'+s.genres.map(g=>'<span>'+esc(g)+'</span>').join('')+'</div><div class="shop-card-detail">'+esc(s.address)+'</div><div class="shop-card-detail">'+esc(s.hours)+'</div><div class="shop-card-detail">'+esc(s.phone)+'</div><div class="shop-card-source">INFORMATION SOURCE · '+esc(s.source)+'</div><a class="shop-card-link" href="'+esc(s.url)+'" target="_blank" rel="noopener">SHOP INFORMATION ↗</a></div>';new maplibregl.Popup({maxWidth:'320px',closeButton:true,closeOnClick:true,offset:14}).setLngLat(e.lngLat).setHTML(html).addTo(map)});
 </script>
 </body></html>
