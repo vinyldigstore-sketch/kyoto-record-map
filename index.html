@@ -134,7 +134,7 @@ h1{color:#f0eadb}
 const genres=['ALL','HIP-HOP','R&B','SOUL','FUNK','JAZZ','DISCO','HOUSE','TECHNO','ROCK','CITY POP','J-POP','AMBIENT','REGGAE','LATIN','INDIE POP'];
 const shops=[
 {id:'sirpass',name:'SIRPASS KYOTO',area:'下京区・朱雀正会町',genres:['FASHION','CULTURE'],lat:34.9903,lng:135.7437,address:'〒600-8841 京都市下京区朱雀正会町12',hours:'水・土・日・祝 13:00–19:00（訪問前に要確認）',phone:'075-285-4828',url:'https://www.sirpass.jp/',source:'公式案内・店舗掲載情報（位置は町域代表点を基準とした概略）'},
-{id:'tower-vinyl',name:'TOWER VINYL京都店',area:'中京区・河原町OPA',genres:['HIP-HOP','R&B','SOUL','FUNK','JAZZ','DISCO','HOUSE','TECHNO','ROCK','CITY POP','J-POP'],lat:35.0039327,lng:135.7662312,address:'京都市中京区河原町通四条上る米屋町385 河原町オーパ5F',hours:'11:00–21:00／不定休',phone:'075-366-5951',url:'https://cdfront.tower.jp/store/kinki/TOWER_VINYL_Kyoto',source:'公式店舗情報'},
+{id:'tower-vinyl',name:'TOWER VINYL京都店',area:'中京区・河原町OPA',genres:['HIP-HOP','R&B','SOUL','FUNK','JAZZ','DISCO','HOUSE','TECHNO','ROCK','CITY POP','J-POP'],lat:35.0044758,lng:135.768937,address:'京都市中京区河原町通四条上る米屋町385 河原町オーパ5F',hours:'11:00–21:00／不定休',phone:'075-366-5951',url:'https://cdfront.tower.jp/store/kinki/TOWER_VINYL_Kyoto',source:'公式店舗情報'},
 {id:'jet-set',name:'JET SET KYOTO',area:'中京区・河原町三条',genres:['HIP-HOP','R&B','SOUL','JAZZ','HOUSE','TECHNO','REGGAE','ROCK','INDIE POP'],lat:35.0096,lng:135.7684,address:'京都市中京区河原町三条上ル下丸屋町410 ユニティー河原町ビル4F',hours:'12:00–20:00／1月1日休',phone:'075-253-3530',url:'https://recordstoreday.jp/storeinfoarea/京都府/',source:'Record Store Day Japan'},
 {id:'vivrant',name:'Vivrant Disc Store',area:'下京区・寺町綾小路',genres:['HIP-HOP','R&B','SOUL','FUNK','JAZZ'],lat:35.0018,lng:135.7662,address:'〒600-8031 京都市下京区貞安前之町586 寺町綾小路ビル4F',hours:'13:00–20:00／営業日は公式情報で要確認',phone:'090-6378-9341',url:'https://vivrantdiscstore.com/',source:'ユーザー提供Googleマップ位置・寺町綾小路ビル'},
 {id:'plastic-soul',name:'Plastic Soul Records',area:'北区',genres:['SOUL','FUNK','JAZZ','ROCK'],lat:35.0618,lng:135.7506,address:'京都市北区大宮上ノ岸町64-2',hours:'11:30–19:00／火曜定休',phone:'075-406-5597',url:'https://www.plasticsoulrecord.com/about',source:'公式サイト（住所確認）'},
@@ -162,7 +162,7 @@ const shops=[
 {id:'pocoapoco',name:'pocoapoco',area:'中京区・御幸町三条',genres:['JAZZ','SOUL','ROCK','LATIN'],lat:35.0065,lng:135.7654,address:'〒604-8076 京都市中京区御幸町通三条下る海老屋町323-3 エギュー・ド・ブランシェ1階 T2F（御幸町通り沿い）',hours:'12:00–18:30／催事出店等で不定休',phone:'075-212-8021',url:'https://pocoapocokyoto.com/',source:'公式サイト'}
 
 ];
-const googleMapVerifiedPins=new Set(['meditations','jeugia','banana','parallax','hitozoku','happy-jack','toradra','art-rock','100000t']);
+const googleMapVerifiedPins=new Set(['hachi','meditations','jeugia','banana','parallax','hitozoku','happy-jack','toradra']);
 shops.forEach(s=>{s.mapVerified=googleMapVerifiedPins.has(s.id)});
 let selected='ALL',miniature=false;
 const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/dark',center:[135.765,35.005],zoom:13.4,minZoom:12.8,maxZoom:18.5,maxBounds:[[135.735,34.985],[135.79,35.03]],renderWorldCopies:false,pitch:0,bearing:0,antialias:true,attributionControl:true});
