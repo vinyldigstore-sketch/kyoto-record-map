@@ -28,7 +28,7 @@ const genres=['ALL','HIP-HOP','R&B','SOUL','FUNK','JAZZ','DISCO','HOUSE','TECHNO
 const shops=[
 {id:'tower-vinyl',name:'TOWER VINYL京都店',area:'中京区',genres:['HIP-HOP','R&B','SOUL','FUNK','JAZZ','DISCO','HOUSE','TECHNO','ROCK'],lat:35.0038,lng:135.7682,address:'京都市中京区河原町通四条上る米屋町385 河原町オーパ5F',hours:'11:00–21:00／不定休',phone:'075-366-5951',url:'https://cdfront.tower.jp/store/kinki/TOWER_VINYL_Kyoto',source:'公式店舗情報'},
 {id:'jet-set',name:'JET SET KYOTO',area:'中京区',genres:['HIP-HOP','R&B','SOUL','JAZZ','HOUSE','TECHNO','ROCK'],lat:35.0096,lng:135.7684,address:'京都市中京区河原町三条上ル下丸屋町410 ユニティー河原町ビル4F',hours:'12:00–20:00／1月1日休',phone:'075-253-3530',url:'https://recordstoreday.jp/storeinfoarea/京都府/',source:'Record Store Day Japan'},
-{id:'vivrant',name:'Vivrant Disc Store',area:'南区',genres:['HIP-HOP','R&B','SOUL','FUNK','JAZZ'],lat:35.0031,lng:135.7672,address:'京都市下京区貞安前之町586 寺町綾小路ビル4F',hours:'13:00–20:00／水曜定休（臨時休業は公式SNS確認）',phone:'090-6378-9341',url:'https://vivrantdiscstore.com/',source:'公式サイト（特商法表記）},
+{id:'vivrant',name:'Vivrant Disc Store',area:'下京区',genres:['HIP-HOP','R&B','SOUL','FUNK','JAZZ'],lat:35.0031,lng:135.7672,address:'京都市下京区貞安前之町586 寺町綾小路ビル4F',hours:'13:00–20:00／水曜定休（臨時休業は公式SNS確認）',phone:'090-6378-9341',url:'https://vivrantdiscstore.com/',source:'公式サイト（特商法表記）},
 {id:'plastic-soul',name:'Plastic Soul Records',area:'北区',genres:['SOUL','FUNK','JAZZ','ROCK'],lat:35.0618,lng:135.7506,address:'京都市北区大宮上ノ岸町64-2',hours:'11:30–19:00／火曜定休',phone:'075-406-5597',url:'https://www.plasticsoulrecord.com/about',source:'公式サイト'},
 {id:'toradra',name:'トラドラレコード',area:'中京区',genres:['HIP-HOP','SOUL','FUNK','JAZZ','ROCK'],lat:35.0069,lng:135.7685,address:'京都市中京区新京極通三条下る松ケ枝町456-6 YOGIビル3F',hours:'12:00–20:00／水曜定休',phone:'075-231-1126',url:'https://toradra-record.com/',source:'公式サイト'},
 {id:'art-rock',name:'ART ROCK NO.1',area:'中京区',genres:['HIP-HOP','R&B','SOUL','FUNK','JAZZ','DISCO','ROCK'],lat:35.0132,lng:135.7686,address:'京都市中京区河原町通二条下る一之船入町374 アソルティ河原町二条ビル7F',hours:'12:00–20:00／水曜定休',phone:'075-212-0113',url:'https://artrock-1.com/',source:'公式サイト'},
@@ -40,7 +40,7 @@ const shops=[
 {id:'jeugia',name:'JEUGIA [Basic.]',area:'下京区',genres:['JAZZ','ROCK'],lat:35.0048,lng:135.7595,address:'京都市下京区四条通烏丸東入ル長刀鉾町33 京都フコク生命四条烏丸ビルB1F',hours:'11:00–20:00／元日休（公式店舗ページ）',phone:'075-221-2541',url:'https://recordstoreday.jp/storeinfoarea/京都府/',source:'Record Store Day Japan'}
 ];
 let selected='ALL',miniature=false;
-const map=new maplibregl.Map({container:'map',style:'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',center:[135.7681,35.0116],zoom:11.8,pitch:55,bearing:-12,antialias:true,attributionControl:true});
+const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[135.7681,35.0116],zoom:11.8,pitch:55,bearing:-12,antialias:true,attributionControl:true});
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right');
 let mapFallbackTried=false;
 map.on('error',e=>{const msg=e&&e.error&&e.error.message?e.error.message:'map data unavailable';document.getElementById('status').textContent='地図データを読み込めません。通信状態をご確認ください。';if(!mapFallbackTried&&(!map.isStyleLoaded()||/style|sprite|glyph/i.test(msg))){mapFallbackTried=true;map.setStyle('https://tiles.openfreemap.org/styles/liberty');}});
