@@ -91,6 +91,12 @@ const shops=[
  ,
 {id:'parallax',name:'PARALLAX RECORDS',area:'中京区',genres:['JAZZ','ROCK','TECHNO'],lat:35.0080288,lng:135.7672555,address:'京都市中京区新京極通三条下る桜之町407-1 詩の小路ビル2F',hours:'平日13:00–19:00／土日祝12:00–19:00／月・火休（祝日営業）',phone:'075-211-2543',url:'https://www.parallaxrecords.jp/index.php?id=10&language=en&main_page=page',source:'公式サイト・詩の小路ビル所在地'},
 {id:'100000t',name:'100000tアローントコ',area:'中京区',genres:['HIP-HOP','SOUL','FUNK','JAZZ','HOUSE','TECHNO','ROCK'],lat:35.01129,lng:135.766965,address:'京都市中京区寺町御池上る上本能寺前町485 モーリスビル2F',hours:'12:00頃–19:00頃／ほぼ無休（最新情報は公式SNS確認）',phone:'090-9877-7384',url:'https://100000t.net/',source:'公式サイト・NAVITIME座標情報'}
+ ,
+{id:'joes-garage',name:'Joe’s Garage',area:'中京区',genres:['ROCK','JAZZ','SOUL'],lat:35.0038,lng:135.7627,address:'京都市中京区帯屋町572 富紗屋ビル2F',hours:'12:00–22:00／営業日は公式情報で要確認',phone:'075-241-0277',url:'http://www.jgarage.com',source:'店舗情報・地図検索'},
+{id:'happy-jack',name:'HAPPY JACK',area:'中京区',genres:['ROCK','SOUL','J-POP'],lat:35.0080,lng:135.7646,address:'京都市中京区永楽町224 とーべえビル3F',hours:'12:00–20:00',phone:'075-213-3338',url:'https://www.happyj.net/',source:'公式サイト'},
+{id:'super-milk',name:'SUPER MILK',area:'中京区',genres:['SOUL','FUNK','JAZZ','ROCK','CITY POP','HIP-HOP'],lat:35.0064,lng:135.7640,address:'京都市中京区富小路通六角下る 皇都ビル3F 302',hours:'12:00–19:30／火曜定休（変更あり）',phone:'075-213-3390',url:'https://super-milk.com/',source:'公式サイト・店舗情報'},
+{id:'tt-record',name:'T&T Record',area:'中京区',genres:['ROCK','J-POP'],lat:35.0053,lng:135.7580,address:'京都市中京区二条室町下る蛸薬師町280 KOGA FLAT',hours:'13:00–19:00／木曜定休・臨時休業はSNS告知',phone:'075-221-3350',url:'https://www.teapawt.net/tandtrecord2024',source:'店舗SNS・店舗情報'},
+{id:'davada',name:'DAVADA COFFEE & RECORDS',area:'下京区',genres:['JAZZ','ROCK','SOUL','CITY POP'],lat:34.9919,lng:135.7687,address:'京都市下京区材木町469-11',hours:'11:00–19:00／営業日は公式情報で要確認',phone:'075-285-3474',url:'https://llamalabo.shop-pro.jp/',source:'公式販売者情報・店舗情報'}
 ];
 let selected='ALL',miniature=false;
 const map=new maplibregl.Map({container:'map',style:{version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© OpenStreetMap contributors'}},layers:[{id:'osm-raster',type:'raster',source:'osm',minzoom:0,maxzoom:19,paint:{'raster-saturation':-0.28,'raster-contrast':0.10,'raster-brightness-min':0.66,'raster-brightness-max':1.0,'raster-fade-duration':250}}]},center:[135.7618,35.0078],zoom:12.75,pitch:0,bearing:0,antialias:true,attributionControl:true});
