@@ -65,6 +65,47 @@ h1{letter-spacing:.12em}
  .shop-card{min-width:205px;max-width:260px;padding:14px}
 }
 
+
+/* VINYL DIG DARK LUXURY EDITION */
+:root{color-scheme:dark;--bg:#101512;--panel:#1b2420;--line:#39483e;--cream:#eee8d8;--muted:#a6ad9f;--gold:#b69a63}
+html,body{background:#101512;color:#eee8d8}
+#map{background:#111713}
+.brand,.mode{background:rgba(22,31,26,.94);border-color:#526454;box-shadow:0 12px 34px rgba(0,0,0,.42)}
+.eyebrow{color:#b69a63}
+h1{color:#f0eadb}
+.mode button,.search button{color:#c3c6b9}
+.mode button.active{background:#526d50;color:#fff8e8}
+.panel{background:rgba(23,32,27,.96);border-color:#526454;box-shadow:0 18px 42px rgba(0,0,0,.42)}
+.panel h2{color:#eee8d8}
+.search{background:#111a15;border-color:#526454}
+.search input{color:#f0eadb}
+.search input::placeholder{color:#899589}
+.search button{color:#c1a46b}
+.chip{border-color:#526454;color:#d4d4c8}
+.chip.active{background:#526d50;border-color:#789078;color:#fff8e8}
+.grid-note{background:linear-gradient(135deg,#202d25,#17211b);border-color:#526454}
+.grid-note b{color:#c1a46b}.grid-note span{color:#e5e1d5}.grid-note small,.status{color:#a6ad9f}
+.grid-note button{border-color:#71836f;color:#d4bd8a}
+.panel-toggle{color:#d4bd8a}
+.foot span{background:rgba(22,31,26,.94);border-color:#526454;color:#d8d0bd;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.maplibregl-ctrl-group{background:#1b2420!important;border-color:#526454!important}
+.maplibregl-ctrl-group button{filter:invert(.82) sepia(.18) saturate(.55)}
+.maplibregl-ctrl-group button+button{border-top-color:#39483e!important}
+.maplibregl-ctrl-attrib{background:rgba(20,28,23,.82)!important;color:#c9c6b9!important}
+.maplibregl-ctrl-attrib a{color:#d4bd8a!important}
+.maplibregl-popup-content{background:#1b2420;color:#eee8d8;border-color:#8b7955;box-shadow:0 14px 36px rgba(0,0,0,.55)}
+.maplibregl-popup-tip{border-top-color:#1b2420!important}
+.maplibregl-popup-close-button{color:#d4bd8a}
+.shop-card{background:linear-gradient(145deg,#202d25,#151e19);color:#eee8d8}
+.shop-card-kicker{color:#c1a46b}.shop-card-title{color:#f4eedf}
+.shop-card-area{color:#a6ad9f}
+.shop-card-genres span{border-color:#526454;color:#d7d4c8}
+.shop-card-detail{color:#ddd8ca}
+.shop-card-source{color:#9ca596;border-top-color:#39483e}
+.shop-card-link{background:#526d50;color:#fff8e8!important}
+.shop-card-link+ .shop-card-link{background:#9b8050}
+@media(max-width:600px){.panel-toggle{color:#d4bd8a}}
+
 </style>
 </head>
 <body>
@@ -105,7 +146,7 @@ const shops=[
 
 ];
 let selected='ALL',miniature=false;
-const map=new maplibregl.Map({container:'map',style:{version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© OpenStreetMap contributors'}},layers:[{id:'osm-raster',type:'raster',source:'osm',minzoom:0,maxzoom:19,paint:{'raster-saturation':0,'raster-contrast':0,'raster-brightness-min':0,'raster-brightness-max':1,'raster-fade-duration':0}}]},center:[135.765,35.005],zoom:13.4,minZoom:12.8,maxZoom:18.5,maxBounds:[[135.735,34.985],[135.79,35.03]],renderWorldCopies:false,pitch:0,bearing:0,antialias:true,attributionControl:true});
+const map=new maplibregl.Map({container:'map',style:{version:8,sources:{osm:{type:'raster',tiles:['https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'],tileSize:256,attribution:'© OpenStreetMap contributors © CARTO'}},layers:[{id:'osm-raster',type:'raster',source:'osm',minzoom:0,maxzoom:19,paint:{'raster-saturation':0,'raster-contrast':0,'raster-brightness-min':0,'raster-brightness-max':1,'raster-fade-duration':0}}]},center:[135.765,35.005],zoom:13.4,minZoom:12.8,maxZoom:18.5,maxBounds:[[135.735,34.985],[135.79,35.03]],renderWorldCopies:false,pitch:0,bearing:0,antialias:true,attributionControl:true});
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right');
 const geolocate=new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:true,timeout:12000,maximumAge:15000},trackUserLocation:true,showUserLocation:true,showAccuracyCircle:true,fitBoundsOptions:{maxZoom:15.5}});
 map.addControl(geolocate,'bottom-right');
@@ -117,8 +158,8 @@ map.on('load',()=>{
  const label=layers.find(l=>l.type==='symbol'&&l.layout&&l.layout['text-field']);
  if(label)map.setLayoutProperty(label.id,'text-field',['coalesce',['get','name:ja'],['get','name']]);
  map.addSource('shops',{type:'geojson',data:{type:'FeatureCollection',features:[]},cluster:true,clusterMaxZoom:14,clusterRadius:42});
- map.addLayer({id:'shop-clusters',type:'circle',source:'shops',filter:['has','point_count'],paint:{'circle-color':'#526d50','circle-radius':['step',['get','point_count'],13,5,17,10,20],'circle-stroke-color':'#f2e8d5','circle-stroke-width':2}});map.addLayer({id:'shop-cluster-count',type:'symbol',source:'shops',filter:['has','point_count'],layout:{'text-field':['get','point_count_abbreviated'],'text-font':['Open Sans Bold'],'text-size':12},paint:{'text-color':'#fff8e8'}});map.addLayer({id:'shop-points',type:'circle',source:'shops',filter:['!',['has','point_count']],paint:{'circle-radius':5.5,'circle-color':'#435b43','circle-stroke-color':'#f7eedc','circle-stroke-width':2.5}});
- map.addLayer({id:'shop-halo',type:'circle',source:'shops',filter:['!',['has','point_count']],paint:{'circle-radius':11,'circle-color':'#435b43','circle-opacity':.22}});renderShops();
+ map.addLayer({id:'shop-clusters',type:'circle',source:'shops',filter:['has','point_count'],paint:{'circle-color':'#b69a63','circle-radius':['step',['get','point_count'],13,5,17,10,20],'circle-stroke-color':'#17211b','circle-stroke-width':2}});map.addLayer({id:'shop-cluster-count',type:'symbol',source:'shops',filter:['has','point_count'],layout:{'text-field':['get','point_count_abbreviated'],'text-font':['Open Sans Bold'],'text-size':12},paint:{'text-color':'#fff8e8'}});map.addLayer({id:'shop-points',type:'circle',source:'shops',filter:['!',['has','point_count']],paint:{'circle-radius':5.5,'circle-color':'#b69a63','circle-stroke-color':'#17211b','circle-stroke-width':2.5}});
+ map.addLayer({id:'shop-halo',type:'circle',source:'shops',filter:['!',['has','point_count']],paint:{'circle-radius':11,'circle-color':'#b69a63','circle-opacity':.20}});renderShops();
 });
 function drawFilters(){const el=document.getElementById('filters');el.innerHTML='';genres.forEach(g=>{const b=document.createElement('button');b.className='chip'+(selected===g?' active':'');b.textContent=g;b.onclick=()=>{selected=g;drawFilters();renderShops()};el.appendChild(b)})}
 function renderShops(){const q=document.getElementById('q').value.trim().toLowerCase();const list=shops.filter(s=>(selected==='ALL'||s.genres.includes(selected))&&(!q||(s.name+' '+s.area+' '+s.address).toLowerCase().includes(q)));const features=list.map(s=>({type:'Feature',geometry:{type:'Point',coordinates:[s.lng,s.lat]},properties:{id:s.id,name:s.name,area:s.area}}));if(map.getSource('shops'))map.getSource('shops').setData({type:'FeatureCollection',features});document.getElementById('status').textContent='京都市内 '+list.length+' / '+shops.length+' 店舗を表示中';}
