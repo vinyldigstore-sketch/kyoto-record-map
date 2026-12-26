@@ -21,13 +21,13 @@
 <div id="map" aria-label="京都市の地図"></div>
 <header class="top"><div class="brand"><div class="eyebrow">VINYL DIG — DISCOVER KYOTO</div><h1>KYOTO RECORD MAP</h1></div><div class="mode" aria-label="地図表示切替"><button id="real" class="active">REAL 3D</button><button id="mini">MINIATURE</button></div></header>
 <section class="panel"><h2>FIND YOUR NEXT DIG</h2><div class="search"><input id="q" type="search" placeholder="店名・京都市内のエリアで検索" aria-label="店名・エリアで検索"><button id="clear">CLEAR</button></div><div class="filters" id="filters"></div><p class="status" id="status">対象エリア：京都市11区限定。京都市外（宇治市・向日市など）は掲載対象外です。店舗情報は確認後に掲載します。</p></section>
-<footer class="foot"><span>KYOTO CITY · 11 WARDS ONLY</span><span id="scale">MAP · CITYWIDE</span></footer>
+<footer class="foot"><span>KYOTO CITY · 11 WARDS ONLY</span><span id="scale">KYOTO CITY · 11 WARDS</span></footer>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 const genres=['ALL','HIP-HOP','R&B','SOUL','FUNK','JAZZ','DISCO','HOUSE','TECHNO','ROCK'];
 const shops=[]; // 店舗は住所・営業情報等を確認してから登録する
 let selected='ALL',miniature=false;
-const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[135.7681,35.0116],zoom:11.2,pitch:55,bearing:-12,antialias:true,attributionControl:true});
+const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[135.7681,35.0116],zoom:11.8,pitch:55,bearing:-12,antialias:true,attributionControl:true});
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right');
 map.on('load',()=>{
  const layers=map.getStyle().layers;
