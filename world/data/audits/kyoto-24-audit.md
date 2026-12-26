@@ -131,3 +131,59 @@ The four priority records were compared against the coordinate values currently 
 - For ART ROCK, the independent coordinate match is useful corroboration but still does not replace a visual entrance check.
 - For Vivrant, do not use the conflicting RSD address to relocate the pin; first obtain current owner/official confirmation.
 - No coordinate values were changed in main/index.html or in the feature branch map implementation. No store record was promoted to verified.
+
+
+## Fourth-pass review — remaining 20 Kyoto records — 2026-12-27
+
+This pass checks current business identity, address/floor, record-selling eligibility and whether the legacy map coordinate can be certified. The coordinate values are transcribed from main/index.html for audit comparison only. A directory/business listing or street address does not certify a storefront entrance coordinate. Unless explicitly stated otherwise, every record remains `needs_review` and no pin was changed.
+
+| ID / Store | Legacy coordinate (lat, lng) | Current source reconciliation | Decision / outstanding check |
+|---|---:|---|---|
+| plastic-soul — Plastic Soul Records | 35.0618, 135.7506 | Official site confirms used-record shop, 〒603-8401 京都市北区大宮上ノ岸町64-2, 11:30–19:00, Tuesday closed. | Address/eligibility confirmed; exact entrance pin still unverified. |
+| toradra — トラドラレコード | 35.0075827667, 135.7655211766 | Current business listing and RSD directory identify 松ケ枝町456-6 YOGIビル3F; RSD gives 12:00–20:00, Wednesday closed. Business listing omits the suffix/building floor in its address field but describes 3F. | Address/floor supported; exact entrance pin and official source confirmation still required. |
+| banana — バナナレコード京都店 | 35.0039327, 135.7662312 | Banana official detail page and Camera no Naniwa official page both identify 奈良物町372 カメラのナニワ京都店5F. A separate Banana store-list page still shows 2F, conflicting with the detailed shop page and host-facility page. | Use 5F as the current leading floor; document stale/conflicting 2F entry. Exact 5F storefront pin still unverified. |
+| workshop — WORKSHOP records | 35.0113, 135.7670 | RSD directory and current business listing identify 上本能寺前町485 モーリスビル3F. RSD lists 12:00–20:00 / Thursday closed; business listing shows 12:00–19:00, so hours conflict. | Address/floor supported; do not copy hours without current official confirmation. Pin unverified. |
+| hachi — Hachi Record Shop and Bar | 34.9950157, 135.7663158 | RSD listing identifies 平居町19 五條製作所1F, while current business description says the record shop is upstairs and the first floor is the bar. | Address confirmed; floor/retail entrance description needs owner/official confirmation. Legacy pin not entrance-certified. |
+| meditations — Meditations | 35.019519, 135.769182 | Current business listing and RSD directory identify 出水町253 春日ビル3F; current hours shown on official/Business listings differ from older RSD listing. | Address/floor supported; verify exact building entrance pin and current weekly schedule. |
+| face-records — Face Records 京都店 | 35.0036, 135.7685 | Official Face Records site confirms 京都髙島屋S.C. T8 4F, 御旅町35; current business listing agrees. | Address/floor confirmed; verify the T8 4F shop location, not only the complex centroid. |
+| jeugia — JEUGIA [Basic.] | 35.0038450073, 135.7609159995 | Current JEUGIA official page explicitly says the record shop is B1F; the business listing's 4F is inconsistent and should not be used. Official address: 京都市下京区四条通烏丸東入ル 京都フコク生命四条烏丸ビル 1F/BF. | Retain B1F; reject unsupported 4F listing. Verify map pin at the building entrance and correct underground access. |
+| parallax — PARALLAX RECORDS | 35.0080492, 135.7672663 | Current business listing identifies 桜之町407-1 新京極詩の小路ビル2F; existing official site link is present in legacy record. | Address/floor corroborated; verify exact entrance and pin. |
+| 100000t — 100000tアローントコ | 35.01129, 135.766965 | Current business listing and 2025 shop video description identify 上本能寺前町485 モーリスビル2F, next to Kyoto City Hall. | Address/floor corroborated; exact 2F entrance pin still unverified. |
+| joes-garage — Joe’s Garage | 35.0052, 135.7646 | Current business listing identifies 帯屋町572 富紗屋ビル2F, consistent with legacy address. | Address/floor corroborated; exact entrance pin and current official hours/link need confirmation. |
+| happy-jack — HAPPY JACK | 35.0085543, 135.7668523 | Official site identifies 永楽町224 とーべえビル3F; it does not specify room 302. | Replace/omit unverified room number in future normalized data; retain 3F. Exact entrance pin unverified. |
+| super-milk — SUPER MILK | 35.0058, 135.7657 | Current official site confirms relocation to 富小路通六角下る 皇都ビル3F 302, 12:00–19:30, Tuesday closed. This supersedes older address/location descriptions. | Address/floor resolved to new location; legacy coordinate must be treated as stale until checked against new building. Do not migrate old pin as current. |
+| tt-record — T&T Record | 35.0090, 135.7598 | Current business listing identifies 蛸薬師町280 KOGA FLAT 201, consistent with legacy address. No current official address page was confirmed in this pass. | Business identity/address supported by listing only; seek official/owner source and verify exact entrance pin. |
+| davada — DAVADA COFFEE & RECORDS | 34.9897, 135.7648 | Current business listing and the shop's commerce/legal page identify 材木町469-11, 〒600-8146; a design/renovation case also identifies the same street block. | Address/record-shop eligibility corroborated; verify exact entrance pin. |
+| hitozoku — ヒト族レコード | 35.0071005804, 135.7680239153 | Official site confirms USED RECORDS & BOOKS, 北車屋町271-4 森川タバコ店2F, and publishes dated opening calendar. | Address/floor/eligibility confirmed; exact entrance pin unverified. |
+| prototype-records — PROTOTYPE RECORDS | 35.0101, 135.7660 | Current business listing identifies 大文字町340-1 IONビル2F; no current official source was confirmed in this pass. | Address/floor supported by business listing; verify official source and exact entrance pin. |
+| sixth-garden — Sixth Garden Records | 35.0180, 135.7817 | Official site confirms 聖護院山王町18 メタボ岡崎201 (2F); current business listing uses EPOCH岡崎 201号, likely alternate building-name data. | Address/room supported; normalize building name using official source and verify exact pin. |
+| pocoapoco — pocoapoco | 35.0065, 135.7654 | Official site confirms 御幸町通三条下る海老屋町323-3 エギュー・ド・ブランシェ1階 T2F; it is a retail/buyback record business. | Address/ground-floor access supported; preserve unusual T2F notation pending owner confirmation; exact pin unverified. |
+| sirpass — SIRPASS KYOTO | 34.9903, 135.7437 | Current business listing classifies it as a record store and clothing shop; available description indicates vinyl/cassette sales alongside fashion/culture. Legacy address 朱雀正会町12. | Venue appears eligible if map includes mixed retail stores. Replace non-genre FASHION/CULTURE tags with verified music genres only after reviewing inventory; exact pin unverified. |
+
+### Fourth-pass findings that affect migration
+
+1. **SUPER MILK is a confirmed relocation.** The official shop site now places it at 富小路通六角下る 皇都ビル3F 302. Its legacy coordinate (35.0058, 135.7657) must not be carried forward without checking it against the new location.
+2. **JEUGIA [Basic.] is B1F, not 4F.** The official JEUGIA page is authoritative for the record shop's floor; ignore the conflicting business listing floor.
+3. **Banana Record's 5F is best supported.** The detailed Banana Kyoto page and the host facility's page say 5F; the Banana store-list page's 2F appears inconsistent and should be treated as stale pending shop confirmation.
+4. **HAPPY JACK's room number is not established.** Official source says 3F; remove 302 from normalized address unless confirmed.
+5. **Hachi's floor description needs clarification.** RSD says the building address/1F while current business information describes the record shop upstairs and bar at ground level.
+6. **SIRPASS can be considered a mixed fashion/music retail venue**, but FASHION and CULTURE are not valid primary genres in the VINYL DIG taxonomy.
+
+### Fourth-pass source URLs
+
+- Plastic Soul official: https://www.plasticsoulrecord.com/about
+- Banana Record Kyoto official detail: https://bananarecord.jp/shop_information/shop_kyoto
+- Banana Record shop list (conflicting 2F entry): https://bananarecord.jp/shop_information
+- Camera no Naniwa official Banana Kyoto page: https://www.cameranonaniwa.co.jp/store/banana-kyoto/
+- JEUGIA [Basic.] official: https://www.jeugia.co.jp/hall/basic.php
+- RSD Kyoto store directory: https://recordstoreday.jp/storeinfoarea/京都府/
+- Face Records Kyoto official: https://kyoto.facerecords.com/
+- HAPPY JACK official: https://www.happyj.net/
+- SUPER MILK official relocation notice: https://super-milk.com/
+- Sixth Garden official: https://sixthgarden.com/pages/anout
+- Hitozoku official: https://hitozoku.com/
+- pocoapoco official: https://pocoapocokyoto.com/
+- DAVADA official shop: https://llamalabo.shop-pro.jp/?mode=sk
+- 100000t shop video: https://www.youtube.com/watch?v=QrUWXMmCuU0
+
+**No coordinates were changed, no store JSON was created, no record was promoted to `verified`, and no public deployment was made.**
