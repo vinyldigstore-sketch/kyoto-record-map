@@ -62,7 +62,7 @@ const landmarks=[
 {id:'imperial',name:'京都御所',kind:'palace',lng:135.7621,lat:35.0254,desc:'京都御苑の中心に位置する歴史的な御所。'},
 {id:'nijo',name:'二条城',kind:'castle',lng:135.7483,lat:35.0142,desc:'徳川家ゆかりの城郭。二の丸御殿と庭園で知られる。'},
 {id:'yasaka',name:'八坂神社',kind:'yasaka',lng:135.7786,lat:35.0037,desc:'祇園の中心にある神社。祇園祭で知られる。'},
-{id:'kiyomizu',name:'清水寺',kind:'temple',lng:135.7850,lat:34.9949,desc:'東山の舞台から京都市街を望む寺院。'},
+{id:'kiyomizu',name:'清水寺',kind:'kiyomizu',lng:135.7850,lat:34.9949,desc:'東山の舞台から京都市街を望む寺院。'},
 {id:'tower',name:'京都タワー',kind:'tower',lng:135.7593,lat:34.9875,desc:'京都駅前に立つランドマークタワー。'},
 {id:'station',name:'京都駅',kind:'station',lng:135.7588,lat:34.9855,desc:'京都の玄関口となる主要駅。'},
 {id:'fushimi',name:'伏見稲荷大社',kind:'fushimi',lng:135.7727,lat:34.9671,desc:'千本鳥居で知られる稲荷信仰の総本宮。'},
@@ -71,30 +71,21 @@ const landmarks=[
 {id:'arashiyama',name:'嵐山・渡月橋',kind:'bridge',lng:135.6778,lat:35.0094,desc:'桂川と渡月橋、山並みが広がる景勝地。'}
 ];
 function landmarkSVG(kind){
-const g='#405d45',d='#344938',gold='#c9a45e',red='#a34e3d',stone='#d8c9a9',blue='#7296a0',ink='#45483d';
-let s='';
-if(kind==='kinkaku'){
-s='<path d="M4 65Q42 57 82 65" fill="none" stroke="'+blue+'" stroke-width="3"/><path d="M11 61Q42 57 75 61" fill="none" stroke="#d6bd7b" stroke-width="1.5"/><path d="M15 54V37H69V54Z" fill="'+gold+'" stroke="'+d+'" stroke-width="1.5"/><path d="M9 37L42 21L75 37Z" fill="'+gold+'" stroke="'+d+'" stroke-width="1.5"/><path d="M18 25L42 11L66 25Z" fill="'+gold+'" stroke="'+d+'" stroke-width="1.5"/><path d="M37 11L42 4L47 11Z" fill="'+gold+'" stroke="'+d+'"/><path d="M25 41H32V53H25ZM52 41H59V53H52Z" fill="'+d+'"/><path d="M19 37L42 25L65 37" fill="none" stroke="#f2d98e" stroke-width="2"/><path d="M7 59Q12 52 18 57M67 58Q74 51 80 57" fill="none" stroke="'+g+'" stroke-width="3"/>';
-}else if(kind==='ginkaku'){
-s='<path d="M4 64Q42 58 82 64" fill="none" stroke="'+g+'" stroke-width="3"/><path d="M12 59L27 55L42 59L57 55L72 59" fill="none" stroke="'+stone+'" stroke-width="2"/><path d="M34 55L42 38L50 55Z" fill="#c9b98f" stroke="#a99a79"/><path d="M12 53V34H72V53Z" fill="#888b75" stroke="'+d+'" stroke-width="1.5"/><path d="M7 34L42 18L77 34Z" fill="#777d62" stroke="'+d+'" stroke-width="1.5"/><path d="M19 25L42 13L65 25Z" fill="#9a987c" stroke="'+d+'"/><path d="M25 38H31V52H25ZM53 38H59V52H53Z" fill="'+d+'"/><path d="M3 57Q9 49 16 56M67 56Q75 48 81 56" fill="none" stroke="'+g+'" stroke-width="3"/>';
-}else if(kind==='castle'){
-s='<path d="M4 65H82" stroke="'+stone+'" stroke-width="3"/><path d="M8 59V39H74V59Z" fill="#b9b39f" stroke="'+d+'" stroke-width="1.5"/><path d="M14 39L42 22L70 39Z" fill="'+g+'" stroke="'+d+'" stroke-width="1.5"/><path d="M21 30L42 16L63 30Z" fill="'+gold+'" stroke="'+d+'"/><path d="M34 16L42 8L50 16Z" fill="'+g+'" stroke="'+d+'"/><path d="M18 44V59M31 44V59M53 44V59M66 44V59" stroke="'+d+'" stroke-width="2"/><path d="M8 40L16 34L24 40M60 40L68 34L76 40" fill="none" stroke="'+gold+'" stroke-width="2"/>';
-}else if(kind==='palace'){
-s='<path d="M3 65H83" stroke="'+stone+'" stroke-width="3"/><path d="M13 54V37H71V54Z" fill="#d8cdb4" stroke="'+d+'" stroke-width="1.5"/><path d="M6 37L42 20L78 37Z" fill="'+g+'" stroke="'+d+'" stroke-width="1.5"/><path d="M17 33L42 21L67 33" fill="none" stroke="'+gold+'" stroke-width="2"/><path d="M19 42V54M31 42V54M51 42V54M63 42V54" stroke="'+d+'" stroke-width="2"/><path d="M7 57Q14 48 21 57M63 57Q72 47 80 57" fill="none" stroke="'+g+'" stroke-width="3"/>';
-}else if(kind==='yasaka'){
-s='<path d="M5 65H81" stroke="'+stone+'" stroke-width="3"/><path d="M17 54V35H67V54Z" fill="#e0d2b8" stroke="'+d+'" stroke-width="1.5"/><path d="M7 35L42 18L77 35Z" fill="'+red+'" stroke="#713d31" stroke-width="1.5"/><path d="M14 29L42 16L70 29" fill="none" stroke="'+gold+'" stroke-width="2"/><path d="M23 39V54M61 39V54" stroke="'+red+'" stroke-width="3"/><path d="M31 42H53V54H31Z" fill="'+g+'"/><path d="M35 43H49V54H35Z" fill="#e8ddc5"/><path d="M4 58Q10 49 16 57M68 58Q76 48 82 57" fill="none" stroke="'+g+'" stroke-width="3"/>';
-}else if(kind==='fushimi'){
-s='<path d="M6 65H80" stroke="'+stone+'" stroke-width="3"/><path d="M14 20H68L64 13H18Z" fill="'+red+'" stroke="#713d31" stroke-width="1.5"/><path d="M22 22V62M60 22V62" stroke="'+red+'" stroke-width="6"/><path d="M8 34H74" stroke="'+red+'" stroke-width="5"/><path d="M19 40H63" stroke="#713d31" stroke-width="1.5"/><path d="M20 49V61M62 49V61" stroke="'+red+'" stroke-width="3"/><path d="M27 59H55" stroke="'+d+'" stroke-width="2"/><path d="M27 10H55" stroke="'+gold+'" stroke-width="1.5"/>';
-}else if(kind==='tower'){
-s='<path d="M6 65H78" stroke="'+stone+'" stroke-width="3"/><path d="M42 4L34 17H50Z" fill="'+gold+'" stroke="'+d+'"/><path d="M37 17H47L55 59H29Z" fill="'+red+'" stroke="'+d+'" stroke-width="1.5"/><path d="M31 29H53M30 39H54M28 49H56" stroke="'+stone+'" stroke-width="3"/><path d="M25 59H59" stroke="'+d+'" stroke-width="2"/>';
-}else if(kind==='station'){
-s='<path d="M4 65H80" stroke="'+stone+'" stroke-width="3"/><path d="M7 59V29L42 10L77 29V59Z" fill="#d8d5c9" stroke="'+d+'" stroke-width="1.5"/><path d="M7 29H77" stroke="'+g+'" stroke-width="4"/><path d="M16 37H68V59H16Z" fill="'+g+'"/><path d="M23 39H35V59H23ZM49 39H61V59H49Z" fill="#eee4d1"/><path d="M38 32H46V59H38Z" fill="#b6b4a5"/>';
-}else if(kind==='bridge'){
-s='<path d="M3 59Q42 8 81 59" fill="none" stroke="'+d+'" stroke-width="6"/><path d="M3 59Q42 15 81 59" fill="none" stroke="'+red+'" stroke-width="2.5"/><path d="M4 61H80" stroke="'+gold+'" stroke-width="3"/><path d="M10 62V66M74 62V66" stroke="'+d+'" stroke-width="2"/><path d="M2 69Q42 60 82 69" fill="none" stroke="'+blue+'" stroke-width="4"/><path d="M8 52L15 45M69 45L76 52" stroke="'+g+'" stroke-width="3"/>';
-}else{
-s='<path d="M5 65H80" stroke="'+stone+'" stroke-width="3"/><path d="M15 56V36H67V56Z" fill="#d8cdb4" stroke="'+d+'"/><path d="M7 36L42 18L77 36Z" fill="'+g+'" stroke="'+d+'"/><path d="M15 31L42 18L69 31" fill="none" stroke="'+gold+'" stroke-width="2"/>';
-}
-return '<svg viewBox="0 0 86 70" aria-hidden="true">'+s+'</svg>';
+const forest='#526c50',deep='#354b3d',sage='#87947b',sand='#c9b58a',roof='#6c765f',river='#6d9aaa',paper='#eee4cf',brick='#a75d46';
+const tree='<g fill="'+forest+'" stroke="'+deep+'" stroke-width=".7"><path d="M5 47l5-12 5 12zM7 42l3-10 3 10zM8 47v5h3v-5z"/><path d="M69 48l5-13 5 13zM71 42l3-10 3 10zM72 48v5h3v-5z"/></g>';
+let art='';
+if(kind==='kinkaku')art='<path d="M2 57Q40 51 82 57" fill="none" stroke="'+river+'" stroke-width="3"/><path d="M20 47V31h42v16z" fill="'+sand+'" stroke="'+deep+'"/><path d="M14 31L41 18 68 31z" fill="'+forest+'" stroke="'+deep+'"/><path d="M22 24L41 12 60 24z" fill="'+sand+'" stroke="'+deep+'"/><path d="M37 12l4-7 4 7z" fill="'+sand+'" stroke="'+deep+'"/><path d="M25 34h7v12h-7m18-12h7v12h-7" fill="'+deep+'"/>'+tree;
+else if(kind==='ginkaku')art='<path d="M2 57Q40 53 82 57" fill="none" stroke="'+river+'" stroke-width="2"/><path d="M27 52l14-17 14 17z" fill="'+sand+'" stroke="'+sage+'"/><path d="M18 47V31h46v16z" fill="'+sage+'" stroke="'+deep+'"/><path d="M12 31L41 17 70 31z" fill="'+roof+'" stroke="'+deep+'"/><path d="M24 24L41 15 58 24z" fill="'+sand+'" stroke="'+deep+'"/><path d="M26 35h6v10h-6m18-10h6v10h-6" fill="'+deep+'"/>'+tree;
+else if(kind==='castle')art='<path d="M5 54h72" stroke="'+sand+'" stroke-width="4"/><path d="M13 50V36h56v14z" fill="'+paper+'" stroke="'+deep+'"/><path d="M8 36L41 18 74 36z" fill="'+forest+'" stroke="'+deep+'"/><path d="M18 29L41 14 64 29z" fill="'+sand+'" stroke="'+deep+'"/><path d="M34 14l7-8 7 8z" fill="'+forest+'" stroke="'+deep+'"/><path d="M22 39v11m13-11v11m13-11v11m13-11v11" stroke="'+deep+'" stroke-width="2"/>'+tree;
+else if(kind==='palace')art='<path d="M3 55h76" stroke="'+sand+'" stroke-width="4"/><path d="M12 47V32h58v15z" fill="'+paper+'" stroke="'+deep+'"/><path d="M5 32L41 15 77 32z" fill="'+forest+'" stroke="'+deep+'"/><path d="M16 28L41 16 66 28" fill="none" stroke="'+sand+'" stroke-width="2"/><path d="M20 36v11m14-11v11m14-11v11m14-11v11" stroke="'+deep+'" stroke-width="2"/>'+tree;
+else if(kind==='yasaka')art='<path d="M5 55h72" stroke="'+sand+'" stroke-width="4"/><path d="M18 48V30h46v18z" fill="'+paper+'" stroke="'+deep+'"/><path d="M9 30L41 14 73 30z" fill="'+brick+'" stroke="'+deep+'" stroke-width="1.4"/><path d="M16 26L41 12 66 26" fill="none" stroke="'+sand+'" stroke-width="2"/><path d="M25 34v14m32-14v14" stroke="'+brick+'" stroke-width="3"/><path d="M32 37h18v11H32z" fill="'+forest+'"/>'+tree;
+else if(kind==='fushimi')art='<path d="M2 56h80" stroke="'+sand+'" stroke-width="3"/><g fill="none" stroke="'+brick+'" stroke-width="4"><path d="M10 54V23m19 31V23m19 31V23m19 31V23"/><path d="M5 24h29m-24-5h19M24 24h29m-24-5h19M43 24h29m-24-5h19"/></g><path d="M0 58Q40 54 84 58" fill="none" stroke="'+river+'" stroke-width="2"/>';
+else if(kind==='kiyomizu'||kind==='temple')art='<path d="M4 57Q20 51 36 57T80 57" fill="none" stroke="'+river+'" stroke-width="2"/><path d="M14 49h57" stroke="'+deep+'" stroke-width="3"/><path d="M19 28h48v18H19z" fill="'+paper+'" stroke="'+deep+'"/><path d="M12 28L43 12 74 28z" fill="'+forest+'" stroke="'+deep+'"/><path d="M21 24L43 13 65 24" fill="none" stroke="'+sand+'" stroke-width="2"/><path d="M22 31v16m10-16v16m22-16v16m10-16v16" stroke="'+deep+'" stroke-width="2"/>'+tree;
+else if(kind==='tower')art='<path d="M4 56h74" stroke="'+sand+'" stroke-width="3"/><path d="M41 5l-7 12h14z" fill="'+brick+'" stroke="'+deep+'"/><path d="M37 17h8l10 37H27z" fill="'+brick+'" stroke="'+deep+'"/><path d="M31 30h20m-23 10h26m-29 10h32" stroke="'+paper+'" stroke-width="3"/>';
+else if(kind==='station')art='<path d="M4 56h78" stroke="'+sand+'" stroke-width="3"/><path d="M8 52V30l33-18 33 18v22z" fill="'+paper+'" stroke="'+deep+'"/><path d="M8 30h66" stroke="'+forest+'" stroke-width="4"/><path d="M17 36h48v16H17z" fill="'+forest+'"/><path d="M23 38h12v14H23zm24 0h12v14H47z" fill="'+paper+'"/>';
+else if(kind==='bridge')art='<path d="M2 52Q41 4 82 52" fill="none" stroke="'+deep+'" stroke-width="5"/><path d="M2 52Q41 8 82 52" fill="none" stroke="'+sand+'" stroke-width="2"/><path d="M0 58Q40 50 84 58" fill="none" stroke="'+river+'" stroke-width="5"/>'+tree;
+else art='<path d="M10 49V31h62v18z" fill="'+paper+'" stroke="'+deep+'"/><path d="M4 31L41 14 78 31z" fill="'+forest+'" stroke="'+deep+'"/>'+tree;
+return '<svg viewBox="0 0 84 62" aria-hidden="true">'+art+'</svg>';
 }
 function addLandmarks(){
 landmarks.forEach(place=>{
