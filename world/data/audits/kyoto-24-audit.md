@@ -498,3 +498,40 @@ This pass followed map links directly from the current official TORADRA RECORD a
 3. TOWER VINYL 5F, Banana Record 5F, Face Records T8 4F and Sixth Garden 2F are reconfirmed by current primary sources.
 4. Meditations' address/floor is confirmed, but the Google Maps URL remains a search query and does not supply a numeric point.
 5. No store JSON, map code, coordinates, main branch, or public deployment was changed. This remains an audit-only update.
+
+
+## Thirteenth-pass review — current official access links and map-link limitations — 2026-12-27
+
+This pass rechecked current official access pages for Meditations, 100000t alonetoco, Sixth Garden, Plastic Soul Records and TORADRA RECORD, and compared their Google Maps destinations with the available map evidence.
+
+### Findings
+
+| Store | Primary-source confirmation | Google Maps result | Decision |
+|---|---|---|---|
+| Meditations | Current specialist shop guide (updated 2026-12-07) confirms 出水町253 春日ビル3F and the record-store business. | Official access link is a Google Maps search URL for the full address and shop name, not a numeric coordinate. | Keep current address/3F. No coordinate change; entrance pin remains needs_review. |
+| 100000t alonetoco | Current official site confirms Morris Building 2F, 485 Kamihonnoji-maecho, and provides detailed photo-based directions from Zest Oike Exit 11 to the building and 2F shop entrance. | Official Google Maps link is a directions URL by shop name and exposes no numeric coordinate in retrieved page source. | Strong building/floor/access confirmation. Existing coordinate remains a candidate only; no entrance coordinate promoted. |
+| Sixth Garden Records | Current official site confirms Metabo Okazaki 2F, room 201, 18 Shogoin Sannocho. | Official Google Maps link is a shortened goo.gl URL; the redirect was not accessible in this retrieval. | Address/floor confirmed. No coordinate inferred from the building address; needs_review remains. |
+| Plastic Soul Records | Current official site confirms used-record shop at 64-2 Omiya Kaminokishicho, Kita Ward. | Official site provides bus/walking access directions but no numeric Google Maps coordinate in the retrieved page text. | Address and shop eligibility confirmed. Existing coordinate remains unverified. |
+| TORADRA RECORD | Current official site confirms YOGI Building 3F, 456-6 Matsugaecho, and active LP/12-inch, EP and CD retail. | Official Google Maps iframe center is 35.00758276668377, 135.76552117657164, effectively matching legacy coordinate 35.0075827667, 135.7655211766. | Retain as high-confidence building/map-center match, not a separately verified 3F doorway. |
+
+### Additional note on T&T RECORD
+Current Google Maps business result identifies T&T RECORD at KOGA FLAT 201, 280 Takoyakushicho, and plus code 2Q75+44 Kyoto. This confirms the building/unit-level listing but the retrievable result did not expose a numeric coordinate. The previously recorded approximately 468 m discrepancy against Album Sweet's CSIS-warning coordinate remains unresolved; do not use that generic coordinate to move the pin.
+
+### Sources
+- Meditations current shop guide: https://horirecords.com/ja/record-shops/meditations
+- Meditations official Google Maps search URL: https://www.google.com/maps/search/?api=1&query=京都府京都市上京区河原町丸太町上ル出水町253+春日ビル3F+Meditations
+- 100000t official location and directions: https://100000t.net/en/home/
+- 100000t official Google Maps directions URL: https://www.google.com/maps/dir/?api=1&destination=100000tアローントコ
+- Sixth Garden official access page: https://sixthgarden.com/pages/anout
+- Sixth Garden official shortened Google Maps URL: https://goo.gl/maps/rH52VZkH3gvrnnsn8
+- Plastic Soul official site: https://www.plasticsoulrecord.com/
+- TORADRA official site and Google Maps iframe: https://toradra-record.com/
+- T&T RECORD current Google Maps business result: https://www.google.co.jp/maps?q=京都府京都市中京区室町通二条下る蛸薬師町280番地久我フラット201号
+
+### Thirteenth-pass gate
+1. Meditations, 100000t and Sixth Garden official map links are search/directions/shortened URLs that do not yield numeric coordinates through this retrieval; do not fabricate or infer exact entrance pins.
+2. 100000t official photos and directions give unusually strong confirmation of the Morris Building 2F approach and shop floor; its legacy coordinate is not thereby entrance-certified.
+3. Plastic Soul official address and eligibility are confirmed, but no exact coordinate is promoted.
+4. TORADRA official iframe center remains effectively identical to legacy coordinate; classify as a high-confidence building/map-center point only.
+5. T&T's current Google Maps listing confirms KOGA FLAT 201 but no numeric coordinate was extracted; the old 468 m discrepancy remains unresolved.
+6. No store JSON, map code, coordinates, main branch, or public deployment was changed. This remains an audit-only update.
