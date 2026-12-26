@@ -88,3 +88,26 @@ These sources support selected business identity/address/genre fields, but they 
 A record can move to `verified` only when all six conditions in `world/DATA_MODEL.md` are met, including a current official/authoritative source and a storefront-level map pin check. Until then, preserve the legacy record for audit purposes and keep it unpublished in the world dataset.
 
 **No records have been migrated into `world/data/stores/kyoto.json` yet.** This report is an audit artifact only.
+
+
+## Second-pass source reconciliation — 2026-12-27
+
+This section supersedes the preliminary discrepancy notes above where newer/current sources resolve a conflict. It does not certify map coordinates.
+
+### Resolved address/floor findings
+
+| Store | Reconciled finding | Evidence | Remaining gate |
+|---|---|---|---|
+| **Vivrant Disc Store** | Current Google business listing matches the legacy address: 〒600-8031 京都市下京区貞安前之町586 寺町綾小路ビル4F. The official store site confirms the business is an operating used-record store and lists its music categories, but the site page reviewed does not independently print the street address. A conflicting Record Store Day Japan listing points to a different address and should be treated as stale or erroneous unless the shop confirms otherwise. | Current Google business listing; official shop site https://vivrantdiscstore.com/ ; conflicting RSD listing https://recordstoreday.jp/storeinfo/vivrant-disc-store/ | Address now has strong corroboration, but obtain owner/official confirmation and verify the exact 4F building entrance pin before marking verified. |
+| **ART ROCK NO.1** | The current official website explicitly gives 〒604-0924 京都市中京区河原町通二条下る一之船入町374 アソルティ河原町二条ビル7F, 12:00–20:00, Wednesday closed. The RSD Shirokabe-cho/FSS Building 4F entry is inconsistent with the current official source and should not be used as the current address. | Official current site https://artrock-1.com/ ; older/conflicting RSD listing https://recordstoreday.jp/storeinfo/art-rock-no-1/ | Address and floor resolved to official 7F address. Exact map pin and entrance still require visual storefront/building check. |
+| **TOWER VINYL京都店** | Current Kawaramachi OPA official shop page and floor guide both place the record specialty shop on 5F at 〒604-8505 京都市中京区河原町通四条上ル米屋町385. It is a separate business from TOWER RECORDS京都店 on 9F. | OPA shop page https://www.opa-club.com/Kawaramachi/shop/6979 ; OPA floor guide https://www.opa-club.com/kawaramachi/floorguide/66 | Name, building, floor and phone are corroborated. Verify the actual 5F shop pin rather than using the building centroid. |
+| **JET SET KYOTO** | Current Google business listing and RSD Kyoto directory both identify 〒604-8006 京都市中京区河原町三条上ル下丸屋町410 ユニティー河原町ビル4F. The 4F address is the supported current entry; the 6F reference is not supported by the current sources reviewed. | RSD Kyoto directory https://recordstoreday.jp/storeinfoarea/京都府/ ; RSD shop profile https://recordstoreday.jp/storeinfo/jet-set-kyoto/ | Address/floor corroborated. Verify exact 4F entrance pin before marking verified. |
+
+### Updated decisions
+
+- Vivrant: address discrepancy reduced to one current leading address (Teramachi Ayanokoji Building 4F); keep `needs_review` pending owner/official confirmation and pin check.
+- ART ROCK NO.1: current official address is Ichinofunairi-cho 374, Assolti Kawaramachi Nijo Building 7F; disregard the conflicting older RSD address for migration. Keep `needs_review` pending exact pin check.
+- TOWER VINYL Kyoto: 5F confirmed; do not confuse with TOWER RECORDS Kyoto on 9F. Keep `needs_review` pending exact shop pin check.
+- JET SET KYOTO: 4F confirmed by current listing and RSD directory; 6F is not supported by the current sources reviewed. Keep `needs_review` pending exact entrance pin check.
+
+**Important:** This second-pass review improves address/floor confidence for these four records but does not upgrade any record to `verified`. Exact storefront coordinates, source capture and the remaining schema fields are still required. No store JSON was created, no map code was changed, and no public deployment was made.
