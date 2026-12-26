@@ -187,3 +187,53 @@ This pass checks current business identity, address/floor, record-selling eligib
 - 100000t shop video: https://www.youtube.com/watch?v=QrUWXMmCuU0
 
 **No coordinates were changed, no store JSON was created, no record was promoted to `verified`, and no public deployment was made.**
+
+
+## Fifth-pass coordinate and eligibility gate — 2026-12-27
+
+This pass inspected the exact legacy coordinate source in main/index.html and compared it with current official pages and structured business/map listings. Important distinction: the source code's googleMapVerifiedPins Set contains all 24 IDs, but this is only a manually populated allow-list. It does not prove that any of the coordinates were independently verified at the storefront entrance. The source itself labels SIRPASS's point as an approximate town-area representative point. The existing map also sets mapVerified=true for every shop and renders every point; this flag must not be carried into the global dataset as verification evidence.
+
+### Confirmed material coordinate / eligibility issues
+
+| Store | Legacy coordinate | New evidence | Required action |
+|---|---:|---|---|
+| SUPER MILK | 35.0058, 135.7657 | Current official site says it relocated in spring 2025 to 富小路通六角下る 皇都ビル3F 302; current business listing resolves the new address as 〒604-8064 京都市中京区麩屋町通六角下る骨屋之町556 皇都ビル302. The legacy address in main/index.html still says the old Shinkyogoku-area location. | **Coordinate/address is stale.** Do not use the legacy point. Replace only after geocoding and visually checking the new building entrance. Official source: https://super-milk.com/ |
+| SIRPASS KYOTO | 34.9903, 135.7437 | Current brand listing describes apparel sales and the dated 2026 posts are clothing releases. Rental-space listings describe it as an apparel pop-up/gallery/event space with a turntable, but no evidence in the reviewed sources confirms vinyl retail. Legacy code explicitly calls its point an approximate town-area representative point. | **Not eligible as a confirmed record shop yet.** Hold out of the vinyl-store dataset pending explicit evidence that records are regularly sold there. Coordinate is approximate, not a storefront pin. Sources: https://www.fashyas.com/JP/Kyoto-shi/102422255542992/Sirpass-Kyoto and https://www.spacemarket.com/spaces/exnqub6tfowhz9_u/ |
+| Banana Record Kyoto | 35.0039327, 135.7662312 | Banana detailed Kyoto page and Camera no Naniwa facility page state 5F; Banana general store list still states 2F. Current business listing says 5F. | Floor is most strongly supported as 5F, but official pages conflict. Keep needs_review; verify the exact in-building 5F shop position. |
+| JEUGIA [Basic.] | 35.0038450073, 135.7609159995 | Record Store Day Japan directory identifies the vinyl shop as B1F. Google Business listing returns 4F, which conflicts with the specialist store directory and legacy record. | Retain B1F as the supported record-store floor; do not use the Google 4F floor. The legacy coordinate has not been independently confirmed against the underground shop entrance. |
+| Hachi Record Shop and Bar | 34.9950157, 135.7663158 | RSD and business descriptions agree on 19 Hiraicho. Business descriptions indicate the bar occupies 1F and the record shop is upstairs. | Current map address should distinguish bar entrance from record-shop floor; confirm floor number and exact customer entrance. |
+
+### Coordinate review for the other 19 points
+
+The current `main/index.html` coordinate pairs were extracted for all 24 stores. Apart from the stale SUPER MILK point and the explicitly approximate SIRPASS point, the remaining legacy pairs appear geographically plausible against their current address districts and building records. However, this is a plausibility check only; no exact storefront entrance coordinate is certified by the sources reviewed. The following pairs remain `needs_review` pending map/entrance-level verification:
+
+- TOWER VINYL Kyoto — 35.0044758, 135.768937
+- JET SET KYOTO — 35.0096, 135.7684
+- Vivrant Disc Store — 35.0018, 135.7662
+- Plastic Soul Records — 35.0618, 135.7506
+- Toradra Records — 35.0075827667, 135.7655211766
+- ART ROCK NO.1 — 35.0129, 135.76878 (independent map listing corroborates this pair, but entrance visual check remains)
+- WORKSHOP records — 35.0113, 135.7670
+- Meditations — 35.019519, 135.769182
+- Face Records Kyoto — 35.0036, 135.7685
+- PARALLAX RECORDS — 35.0080492, 135.7672663
+- 100000t alonetoco — 35.01129, 135.766965
+- Joe's Garage — 35.0052, 135.7646
+- HAPPY JACK — 35.0085543, 135.7668523
+- T&T Record — 35.0090, 135.7598
+- DAVADA COFFEE & RECORDS — 34.9897, 135.7648
+- Hitozoku Record — 35.0071005804, 135.7680239153
+- PROTOTYPE RECORDS — 35.0101, 135.7660
+- Sixth Garden Records — 35.0180, 135.7817
+- pocoapoco — 35.0065, 135.7654
+
+### Global dataset decisions
+
+1. `googleMapVerifiedPins` in the legacy implementation must be treated as a display allow-list only, not as verified coordinate evidence. The name is misleading for migration purposes.
+2. `mapVerified=true` must not be copied into new data for all 24 records.
+3. SUPER MILK must have its legacy coordinate quarantined as stale until its 2025 relocation point is independently checked.
+4. SIRPASS must be excluded from the confirmed record-shop set unless direct evidence of regular record sales is obtained; it may be separately considered as a music-fashion/event venue, not silently included as a record retailer.
+5. JEUGIA B1F, Banana 5F (with conflicting official directory entry), Hachi upstairs record shop, and HAPPY JACK 3F without a verified room number should be normalized with source notes.
+6. No record is promoted to `verified` in this pass. Exact entrance checks remain open for all eligible stores.
+
+**No map code, coordinates, store JSON, main branch, or public deployment was changed. This is an audit-only update.**
