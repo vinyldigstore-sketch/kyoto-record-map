@@ -65,8 +65,8 @@ const landmarks=[
 {id:'tower',name:'京都タワー',kind:'tower',lng:135.7593,lat:34.9875,desc:'京都駅前に立つランドマークタワー。'},
 {id:'station',name:'京都駅',kind:'station',lng:135.7588,lat:34.9855,desc:'京都の玄関口となる主要駅。'},
 {id:'fushimi',name:'伏見稲荷大社',kind:'torii',lng:135.7727,lat:34.9671,desc:'千本鳥居で知られる稲荷信仰の総本宮。'},
-{id:'kinkaku',name:'金閣寺',kind:'temple',lng:135.7292,lat:35.0394,desc:'金箔の舎利殿と鏡湖池で知られる寺院。'},
-{id:'ginkaku',name:'銀閣寺',kind:'temple',lng:135.7982,lat:35.0270,desc:'東山文化を伝える庭園と銀閣。'},
+{id:'kinkaku',name:'金閣寺',kind:'kinkaku',lng:135.7292,lat:35.0394,desc:'金箔の舎利殿と鏡湖池で知られる寺院。'},
+{id:'ginkaku',name:'銀閣寺',kind:'ginkaku',lng:135.7982,lat:35.0270,desc:'東山文化を伝える庭園と銀閣。'},
 {id:'arashiyama',name:'嵐山・渡月橋',kind:'bridge',lng:135.6778,lat:35.0094,desc:'桂川と渡月橋、山並みが広がる景勝地。'}
 ];
 function landmarkSVG(kind){
@@ -82,6 +82,19 @@ else if(kind==='station')s='<path d="M5 41H59" stroke="'+stone+'" stroke-width="
 else if(kind==='bridge')s='<path d="M4 34Q32 5 60 34" fill="none" stroke="'+d+'" stroke-width="5"/><path d="M4 34Q32 9 60 34" fill="none" stroke="'+red+'" stroke-width="2"/><path d="M5 37H59" stroke="'+gold+'" stroke-width="3"/><path d="M10 38V43M54 38V43" stroke="'+d+'" stroke-width="2"/><path d="M4 45Q32 39 60 45" fill="none" stroke="'+blue+'" stroke-width="3"/>';
 else s='<path d="M6 42H58" stroke="'+stone+'" stroke-width="3"/><path d="M17 38V26H47V38Z" fill="'+stone+'" stroke="'+d+'"/><path d="M9 26L32 12L55 26Z" fill="'+g+'" stroke="'+d+'"/><path d="M15 22L32 12L49 22" fill="none" stroke="'+gold+'" stroke-width="2"/>';
 return '<svg viewBox="0 0 64 48" aria-hidden="true">'+s+'</svg>';
+}
+function addLandmarks(){
+landmarks.forEach(place=>{
+const el=document.createElement('button');
+el.type='button';el.className='landmark-marker';el.setAttribute('aria-label',place.name);
+el.innerHTML='<span class="landmark-art">'+landmarkSVG(place.kind)+'</span><span class="landmark-label">'+place.name+'</span>';
+el.addEventListener('click',ev=>{
+ev.stopPropagation();
+const html='<div class="landmark-popup"><h3>'+place.name+'</h3><p>'+place.desc+'</p></div>';
+new maplibregl.Popup({offset:24,maxWidth:'220px'}).setLngLat([place.lng,place.lat]).setHTML(html).addTo(map);
+});
+new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([place.lng,place.lat]).addTo(map);
+});
 }
 function drawFilters(){const el=document.getElementById('filters');el.innerHTML='';genres.forEach(g=>{const b=document.createElement('button');b.className='chip'+(selected===g?' active':'');b.textContent=g;b.onclick=()=>{selected=g;drawFilters();renderShops()};el.appendChild(b)})}
 function renderShops(){const q=document.getElementById('q').value.trim().toLowerCase();const list=shops.filter(s=>(selected==='ALL'||s.genres.includes(selected))&&(!q||(s.name+' '+s.area+' '+s.address).toLowerCase().includes(q)));const features=list.map(s=>({type:'Feature',geometry:{type:'Point',coordinates:[s.lng,s.lat]},properties:{id:s.id,name:s.name,area:s.area}}));if(map.getSource('shops'))map.getSource('shops').setData({type:'FeatureCollection',features});document.getElementById('status').textContent='京都市内 '+list.length+' / '+shops.length+' 店舗を表示中';}
