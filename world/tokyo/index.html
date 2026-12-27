@@ -32,4 +32,33 @@ footer{border-top:1px solid var(--line);margin-top:55px;padding:24px 0 34px;colo
 <article><div class="num">07</div><div><h2>Taiyo Records &amp; Delicatessen</h2><div class="area">AKAGISHITA-MACHI / KAGURAZAKA</div><div class="address">10-10 Akagishita-machi, Shinjuku-ku, Tokyo, Japan</div><div class="status">ADDRESS REQUIRES RECONFIRMATION · NOT MAPPED</div></div></article>
 </section></main>
 <footer><a href="../">← BACK TO VINYL DIG WORLD</a><span>THE ART OF DISCOVERY</span></footer>
-</div></body></html>
+</div>
+<script>
+(async function(){
+  try{
+    const response=await fetch("../data/global-registry.json",{cache:"no-store"});
+    if(!response.ok) throw new Error("Registry unavailable");
+    const registry=await response.json();
+    const entries=registry.tokyo_candidates||[];
+    const list=document.querySelector(".list");
+    if(!list)return;
+    list.replaceChildren();
+    entries.forEach((store,index)=>{
+      const article=document.createElement("article"),num=document.createElement("div"),body=document.createElement("div");
+      num.className="num";num.textContent=String(index+1).padStart(2,"0");
+      const title=document.createElement("h2");title.textContent=store.name;
+      const area=document.createElement("div");area.className="area";area.textContent=store.status==="needs_review"?"TOKYO / LOCATION REVIEW": "TOKYO";
+      const address=document.createElement("div");address.className="address";address.textContent=store.address||"Address pending";
+      const genres=document.createElement("div");genres.className="status";
+      const primary=store.primary_genres||[], secondary=store.secondary_tags||[];
+      genres.textContent=(primary.length?"GENRES: "+primary.join(" / "):"GENRE CLASSIFICATION PENDING")+(secondary.length?" · TAGS: "+secondary.join(", "):"");
+      const status=document.createElement("div");status.className="status";
+      status.textContent=store.entrance_coordinates&&store.entrance_coordinates.verification==="verified"?"ENTRANCE PIN VERIFIED":"ADDRESS RESEARCHED · ENTRANCE PIN PENDING";
+      body.append(title,area,address,genres,status);article.append(num,body);list.append(article);
+    });
+    const count=document.querySelector(".kicker");
+    if(count)count.textContent="JAPAN / CITY PREVIEW · "+entries.length+" STORE CANDIDATES";
+  }catch(error){console.warn("VINYL DIG Tokyo registry fallback:",error);}
+})();
+</script>
+</body></html>
