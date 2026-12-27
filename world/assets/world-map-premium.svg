@@ -1,0 +1,148 @@
+<svg width="640" height="399" viewBox="0 0 640 399" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">VINYL DIG WORLD premium map</title>
+  <desc id="desc">Dark premium world map showing only New York, London, Paris, Kyoto, and Tokyo with subtle amber routes.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="640" y2="399" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#060809"/>
+      <stop offset="0.45" stop-color="#0c1010"/>
+      <stop offset="1" stop-color="#060708"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(320 200) rotate(90) scale(240 420)">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.6"/>
+    </radialGradient>
+    <linearGradient id="landGrad" x1="120" y1="80" x2="510" y2="275" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#49514C"/>
+      <stop offset="0.55" stop-color="#2C3330"/>
+      <stop offset="1" stop-color="#1D2322"/>
+    </linearGradient>
+    <linearGradient id="facetGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6B736D" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+    <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0.94  0 1 0 0 0.59  0 0 1 0 0.25  0 0 0 1 0"/>
+    </filter>
+    <filter id="pinGlow" x="-250%" y="-250%" width="600%" height="600%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0.97  0 1 0 0 0.73  0 0 1 0 0.40  0 0 0 1 0"/>
+    </filter>
+    <filter id="routeGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.6" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0.93  0 1 0 0 0.60  0 0 1 0 0.30  0 0 0 0.9 0"/>
+    </filter>
+    <style>
+      .grid{stroke:#758176;stroke-opacity:.14;stroke-width:.8}
+      .continent{fill:url(#landGrad);stroke:#5A645E;stroke-opacity:.42;stroke-width:1.2}
+      .facet{fill:url(#facetGrad);stroke:#8B948E;stroke-opacity:.12;stroke-width:.7}
+      .routeGlow{fill:none;stroke:#ED934E;stroke-width:2.2;stroke-linecap:round;stroke-opacity:.22;filter:url(#routeGlow)}
+      .route{fill:none;stroke:#E1A565;stroke-width:1.05;stroke-linecap:round;stroke-opacity:.78;stroke-dasharray:5 6}
+      .label{font: 500 10px Arial, Helvetica, sans-serif;letter-spacing:.18em;fill:#F1D9B6}
+      .smallLabel{font: 500 9px Arial, Helvetica, sans-serif;letter-spacing:.1em;fill:#F1D9B6}
+      .cityDot{fill:#FFD39A;stroke:#131515;stroke-width:2}
+      .ring{fill:none;stroke:#F1B46C;stroke-opacity:.85;stroke-width:1.1}
+    </style>
+  </defs>
+
+  <rect width="640" height="399" fill="url(#bgGrad)"/>
+
+  <g opacity="0.55">
+    <path class="grid" d="M40 85H600"/>
+    <path class="grid" d="M40 125H600"/>
+    <path class="grid" d="M40 165H600"/>
+    <path class="grid" d="M40 205H600"/>
+    <path class="grid" d="M40 245H600"/>
+    <path class="grid" d="M40 285H600"/>
+    <path class="grid" d="M80 60V318"/>
+    <path class="grid" d="M160 60V318"/>
+    <path class="grid" d="M240 60V318"/>
+    <path class="grid" d="M320 60V318"/>
+    <path class="grid" d="M400 60V318"/>
+    <path class="grid" d="M480 60V318"/>
+    <path class="grid" d="M560 60V318"/>
+  </g>
+
+  <g opacity="0.95">
+    <path class="continent" d="M92 121L118 104L148 102L176 109L194 120L206 139L195 155L172 164L143 171L122 162L104 147L91 134L92 121Z"/>
+    <path class="facet" d="M118 104L148 102L160 123L132 136L106 124L118 104Z"/>
+    <path class="facet" d="M160 123L194 120L195 155L172 164L153 145L160 123Z"/>
+
+    <path class="continent" d="M181 183L202 193L212 214L207 238L197 257L184 276L170 286L163 269L167 245L173 220L181 183Z"/>
+    <path class="facet" d="M181 183L202 193L196 224L173 220L181 183Z"/>
+
+    <path class="continent" d="M286 118L298 109L317 108L330 114L337 124L330 134L315 139L299 136L289 128L286 118Z"/>
+    <path class="facet" d="M298 109L317 108L319 126L299 136L298 109Z"/>
+
+    <path class="continent" d="M301 141L318 145L333 158L344 176L349 197L345 220L337 236L322 251L309 238L307 219L302 196L295 176L297 156L301 141Z"/>
+    <path class="facet" d="M318 145L333 158L329 191L307 185L297 156L318 145Z"/>
+
+    <path class="continent" d="M337 111L355 102L385 103L416 109L447 116L478 124L506 133L530 145L547 159L547 173L533 182L516 183L508 171L489 167L468 171L451 181L429 182L412 172L394 171L377 179L364 176L352 160L339 149L334 132L337 111Z"/>
+    <path class="facet" d="M355 102L385 103L396 126L372 141L346 133L355 102Z"/>
+    <path class="facet" d="M396 126L428 128L449 145L429 161L401 156L387 141L396 126Z"/>
+    <path class="facet" d="M449 145L478 124L508 133L495 156L468 171L449 145Z"/>
+    <path class="facet" d="M495 156L530 145L547 159L533 182L508 171L495 156Z"/>
+
+    <path class="continent" d="M489 235L507 231L526 235L541 244L547 257L541 268L524 272L505 267L490 257L484 245L489 235Z"/>
+    <path class="facet" d="M507 231L526 235L524 252L504 250L507 231Z"/>
+  </g>
+
+  <g>
+    <path class="routeGlow" d="M186 162C234 106 270 91 304 122"/>
+    <path class="routeGlow" d="M186 162C278 86 396 68 523 155"/>
+    <path class="routeGlow" d="M186 162C288 78 412 56 536 149"/>
+    <path class="routeGlow" d="M304 122C362 106 429 105 523 155"/>
+    <path class="routeGlow" d="M316 130C374 114 438 113 536 149"/>
+    <path class="routeGlow" d="M304 122C311 118 313 118 316 130"/>
+
+    <path class="route" d="M186 162C234 106 270 91 304 122"/>
+    <path class="route" d="M186 162C278 86 396 68 523 155"/>
+    <path class="route" d="M186 162C288 78 412 56 536 149"/>
+    <path class="route" d="M304 122C362 106 429 105 523 155"/>
+    <path class="route" d="M316 130C374 114 438 113 536 149"/>
+    <path class="route" d="M304 122C311 118 313 118 316 130"/>
+  </g>
+
+  <g filter="url(#softGlow)" opacity="0.32">
+    <circle cx="186" cy="162" r="14" fill="#F19044"/>
+    <circle cx="304" cy="122" r="11" fill="#F19044"/>
+    <circle cx="316" cy="130" r="11" fill="#F19044"/>
+    <circle cx="523" cy="155" r="13" fill="#F19044"/>
+    <circle cx="536" cy="149" r="13" fill="#F19044"/>
+  </g>
+
+  <g>
+    <g>
+      <circle class="ring" cx="186" cy="162" r="9.5"/>
+      <circle class="cityDot" cx="186" cy="162" r="4.4"/>
+      <circle cx="186" cy="162" r="8" fill="#F4A95E" opacity="0.32" filter="url(#pinGlow)"/>
+      <text class="label" x="150" y="149">NEW YORK</text>
+    </g>
+    <g>
+      <circle class="ring" cx="304" cy="122" r="8.5"/>
+      <circle class="cityDot" cx="304" cy="122" r="4.1"/>
+      <circle cx="304" cy="122" r="7" fill="#F4A95E" opacity="0.28" filter="url(#pinGlow)"/>
+      <text class="smallLabel" x="276" y="109">LONDON</text>
+    </g>
+    <g>
+      <circle class="ring" cx="316" cy="130" r="8.5"/>
+      <circle class="cityDot" cx="316" cy="130" r="4.1"/>
+      <circle cx="316" cy="130" r="7" fill="#F4A95E" opacity="0.28" filter="url(#pinGlow)"/>
+      <text class="smallLabel" x="323" y="128">PARIS</text>
+    </g>
+    <g>
+      <circle class="ring" cx="523" cy="155" r="9.5"/>
+      <circle class="cityDot" cx="523" cy="155" r="4.4"/>
+      <circle cx="523" cy="155" r="8" fill="#F4A95E" opacity="0.28" filter="url(#pinGlow)"/>
+      <text class="label" x="478" y="142">KYOTO</text>
+    </g>
+    <g>
+      <circle class="ring" cx="536" cy="149" r="9.5"/>
+      <circle class="cityDot" cx="536" cy="149" r="4.4"/>
+      <circle cx="536" cy="149" r="8" fill="#F4A95E" opacity="0.28" filter="url(#pinGlow)"/>
+      <text class="label" x="545" y="146">TOKYO</text>
+    </g>
+  </g>
+
+  <rect width="640" height="399" fill="url(#vignette)"/>
+</svg>
