@@ -8,7 +8,7 @@
  <radialGradient id="vignette"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".64"/></radialGradient>
  <pattern id="grain" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".55" fill="#d5d8cf" opacity=".16"/><circle cx="13" cy="12" r=".4" fill="#d5d8cf" opacity=".1"/></pattern>
  <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur stdDeviation="5"/></filter>
- <filter id="cityglow" x="-250%" y="-250%" width="500%" height="500%"><feGaussianBlur stdDeviation="4"/></filter>
+ <filter id="glow" x="-250%" y="-250%" width="500%" height="500%"><feGaussianBlur stdDeviation="4"/></filter>
 </defs>
 <rect width="640" height="399" fill="url(#ocean)"/>
 <g opacity=".17" stroke="#a8b1a9" stroke-width=".45" fill="none">
