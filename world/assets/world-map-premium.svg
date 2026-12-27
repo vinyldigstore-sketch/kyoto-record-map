@@ -3,8 +3,8 @@
 <desc id="desc">A cinematic charcoal relief world map with five precisely located amber city lights: New York, London, Paris, Kyoto and Tokyo.</desc>
 <defs>
  <linearGradient id="ocean" x1="0" y1="0" x2="0.12" y2="1"><stop offset="0" stop-color="#090d0f"/><stop offset=".52" stop-color="#050809"/><stop offset="1" stop-color="#020405"/></linearGradient>
- <linearGradient id="land" x1=".12" y1="0" x2=".82" y2="1"><stop offset="0" stop-color="#727b76"/><stop offset=".28" stop-color="#515b56"/><stop offset=".7" stop-color="#333d39"/><stop offset="1" stop-color="#1b2421"/></linearGradient>
- <linearGradient id="relief" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d2d7ce" stop-opacity=".13"/><stop offset=".48" stop-color="#89958c" stop-opacity=".025"/><stop offset="1" stop-color="#030606" stop-opacity=".32"/></linearGradient>
+ <linearGradient id="land" x1=".12" y1="0" x2=".82" y2="1"><stop offset="0" stop-color="#929694"/><stop offset=".28" stop-color="#747977"/><stop offset=".7" stop-color="#555a58"/><stop offset="1" stop-color="#343938"/></linearGradient>
+ <linearGradient id="relief" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0e2df" stop-opacity=".15"/><stop offset=".48" stop-color="#b4b8b5" stop-opacity=".035"/><stop offset="1" stop-color="#050606" stop-opacity=".28"/></linearGradient>
  <radialGradient id="vignette"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".64"/></radialGradient>
  <pattern id="grain" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".55" fill="#d5d8cf" opacity=".16"/><circle cx="13" cy="12" r=".4" fill="#d5d8cf" opacity=".1"/></pattern>
  <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur stdDeviation="5"/></filter>
