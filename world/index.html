@@ -7,7 +7,7 @@
 <meta name="description" content="VINYL DIG WORLD — Discover independent record stores and music culture around the world.">
 <title>VINYL DIG WORLD — THE ART OF DISCOVERY</title>
 <style>
-:root{color-scheme:dark;--bg:#171714;--panel:#20201c;--ink:#eee9dc;--muted:#aaa597;--line:#49473e;--accent:#d5b77b}
+:root{color-scheme:dark;--bg:#101211;--panel:#171b19;--ink:#eee9dc;--muted:#aaa597;--line:#3d433d;--accent:#e8b66a;--glow:#f08a3c}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;letter-spacing:.02em}
 a{color:inherit;text-decoration:none}.shell{max-width:1240px;margin:auto;padding:0 28px}
 header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
@@ -17,12 +17,13 @@ header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:
 .kicker{font-size:10px;letter-spacing:.28em;color:var(--accent)}h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(42px,7vw,88px);line-height:.98;letter-spacing:-.045em;margin:20px 0}
 .lead{max-width:620px;color:#c5c0b4;font-size:14px;line-height:1.9}
 .hero-note{border-left:1px solid var(--accent);padding:4px 0 4px 18px;color:var(--muted);font:italic 15px/1.8 Georgia,serif}
-.map-wrap{border:1px solid var(--line);background:#1b211f;position:relative;overflow:hidden}
+.map-wrap{border:1px solid var(--line);background:radial-gradient(ellipse at 52% 48%,#29302b 0%,#171d1b 48%,#101412 100%);position:relative;overflow:hidden;box-shadow:inset 0 0 90px #0008}
 .map-head{padding:16px 20px;border-bottom:1px solid #41463f;display:flex;justify-content:space-between;gap:12px;font-size:9px;letter-spacing:.2em;color:var(--muted)}
-.world{width:100%;display:block;min-height:220px}
-.land{fill:#454b40;stroke:#626856;stroke-width:1.2;opacity:.92}.gridline{stroke:#778071;stroke-width:.6;opacity:.25;fill:none}
-.pin{fill:var(--accent);stroke:#171714;stroke-width:3}.pin-ring{fill:none;stroke:var(--accent);stroke-width:1;opacity:.65}
-.map-caption{position:absolute;bottom:14px;left:18px;font-size:9px;letter-spacing:.18em;color:#d0cabb}.map-pin{cursor:pointer}.map-pin:focus{outline:none}.map-pin:focus .pin-ring,.map-pin:hover .pin-ring{opacity:1;stroke-width:2.5}.city-detail{border-top:1px solid var(--line);padding:18px 0 0;margin:-42px 0 60px;color:var(--muted);font-size:12px;line-height:1.8}.city-detail strong{display:block;color:var(--ink);font:400 21px Georgia,serif;margin-bottom:5px}
+.world{width:100%;display:block;min-height:220px;filter:drop-shadow(0 0 18px #f08a3c18)}
+.land{fill:#343c38;stroke:#59635a;stroke-width:1.1;opacity:.82;filter:url(#landGlow)}.gridline{stroke:#899487;stroke-width:.65;opacity:.22;fill:none}
+.pin{fill:#ffe0a0;stroke:#171714;stroke-width:3;filter:url(#pinGlow)}.pin-ring{fill:none;stroke:#f6bd72;stroke-width:1.4;opacity:.78;filter:url(#pinGlow)}
+.route{fill:none;stroke:#ed934e;stroke-width:1.7;stroke-linecap:round;opacity:.62;stroke-dasharray:5 7;filter:url(#routeGlow);animation:routeFlow 18s linear infinite}.route-core{fill:none;stroke:#ffd29a;stroke-width:.7;opacity:.55;filter:url(#routeGlow)}.city-halo{fill:#ef8c43;opacity:.16;filter:url(#bigGlow)}.city-light{fill:#ffc77e;filter:url(#pinGlow)}@keyframes routeFlow{to{stroke-dashoffset:-240}}@keyframes pulse{0%,100%{opacity:.38;r:11}50%{opacity:.95;r:19}}.pin-ring{transform-box:fill-box;transform-origin:center;animation:pulse 3.8s ease-in-out infinite}
+.map-caption{position:absolute;bottom:14px;left:18px;font-size:9px;letter-spacing:.18em;color:#e0c6a0;text-shadow:0 0 12px #ed934e88}.map-pin{cursor:pointer}.map-pin:focus{outline:none}.map-pin:focus .pin-ring,.map-pin:hover .pin-ring{opacity:1;stroke-width:2.5}.city-detail{border-top:1px solid var(--line);padding:18px 0 0;margin:-42px 0 60px;color:var(--muted);font-size:12px;line-height:1.8}.city-detail strong{display:block;color:var(--ink);font:400 21px Georgia,serif;margin-bottom:5px}
 .section-head{display:flex;align-items:end;justify-content:space-between;margin:54px 0 18px;border-bottom:1px solid var(--line);padding-bottom:14px}
 .section-head h2{font:400 27px Georgia,serif;margin:0}.section-head p{font-size:9px;letter-spacing:.16em;color:var(--muted);margin:0}
 .cities{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:72px}
@@ -43,10 +44,11 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify
 <section class="map-wrap" aria-label="Illustrative world map with launch cities">
 <div class="map-head"><span>VINYL DIG WORLD</span><span>05 CITIES IN THE FIRST EDITION</span></div>
 <svg class="world" viewBox="0 0 1000 430" role="img" aria-label="Illustrated world map highlighting Kyoto, Tokyo, Paris, New York and London">
-<defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#788071" opacity=".23"/></pattern></defs>
-<rect width="1000" height="430" fill="url(#dots)"/>
+<defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#9ca696" opacity=".2"/></pattern><filter id="landGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="pinGlow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="3.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="routeGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="bigGlow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="19"/></filter></defs>
+<rect width="1000" height="430" fill="url(#dots)"/><ellipse cx="500" cy="210" rx="455" ry="190" fill="#f08a3c" opacity=".025"/>
 <path class="gridline" d="M0 215H1000M500 0V430M250 0Q200 215 250 430M750 0Q800 215 750 430"/>
 <path class="land" d="M75 104l34-36 61-20 52 14 20 27 55 4 31 30-14 28-45 4-20 28-39 8-14 43-35 7-18-33-36-12-24-37-35-13-8-28z M205 246l42 9 31 38-6 52-25 50-26-14-12-54-23-39z M420 91l37-23 47 9 24 27-18 27-39 3-21 28-33-15-17-29z M475 178l50-15 48 22 30 49-18 62-37 66-29-14-7-52-27-33-20-48z M530 89l68-35 89 7 54 29 82-4 65 35-10 36-58 8-27 29-49-7-38 31-50-14-25-39-48 5-25-32-45-3-23-25z M780 250l47-18 48 24 12 43-36 24-52-12-30-30z"/>
+<g aria-hidden="true"><path class="route" d="M225 158 Q350 48 486 117 Q640 54 862 154 Q852 175 846 166 Q660 80 498 137 Q360 72 225 158"/><path class="route-core" d="M225 158 Q350 48 486 117 Q640 54 862 154 Q852 175 846 166 Q660 80 498 137 Q360 72 225 158"/><circle class="city-halo" cx="225" cy="158" r="30"/><circle class="city-halo" cx="486" cy="117" r="27"/><circle class="city-halo" cx="498" cy="137" r="27"/><circle class="city-halo" cx="846" cy="166" r="30"/><circle class="city-halo" cx="862" cy="154" r="30"/></g>
 <g>
 <g class="map-pin" data-city="new-york" tabindex="0" role="button" aria-label="Select New York"><circle class="pin-ring" cx="225" cy="158" r="13"/><circle class="pin" cx="225" cy="158" r="5"/></g>
 <g class="map-pin" data-city="london" tabindex="0" role="button" aria-label="Select London"><circle class="pin-ring" cx="486" cy="117" r="13"/><circle class="pin" cx="486" cy="117" r="5"/></g>
@@ -54,7 +56,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify
 <g class="map-pin" data-city="kyoto" tabindex="0" role="button" aria-label="Select Kyoto"><circle class="pin-ring" cx="846" cy="166" r="13"/><circle class="pin" cx="846" cy="166" r="5"/></g>
 <g class="map-pin" data-city="tokyo" tabindex="0" role="button" aria-label="Select Tokyo"><circle class="pin-ring" cx="862" cy="154" r="13"/><circle class="pin" cx="862" cy="154" r="5"/></g>
 </g>
-<g fill="#d8cfbd" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">
+<g aria-hidden="true"><circle class="city-light" cx="225" cy="158" r="2"/><circle class="city-light" cx="486" cy="117" r="2"/><circle class="city-light" cx="498" cy="137" r="2"/><circle class="city-light" cx="846" cy="166" r="2"/><circle class="city-light" cx="862" cy="154" r="2"/></g>
+<g fill="#e7d7bb" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">
 <text x="145" y="143">NEW YORK</text><text x="453" y="91">LONDON</text><text x="510" y="143">PARIS</text><text x="797" y="192">KYOTO</text><text x="872" y="147">TOKYO</text>
 </g>
 </svg><div class="map-caption">DISCOVER LOCAL SCENES. SUPPORT INDEPENDENT STORES.</div>
