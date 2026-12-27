@@ -8,60 +8,124 @@
 <title>VINYL DIG WORLD — THE ART OF DISCOVERY</title>
 <style>
 :root{color-scheme:dark;--bg:#101211;--panel:#171b19;--ink:#eee9dc;--muted:#aaa597;--line:#3d433d;--accent:#e8b66a;--glow:#f08a3c}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;letter-spacing:.02em}
-a{color:inherit;text-decoration:none}.shell{max-width:1240px;margin:auto;padding:0 28px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;letter-spacing:.02em}
+a{color:inherit;text-decoration:none}
+.shell{max-width:1240px;margin:auto;padding:0 28px}
 header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:14px;letter-spacing:.22em;font-weight:700}.brand span{display:block;font-size:9px;color:var(--muted);font-weight:400;letter-spacing:.28em;margin-top:6px}
+.brand{font-size:14px;letter-spacing:.22em;font-weight:700}
+.brand span{display:block;font-size:9px;color:var(--muted);font-weight:400;letter-spacing:.28em;margin-top:6px}
 .nav{font-size:10px;letter-spacing:.18em;color:var(--muted)}
 .hero{padding:76px 0 38px;display:grid;grid-template-columns:1fr minmax(250px,390px);gap:40px;align-items:end}
-.kicker{font-size:10px;letter-spacing:.28em;color:var(--accent)}h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(42px,7vw,88px);line-height:.98;letter-spacing:-.045em;margin:20px 0}
+.kicker{font-size:10px;letter-spacing:.28em;color:var(--accent)}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(42px,7vw,88px);line-height:.98;letter-spacing:-.045em;margin:20px 0}
 .lead{max-width:620px;color:#c5c0b4;font-size:14px;line-height:1.9}
 .hero-note{border-left:1px solid var(--accent);padding:4px 0 4px 18px;color:var(--muted);font:italic 15px/1.8 Georgia,serif}
 .map-wrap{border:1px solid var(--line);background:#080b0c;position:relative;overflow:hidden;box-shadow:none}
 .map-head{padding:16px 20px;border-bottom:1px solid #41463f;display:flex;justify-content:space-between;gap:12px;font-size:9px;letter-spacing:.2em;color:var(--muted)}
-.world{width:100%;height:auto;aspect-ratio:640/399;display:block;object-fit:cover;min-height:0;filter:grayscale(1) saturate(.12) brightness(.82) contrast(1.08)}
-.land{fill:#343c38;stroke:#59635a;stroke-width:1.1;opacity:.82;filter:url(#landGlow)}.gridline{stroke:#899487;stroke-width:.65;opacity:.22;fill:none}
-.pin{fill:#ffe0a0;stroke:#171714;stroke-width:3;filter:url(#pinGlow)}.pin-ring{fill:none;stroke:#f6bd72;stroke-width:1.4;opacity:.78;filter:url(#pinGlow)}
-.route{fill:none;stroke:#ed934e;stroke-width:1.7;stroke-linecap:round;opacity:.62;stroke-dasharray:5 7;filter:url(#routeGlow);animation:routeFlow 18s linear infinite}.route-core{fill:none;stroke:#ffd29a;stroke-width:.7;opacity:.55;filter:url(#routeGlow)}.city-halo{fill:#ef8c43;opacity:.16;filter:url(#bigGlow)}.city-light{fill:#ffc77e;filter:url(#pinGlow)}@keyframes routeFlow{to{stroke-dashoffset:-240}}@keyframes pulse{0%,100%{opacity:.38;r:11}50%{opacity:.95;r:19}}.pin-ring{transform-box:fill-box;transform-origin:center;animation:pulse 3.8s ease-in-out infinite}
-.world-frame{position:relative;width:100%;line-height:0;isolation:isolate}.world-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 29.2% 40.5%,rgba(255,224,184,.98) 0 1px,rgba(235,165,105,.42) 2px,rgba(235,165,105,.12) 5px,transparent 8px),radial-gradient(circle at 46.8% 31.2%,rgba(255,224,184,.98) 0 1px,rgba(235,165,105,.42) 2px,rgba(235,165,105,.12) 5px,transparent 8px),radial-gradient(circle at 49.2% 36.5%,rgba(255,224,184,.98) 0 1px,rgba(235,165,105,.42) 2px,rgba(235,165,105,.12) 5px,transparent 8px),radial-gradient(circle at 82.8% 42.2%,rgba(255,224,184,.98) 0 1px,rgba(235,165,105,.42) 2px,rgba(235,165,105,.12) 5px,transparent 8px),radial-gradient(circle at 84.1% 41.2%,rgba(255,224,184,.98) 0 1px,rgba(235,165,105,.42) 2px,rgba(235,165,105,.12) 5px,transparent 8px)}.map-caption{position:absolute;z-index:2;bottom:14px;left:18px;font-size:9px;letter-spacing:.18em;color:#e0c6a0;text-shadow:0 1px 8px #000}.map-pin{cursor:pointer}.map-pin:focus{outline:none}.map-pin:focus .pin-ring,.map-pin:hover .pin-ring{opacity:1;stroke-width:2.5}.city-detail{border-top:1px solid var(--line);padding:18px 0 0;margin:-42px 0 60px;color:var(--muted);font-size:12px;line-height:1.8}.city-detail strong{display:block;color:var(--ink);font:400 21px Georgia,serif;margin-bottom:5px}
+.world{width:100%;height:auto;aspect-ratio:640/399;display:block;object-fit:cover;min-height:0;filter:none}
+.world-frame{position:relative;width:100%;line-height:0;isolation:isolate}
+.world-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:none}
+.map-caption{position:absolute;z-index:2;bottom:14px;left:18px;font-size:9px;letter-spacing:.18em;color:#e0c6a0;text-shadow:0 1px 8px #000}
+.city-detail{border-top:1px solid var(--line);padding:18px 0 0;margin:-42px 0 60px;color:var(--muted);font-size:12px;line-height:1.8}
+.city-detail strong{display:block;color:var(--ink);font:400 21px Georgia,serif;margin-bottom:5px}
 .section-head{display:flex;align-items:end;justify-content:space-between;margin:54px 0 18px;border-bottom:1px solid var(--line);padding-bottom:14px}
-.section-head h2{font:400 27px Georgia,serif;margin:0}.section-head p{font-size:9px;letter-spacing:.16em;color:var(--muted);margin:0}
+.section-head h2{font:400 27px Georgia,serif;margin:0}
+.section-head p{font-size:9px;letter-spacing:.16em;color:var(--muted);margin:0}
 .cities{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:72px}
 .city{min-height:175px;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(150deg,#262620,#1b1b18);transition:border-color .2s,transform .2s}
-.city:hover,.city:focus-visible{border-color:var(--accent);transform:translateY(-3px);outline:none}.city[aria-pressed='true']{border-color:var(--accent);background:linear-gradient(150deg,#353126,#222019)}.city.active{background:linear-gradient(150deg,#353126,#222019);border-color:#9d875c}
-.city small{font-size:9px;letter-spacing:.18em;color:var(--muted)}.city h3{font:400 26px Georgia,serif;margin:12px 0 5px}.city p{font-size:10px;color:var(--muted);margin:0;line-height:1.6}
+.city:hover,.city:focus-visible{border-color:var(--accent);transform:translateY(-3px);outline:none}
+.city[aria-pressed='true']{border-color:var(--accent);background:linear-gradient(150deg,#353126,#222019)}
+.city.active{background:linear-gradient(150deg,#353126,#222019);border-color:#9d875c}
+.city small{font-size:9px;letter-spacing:.18em;color:var(--muted)}
+.city h3{font:400 26px Georgia,serif;margin:12px 0 5px}
+.city p{font-size:10px;color:var(--muted);margin:0;line-height:1.6}
 .city .status{font-size:8px;letter-spacing:.16em;color:var(--accent);margin-top:18px}
 footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:9px;letter-spacing:.14em}
-@media(max-width:760px){.shell{padding:0 18px}header{height:66px}.hero{padding:54px 0 28px;grid-template-columns:1fr;gap:14px}.hero-note{max-width:330px}.map-head{font-size:8px}.world{min-height:180px}.cities{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:52px}.city{min-height:142px;padding:14px}.city h3{font-size:23px}.section-head{margin-top:40px}.section-head h2{font-size:24px}footer{flex-direction:column}}
+@media(max-width:760px){
+  .shell{padding:0 18px}
+  header{height:66px}
+  .hero{padding:54px 0 28px;grid-template-columns:1fr;gap:14px}
+  .hero-note{max-width:330px}
+  .map-head{font-size:8px}
+  .world{min-height:180px}
+  .cities{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:52px}
+  .city{min-height:142px;padding:14px}
+  .city h3{font-size:23px}
+  .section-head{margin-top:40px}
+  .section-head h2{font-size:24px}
+  footer{flex-direction:column}
+}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="shell">
-<header><a class="brand" href="./">VINYL DIG<span>THE ART OF DISCOVERY</span></a><div class="nav">WORLD MAP&nbsp;&nbsp; / &nbsp;&nbsp;GLOBAL RECORD CULTURE</div></header>
-<main>
-<section class="hero"><div><div class="kicker">A GLOBAL RECORD STORE DIRECTORY</div><h1>Find your next<br>record, anywhere.</h1><p class="lead">A living map for record diggers. Explore independent record stores, local scenes and the sounds that shape each city — one discovery at a time.</p></div><div class="hero-note">“The world is full of records waiting to be found.”</div></section>
-<section class="map-wrap" aria-label="Illustrative world map with launch cities">
-<div class="map-head"><span>VINYL DIG WORLD</span><span>05 CITIES IN THE FIRST EDITION</span></div>
-<div class="world-frame"><img class="world" src="https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-world-map-reference.jpg" alt="Dark three-dimensional world map with five highlighted cities: Kyoto, Tokyo, Paris, New York and London" loading="eager" fetchpriority="high"></div><div class="map-caption">DISCOVER LOCAL SCENES. SUPPORT INDEPENDENT STORES.</div>
-</section>
-<section class="section-head"><h2>Choose your city</h2><p>THE FIRST FIVE DESTINATIONS</p></section>
-<section class="cities" aria-label="Choose a city">
-<a class="city active" href="../" data-city-card="kyoto"><div><small>JAPAN / FLAGSHIP</small><h3>Kyoto</h3><p>The original VINYL DIG map.</p></div><div class="status">EXPLORE CITY MAP ↗</div></a>
-<a class="city" href="./tokyo/" data-city-card="tokyo"><div><small>JAPAN</small><h3>Tokyo</h3><p>From classic shops to new discoveries.</p></div><div class="status">VIEW TOKYO PREVIEW ↗</div></a>
-<button class="city" type="button" data-city-card="paris" aria-pressed="false"><div><small>FRANCE</small><h3>Paris</h3><p>Independent stores and local sounds.</p></div><div class="status">COMING SOON</div></button>
-<button class="city" type="button" data-city-card="new-york" aria-pressed="false"><div><small>UNITED STATES</small><h3>New York</h3><p>A city built on digging culture.</p></div><div class="status">COMING SOON</div></button>
-<button class="city" type="button" data-city-card="london" aria-pressed="false"><div><small>UNITED KINGDOM</small><h3>London</h3><p>Explore the roots and the new waves.</p></div><div class="status">COMING SOON</div></button>
-</section>
-<div class="city-detail" id="city-detail" aria-live="polite"><strong>Kyoto — The original map</strong>Explore the flagship city map and its verified record-store locations.</div>
-</main>
-<footer><span>VINYL DIG WORLD MAP</span><span>THE ART OF DISCOVERY — EST. VINYL DIG</span></footer>
+  <header>
+    <a class="brand" href="./">VINYL DIG<span>THE ART OF DISCOVERY</span></a>
+    <div class="nav">WORLD MAP&nbsp;&nbsp; / &nbsp;&nbsp;GLOBAL RECORD CULTURE</div>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="kicker">A GLOBAL RECORD STORE DIRECTORY</div>
+        <h1>Find your next<br>record, anywhere.</h1>
+        <p class="lead">A living map for record diggers. Explore independent record stores, local scenes and the sounds that shape each city — one discovery at a time.</p>
+      </div>
+      <div class="hero-note">“The world is full of records waiting to be found.”</div>
+    </section>
+
+    <section class="map-wrap" aria-label="Illustrative world map with launch cities">
+      <div class="map-head"><span>VINYL DIG WORLD</span><span>05 CITIES IN THE FIRST EDITION</span></div>
+      <div class="world-frame">
+        <img class="world" src="./assets/world-map-premium.svg" alt="Dark premium world map highlighting only New York, London, Paris, Kyoto and Tokyo with subtle amber routes" loading="eager" fetchpriority="high">
+      </div>
+      <div class="map-caption">DISCOVER LOCAL SCENES. SUPPORT INDEPENDENT STORES.</div>
+    </section>
+
+    <section class="section-head">
+      <h2>Choose your city</h2>
+      <p>THE FIRST FIVE DESTINATIONS</p>
+    </section>
+
+    <section class="cities" aria-label="Choose a city">
+      <a class="city active" href="../" data-city-card="kyoto"><div><small>JAPAN / FLAGSHIP</small><h3>Kyoto</h3><p>The original VINYL DIG map.</p></div><div class="status">EXPLORE CITY MAP ↗</div></a>
+      <a class="city" href="./tokyo/" data-city-card="tokyo"><div><small>JAPAN</small><h3>Tokyo</h3><p>From classic shops to new discoveries.</p></div><div class="status">VIEW TOKYO PREVIEW ↗</div></a>
+      <button class="city" type="button" data-city-card="paris" aria-pressed="false"><div><small>FRANCE</small><h3>Paris</h3><p>Independent stores and local sounds.</p></div><div class="status">COMING SOON</div></button>
+      <button class="city" type="button" data-city-card="new-york" aria-pressed="false"><div><small>UNITED STATES</small><h3>New York</h3><p>A city built on digging culture.</p></div><div class="status">COMING SOON</div></button>
+      <button class="city" type="button" data-city-card="london" aria-pressed="false"><div><small>UNITED KINGDOM</small><h3>London</h3><p>Explore the roots and the new waves.</p></div><div class="status">COMING SOON</div></button>
+    </section>
+
+    <div class="city-detail" id="city-detail" aria-live="polite"><strong>Kyoto — The original map</strong>Explore the flagship city map and its verified record-store locations.</div>
+  </main>
+  <footer><span>VINYL DIG WORLD MAP</span><span>THE ART OF DISCOVERY — EST. VINYL DIG</span></footer>
 </div>
+
 <script>
-const cityInfo={kyoto:{title:"Kyoto — The original map",text:"Explore the flagship city map and its verified record-store locations."},tokyo:{title:"Tokyo — Preview",text:"A first selection of seven record shops is now available. Exact street-entrance pins are still being checked; locations are shown as address references, not verified map pins."},paris:{title:"Paris — Coming soon",text:"Paris city curation is planned. Independent stores and local scenes will be researched before launch."},"new-york":{title:"New York — Coming soon",text:"New York city curation is planned. Record-store locations will be checked before publication."},london:{title:"London — Coming soon",text:"London city curation is planned. Store information and map pins will be verified before publication."}};
-function selectCity(id){const item=cityInfo[id];if(!item)return;document.querySelectorAll("[data-city-card]").forEach(el=>{if(el.tagName==="BUTTON"){el.setAttribute("aria-pressed",String(el.dataset.cityCard===id));el.classList.toggle("active",el.dataset.cityCard===id)}});document.getElementById("city-detail").innerHTML="<strong>"+item.title+"</strong>"+item.text;}
-document.querySelectorAll("[data-city]").forEach(el=>{el.addEventListener("click",()=>selectCity(el.dataset.city));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectCity(el.dataset.city)}})});
-document.querySelectorAll("[data-city-card]").forEach(el=>{if(el.tagName==="BUTTON")el.addEventListener("click",()=>selectCity(el.dataset.cityCard))});
+const cityInfo={
+  kyoto:{title:"Kyoto — The original map",text:"Explore the flagship city map and its verified record-store locations."},
+  tokyo:{title:"Tokyo — Preview",text:"A first selection of seven record shops is now available. Exact street-entrance pins are still being checked; locations are shown as address references, not verified map pins."},
+  paris:{title:"Paris — Coming soon",text:"Paris city curation is planned. Independent stores and local scenes will be researched before launch."},
+  "new-york":{title:"New York — Coming soon",text:"New York city curation is planned. Record-store locations will be checked before publication."},
+  london:{title:"London — Coming soon",text:"London city curation is planned. Store information and map pins will be verified before publication."}
+};
+function selectCity(id){
+  const item=cityInfo[id];
+  if(!item)return;
+  document.querySelectorAll("[data-city-card]").forEach(el=>{
+    if(el.tagName==="BUTTON"){
+      el.setAttribute("aria-pressed",String(el.dataset.cityCard===id));
+      el.classList.toggle("active",el.dataset.cityCard===id);
+    }
+  });
+  document.getElementById("city-detail").innerHTML="<strong>"+item.title+"</strong>"+item.text;
+}
+document.querySelectorAll("[data-city-card]").forEach(el=>{
+  if(el.tagName==="BUTTON"){
+    el.addEventListener("click",()=>selectCity(el.dataset.cityCard));
+  }
+});
 </script>
 </body>
 </html>
