@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171714">
+<meta name="description" content="VINYL DIG WORLD — Discover independent record stores and music culture around the world.">
+<title>VINYL DIG WORLD — THE ART OF DISCOVERY</title>
+<style>
+:root{color-scheme:dark;--bg:#171714;--panel:#20201c;--ink:#eee9dc;--muted:#aaa597;--line:#49473e;--accent:#d5b77b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;letter-spacing:.02em}
+a{color:inherit;text-decoration:none}.shell{max-width:1240px;margin:auto;padding:0 28px}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:14px;letter-spacing:.22em;font-weight:700}.brand span{display:block;font-size:9px;color:var(--muted);font-weight:400;letter-spacing:.28em;margin-top:6px}
+.nav{font-size:10px;letter-spacing:.18em;color:var(--muted)}
+.hero{padding:76px 0 38px;display:grid;grid-template-columns:1fr minmax(250px,390px);gap:40px;align-items:end}
+.kicker{font-size:10px;letter-spacing:.28em;color:var(--accent)}h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(42px,7vw,88px);line-height:.98;letter-spacing:-.045em;margin:20px 0}
+.lead{max-width:620px;color:#c5c0b4;font-size:14px;line-height:1.9}
+.hero-note{border-left:1px solid var(--accent);padding:4px 0 4px 18px;color:var(--muted);font:italic 15px/1.8 Georgia,serif}
+.map-wrap{border:1px solid var(--line);background:#1b211f;position:relative;overflow:hidden}
+.map-head{padding:16px 20px;border-bottom:1px solid #41463f;display:flex;justify-content:space-between;gap:12px;font-size:9px;letter-spacing:.2em;color:var(--muted)}
+.world{width:100%;display:block;min-height:220px}
+.land{fill:#454b40;stroke:#626856;stroke-width:1.2;opacity:.92}.gridline{stroke:#778071;stroke-width:.6;opacity:.25;fill:none}
+.pin{fill:var(--accent);stroke:#171714;stroke-width:3}.pin-ring{fill:none;stroke:var(--accent);stroke-width:1;opacity:.65}
+.map-caption{position:absolute;bottom:14px;left:18px;font-size:9px;letter-spacing:.18em;color:#d0cabb}.map-pin{cursor:pointer}.map-pin:focus{outline:none}.map-pin:focus .pin-ring,.map-pin:hover .pin-ring{opacity:1;stroke-width:2.5}.city-detail{border-top:1px solid var(--line);padding:18px 0 0;margin:-42px 0 60px;color:var(--muted);font-size:12px;line-height:1.8}.city-detail strong{display:block;color:var(--ink);font:400 21px Georgia,serif;margin-bottom:5px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:54px 0 18px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.section-head h2{font:400 27px Georgia,serif;margin:0}.section-head p{font-size:9px;letter-spacing:.16em;color:var(--muted);margin:0}
+.cities{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:72px}
+.city{min-height:175px;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(150deg,#262620,#1b1b18);transition:border-color .2s,transform .2s}
+.city:hover,.city:focus-visible{border-color:var(--accent);transform:translateY(-3px);outline:none}.city[aria-pressed='true']{border-color:var(--accent);background:linear-gradient(150deg,#353126,#222019)}.city.active{background:linear-gradient(150deg,#353126,#222019);border-color:#9d875c}
+.city small{font-size:9px;letter-spacing:.18em;color:var(--muted)}.city h3{font:400 26px Georgia,serif;margin:12px 0 5px}.city p{font-size:10px;color:var(--muted);margin:0;line-height:1.6}
+.city .status{font-size:8px;letter-spacing:.16em;color:var(--accent);margin-top:18px}
+footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:9px;letter-spacing:.14em}
+@media(max-width:760px){.shell{padding:0 18px}header{height:66px}.hero{padding:54px 0 28px;grid-template-columns:1fr;gap:14px}.hero-note{max-width:330px}.map-head{font-size:8px}.world{min-height:180px}.cities{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:52px}.city{min-height:142px;padding:14px}.city h3{font-size:23px}.section-head{margin-top:40px}.section-head h2{font-size:24px}footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><a class="brand" href="./">VINYL DIG<span>THE ART OF DISCOVERY</span></a><div class="nav">WORLD MAP&nbsp;&nbsp; / &nbsp;&nbsp;GLOBAL RECORD CULTURE</div></header>
+<main>
+<section class="hero"><div><div class="kicker">A GLOBAL RECORD STORE DIRECTORY</div><h1>Find your next<br>record, anywhere.</h1><p class="lead">A living map for record diggers. Explore independent record stores, local scenes and the sounds that shape each city — one discovery at a time.</p></div><div class="hero-note">“The world is full of records waiting to be found.”</div></section>
+<section class="map-wrap" aria-label="Illustrative world map with launch cities">
+<div class="map-head"><span>VINYL DIG WORLD</span><span>05 CITIES IN THE FIRST EDITION</span></div>
+<svg class="world" viewBox="0 0 1000 430" role="img" aria-label="Illustrated world map highlighting Kyoto, Tokyo, Paris, New York and London">
+<defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#788071" opacity=".23"/></pattern></defs>
+<rect width="1000" height="430" fill="url(#dots)"/>
+<path class="gridline" d="M0 215H1000M500 0V430M250 0Q200 215 250 430M750 0Q800 215 750 430"/>
+<path class="land" d="M75 104l34-36 61-20 52 14 20 27 55 4 31 30-14 28-45 4-20 28-39 8-14 43-35 7-18-33-36-12-24-37-35-13-8-28z M205 246l42 9 31 38-6 52-25 50-26-14-12-54-23-39z M420 91l37-23 47 9 24 27-18 27-39 3-21 28-33-15-17-29z M475 178l50-15 48 22 30 49-18 62-37 66-29-14-7-52-27-33-20-48z M530 89l68-35 89 7 54 29 82-4 65 35-10 36-58 8-27 29-49-7-38 31-50-14-25-39-48 5-25-32-45-3-23-25z M780 250l47-18 48 24 12 43-36 24-52-12-30-30z"/>
+<g>
+<g class="map-pin" data-city="new-york" tabindex="0" role="button" aria-label="Select New York"><circle class="pin-ring" cx="225" cy="158" r="13"/><circle class="pin" cx="225" cy="158" r="5"/></g>
+<g class="map-pin" data-city="london" tabindex="0" role="button" aria-label="Select London"><circle class="pin-ring" cx="486" cy="117" r="13"/><circle class="pin" cx="486" cy="117" r="5"/></g>
+<g class="map-pin" data-city="paris" tabindex="0" role="button" aria-label="Select Paris"><circle class="pin-ring" cx="498" cy="137" r="13"/><circle class="pin" cx="498" cy="137" r="5"/></g>
+<g class="map-pin" data-city="kyoto" tabindex="0" role="button" aria-label="Select Kyoto"><circle class="pin-ring" cx="846" cy="166" r="13"/><circle class="pin" cx="846" cy="166" r="5"/></g>
+<g class="map-pin" data-city="tokyo" tabindex="0" role="button" aria-label="Select Tokyo"><circle class="pin-ring" cx="862" cy="154" r="13"/><circle class="pin" cx="862" cy="154" r="5"/></g>
+</g>
+<g fill="#d8cfbd" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">
+<text x="145" y="143">NEW YORK</text><text x="453" y="91">LONDON</text><text x="510" y="143">PARIS</text><text x="797" y="192">KYOTO</text><text x="872" y="147">TOKYO</text>
+</g>
+</svg><div class="map-caption">DISCOVER LOCAL SCENES. SUPPORT INDEPENDENT STORES.</div>
+</section>
+<section class="section-head"><h2>Choose your city</h2><p>THE FIRST FIVE DESTINATIONS</p></section>
+<section class="cities" aria-label="Choose a city">
+<a class="city active" href="../" data-city-card="kyoto"><div><small>JAPAN / FLAGSHIP</small><h3>Kyoto</h3><p>The original VINYL DIG map.</p></div><div class="status">EXPLORE CITY MAP ↗</div></a>
+<button class="city" type="button" data-city-card="tokyo" aria-pressed="false"><div><small>JAPAN</small><h3>Tokyo</h3><p>From classic shops to new discoveries.</p></div><div class="status">COMING SOON</div></button>
+<button class="city" type="button" data-city-card="paris" aria-pressed="false"><div><small>FRANCE</small><h3>Paris</h3><p>Independent stores and local sounds.</p></div><div class="status">COMING SOON</div></button>
+<button class="city" type="button" data-city-card="new-york" aria-pressed="false"><div><small>UNITED STATES</small><h3>New York</h3><p>A city built on digging culture.</p></div><div class="status">COMING SOON</div></button>
+<button class="city" type="button" data-city-card="london" aria-pressed="false"><div><small>UNITED KINGDOM</small><h3>London</h3><p>Explore the roots and the new waves.</p></div><div class="status">COMING SOON</div></button>
+</section>
+<div class="city-detail" id="city-detail" aria-live="polite"><strong>Kyoto — The original map</strong>Explore the flagship city map and its verified record-store locations.</div>
+</main>
+<footer><span>VINYL DIG WORLD MAP</span><span>THE ART OF DISCOVERY — EST. VINYL DIG</span></footer>
+</div>
+<script>
+const cityInfo={kyoto:{title:"Kyoto — The original map",text:"Explore the flagship city map and its verified record-store locations."},tokyo:{title:"Tokyo — Coming soon",text:"Tokyo city curation is next. Store selection and entrance-level locations will be verified before launch."},paris:{title:"Paris — Coming soon",text:"Paris city curation is planned. Independent stores and local scenes will be researched before launch."},"new-york":{title:"New York — Coming soon",text:"New York city curation is planned. Record-store locations will be checked before publication."},london:{title:"London — Coming soon",text:"London city curation is planned. Store information and map pins will be verified before publication."}};
+function selectCity(id){const item=cityInfo[id];if(!item)return;document.querySelectorAll("[data-city-card]").forEach(el=>{if(el.tagName==="BUTTON"){el.setAttribute("aria-pressed",String(el.dataset.cityCard===id));el.classList.toggle("active",el.dataset.cityCard===id)}});document.getElementById("city-detail").innerHTML="<strong>"+item.title+"</strong>"+item.text;}
+document.querySelectorAll("[data-city]").forEach(el=>{el.addEventListener("click",()=>selectCity(el.dataset.city));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectCity(el.dataset.city)}})});
+document.querySelectorAll("[data-city-card]").forEach(el=>{if(el.tagName==="BUTTON")el.addEventListener("click",()=>selectCity(el.dataset.cityCard))});
+</script>
+</body>
+</html>
