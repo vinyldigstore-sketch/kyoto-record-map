@@ -25,8 +25,12 @@ h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(42px,7vw,88px);line
 .map-wrap{border:1px solid var(--line);background:#080b0c;position:relative;overflow:hidden;box-shadow:none}
 .map-head{padding:16px 20px;border-bottom:1px solid #41463f;display:flex;justify-content:space-between;gap:12px;font-size:9px;letter-spacing:.2em;color:var(--muted)}
 .world{width:100%;height:auto;aspect-ratio:640/399;display:block;object-fit:cover;min-height:0;filter:none}
-.world-frame{position:relative;width:100%;line-height:0;isolation:isolate}
+.world-frame{position:relative;width:100%;line-height:0;isolation:isolate;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.world-frame.is-dragging{cursor:grabbing}
+.world-frame:focus-visible{outline:1px solid var(--accent);outline-offset:-3px}
 .world-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:none}
+.world-frame .world{transform:rotate(var(--map-rotation,0deg));transform-origin:50% 50%;will-change:transform;pointer-events:none}
+.rotate-hint{position:absolute;right:12px;top:12px;z-index:3;padding:7px 9px;border:1px solid rgba(232,182,106,.35);background:rgba(8,11,12,.72);color:#d9c39e;font-size:8px;letter-spacing:.18em;line-height:1;opacity:.82;pointer-events:none}
 .map-caption{position:absolute;z-index:2;bottom:14px;left:18px;font-size:9px;letter-spacing:.18em;color:#e0c6a0;text-shadow:0 1px 8px #000}
 .city-detail{border-top:1px solid var(--line);padding:18px 0 0;margin:-42px 0 60px;color:var(--muted);font-size:12px;line-height:1.8}
 .city-detail strong{display:block;color:var(--ink);font:400 21px Georgia,serif;margin-bottom:5px}
@@ -78,8 +82,9 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify
 
     <section class="map-wrap" aria-label="Illustrative world map with launch cities">
       <div class="map-head"><span>VINYL DIG WORLD</span><span>05 CITIES IN THE FIRST EDITION</span></div>
-      <div class="world-frame">
-        <img class="world" src="./assets/world-map-premium.svg" alt="Dark premium world map highlighting only New York, London, Paris, Kyoto and Tokyo with subtle amber routes" loading="eager" fetchpriority="high">
+      <div class="world-frame" id="world-map-rotator" role="application" aria-label="Interactive world map. Drag in a circular motion to rotate 360 degrees. Use the left and right arrow keys for fine rotation." tabindex="0">
+        <img class="world" id="world-map-image" src="./assets/world-map-premium.svg" alt="Dark premium world map highlighting only New York, London, Paris, Kyoto and Tokyo with subtle amber routes" loading="eager" fetchpriority="high" draggable="false">
+        <span class="rotate-hint" aria-hidden="true">DRAG TO ROTATE</span>
       </div>
       <div class="map-caption">DISCOVER LOCAL SCENES. SUPPORT INDEPENDENT STORES.</div>
     </section>
@@ -155,6 +160,42 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
     document.querySelector(".world").alt="World map for "+registry.cities.map(c=>c.name).join(", ");
     if(window.selectCityRegistry) window.selectCityRegistry(registry);
   } catch(error) { console.warn("VINYL DIG WORLD registry fallback:",error); }
+})();
+</script>
+<script>
+(function(){
+  const frame=document.getElementById("world-map-rotator");
+  const map=document.getElementById("world-map-image");
+  if(!frame||!map)return;
+  let rotation=0,dragging=false,lastAngle=0;
+  const pointAngle=e=>{
+    const r=frame.getBoundingClientRect();
+    return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI;
+  };
+  const setRotation=()=>frame.style.setProperty("--map-rotation",rotation+"deg");
+  frame.addEventListener("pointerdown",e=>{
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    dragging=true;lastAngle=pointAngle(e);frame.classList.add("is-dragging");
+    frame.setPointerCapture(e.pointerId);e.preventDefault();
+  });
+  frame.addEventListener("pointermove",e=>{
+    if(!dragging)return;
+    const angle=pointAngle(e);let delta=angle-lastAngle;
+    if(delta>180)delta-=360;if(delta<-180)delta+=360;
+    rotation+=delta;lastAngle=angle;setRotation();
+  });
+  const endDrag=()=>{dragging=false;frame.classList.remove("is-dragging");};
+  frame.addEventListener("pointerup",endDrag);
+  frame.addEventListener("pointercancel",endDrag);
+  frame.addEventListener("lostpointercapture",endDrag);
+  frame.addEventListener("keydown",e=>{
+    if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+      e.preventDefault();rotation+=(e.key==="ArrowRight"?15:-15);setRotation();
+    }else if(e.key==="Home"){
+      e.preventDefault();rotation=0;setRotation();
+    }
+  });
+  frame.addEventListener("dblclick",()=>{rotation=0;setRotation();});
 })();
 </script>
 </body>
