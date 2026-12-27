@@ -84,7 +84,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify
       <div class="map-head"><span>VINYL DIG WORLD</span><span>05 CITIES IN THE FIRST EDITION</span></div>
       <div class="world-frame" id="world-map-rotator" role="application" aria-label="Interactive world map. Drag in a circular motion to rotate 360 degrees. Use the left and right arrow keys for fine rotation." tabindex="0">
         <img class="world" id="world-map-image" src="./assets/world-map-premium.svg" alt="Dark premium world map highlighting only New York, London, Paris, Kyoto and Tokyo with subtle amber routes" loading="eager" fetchpriority="high" draggable="false">
-        <span class="rotate-hint" aria-hidden="true">DRAG TO ROTATE</span>
+        <span class="rotate-hint" aria-hidden="true">SWIPE LEFT / RIGHT TO ROTATE</span>
       </div>
       <div class="map-caption">DISCOVER LOCAL SCENES. SUPPORT INDEPENDENT STORES.</div>
     </section>
@@ -167,22 +167,22 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   const frame=document.getElementById("world-map-rotator");
   const map=document.getElementById("world-map-image");
   if(!frame||!map)return;
-  let rotation=0,dragging=false,lastAngle=0;
-  const pointAngle=e=>{
-    const r=frame.getBoundingClientRect();
-    return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI;
-  };
+  let rotation=0,dragging=false,lastX=0;
   const setRotation=()=>frame.style.setProperty("--map-rotation",rotation+"deg");
   frame.addEventListener("pointerdown",e=>{
     if(e.pointerType==="mouse"&&e.button!==0)return;
-    dragging=true;lastAngle=pointAngle(e);frame.classList.add("is-dragging");
-    frame.setPointerCapture(e.pointerId);e.preventDefault();
+    dragging=true;lastX=e.clientX;
+    frame.classList.add("is-dragging");
+    try{frame.setPointerCapture(e.pointerId);}catch(_){}
+    e.preventDefault();
   });
   frame.addEventListener("pointermove",e=>{
     if(!dragging)return;
-    const angle=pointAngle(e);let delta=angle-lastAngle;
-    if(delta>180)delta-=360;if(delta<-180)delta+=360;
-    rotation+=delta;lastAngle=angle;setRotation();
+    const delta=e.clientX-lastX;
+    rotation+=delta*1.2;
+    lastX=e.clientX;
+    setRotation();
+    e.preventDefault();
   });
   const endDrag=()=>{dragging=false;frame.classList.remove("is-dragging");};
   frame.addEventListener("pointerup",endDrag);
@@ -190,7 +190,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   frame.addEventListener("lostpointercapture",endDrag);
   frame.addEventListener("keydown",e=>{
     if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
-      e.preventDefault();rotation+=(e.key==="ArrowRight"?15:-15);setRotation();
+      e.preventDefault();rotation+=(e.key==="ArrowRight"?30:-30);setRotation();
     }else if(e.key==="Home"){
       e.preventDefault();rotation=0;setRotation();
     }
