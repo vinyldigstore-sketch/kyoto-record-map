@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0.0",
+  "project": "VINYL DIG WORLD",
+  "updated_at": "2026-12-28",
+  "rules": {
+    "city_coordinates": "City-center reference only; never reuse as a record-store entrance pin.",
+    "store_coordinates": "Publish only after exact street entrance is visually verified. Building geocodes and address geocodes remain needs_review.",
+    "genre_taxonomy": [
+      "HIP-HOP",
+      "R&B",
+      "SOUL",
+      "FUNK",
+      "JAZZ",
+      "DISCO",
+      "CITY POP",
+      "NEO SOUL",
+      "ROCK"
+    ],
+    "secondary_genres": "Styles outside the official nine genres may be stored as secondary_tags; do not force a primary genre.",
+    "city_status": "A city is LIVE only when its own store data and location verification are complete."
+  },
+  "cities": [
+    {
+      "id": "kyoto",
+      "name": "Kyoto",
+      "country": "Japan",
+      "coordinates": {
+        "lat": 35.0116,
+        "lng": 135.7681
+      },
+      "coordinate_type": "city_center_reference",
+      "status": "flagship_live",
+      "map_path": "../",
+      "store_data_source": "existing_kyoto_record_map",
+      "note": "Preserve the existing Kyoto flagship map as the source of truth; do not replace its shop records with city-center coordinates."
+    },
+    {
+      "id": "tokyo",
+      "name": "Tokyo",
+      "country": "Japan",
+      "coordinates": {
+        "lat": 35.6762,
+        "lng": 139.6503
+      },
+      "coordinate_type": "city_center_reference",
+      "status": "preview_research",
+      "map_path": "./tokyo/",
+      "store_data_source": "./research/tokyo-candidates.md",
+      "note": "No shop entrance pins are approved yet; keep the preview disclaimer."
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "country": "France",
+      "coordinates": {
+        "lat": 48.8566,
+        "lng": 2.3522
+      },
+      "coordinate_type": "city_center_reference",
+      "status": "coming_soon"
+    },
+    {
+      "id": "new-york",
+      "name": "New York",
+      "country": "United States",
+      "coordinates": {
+        "lat": 40.7128,
+        "lng": -74.006
+      },
+      "coordinate_type": "city_center_reference",
+      "status": "coming_soon"
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "country": "United Kingdom",
+      "coordinates": {
+        "lat": 51.5074,
+        "lng": -0.1278
+      },
+      "coordinate_type": "city_center_reference",
+      "status": "coming_soon"
+    }
+  ],
+  "tokyo_candidates": [
+    {
+      "id": "big-love-records",
+      "name": "BIG LOVE RECORDS",
+      "status": "needs_review",
+      "address": "3F-A, 2-31-3 Jingumae, Shibuya-ku, Tokyo 150-0001, Japan",
+      "entrance_coordinates": null,
+      "primary_genres": [],
+      "secondary_tags": []
+    },
+    {
+      "id": "face-records-shibuya",
+      "name": "Face Records SHIBUYA",
+      "status": "needs_review",
+      "address": "Shin-Tokyo Building 301, 10-2 Udagawacho, Shibuya-ku, Tokyo 150-0042, Japan",
+      "entrance_coordinates": null,
+      "primary_genres": [
+        "JAZZ",
+        "SOUL"
+      ],
+      "secondary_tags": []
+    },
+    {
+      "id": "flash-disc-ranch",
+      "name": "Flash Disc Ranch",
+      "status": "needs_review",
+      "address": "Misuzu Building 2F, 2-12-16 Kitazawa, Setagaya-ku, Tokyo 155-0031, Japan",
+      "entrance_coordinates": {
+        "lat": 35.66068,
+        "lng": 139.66838,
+        "verification": "building_place_point_only_not_entrance"
+      },
+      "primary_genres": [],
+      "secondary_tags": []
+    },
+    {
+      "id": "oh-god",
+      "name": "OH! GOD",
+      "status": "needs_review",
+      "address": "Yutenji Santa Building 201, 2-15-17 Yutenji, Meguro-ku, Tokyo 153-0052, Japan",
+      "entrance_coordinates": null,
+      "primary_genres": [
+        "SOUL",
+        "JAZZ",
+        "ROCK"
+      ],
+      "secondary_tags": []
+    },
+    {
+      "id": "uptown-record-store",
+      "name": "Uptown Record Store",
+      "status": "needs_review",
+      "address": "Fudeno Building 402, 3-8-12 Koenjikita, Suginami-ku, Tokyo 166-0002, Japan",
+      "entrance_coordinates": null,
+      "primary_genres": [],
+      "secondary_tags": [
+        "experimental",
+        "synth",
+        "avant-garde",
+        "post-punk"
+      ]
+    },
+    {
+      "id": "kankyo-records",
+      "name": "Kankyo Records",
+      "status": "needs_review",
+      "address": "Royal Arc Garden #107, 1-35-13 Kamiuma, Setagaya-ku, Tokyo 154-0011, Japan",
+      "entrance_coordinates": {
+        "lat": 35.639014,
+        "lng": 139.670982,
+        "verification": "building_place_point_only_not_entrance"
+      },
+      "primary_genres": [],
+      "secondary_tags": [
+        "ambient"
+      ]
+    },
+    {
+      "id": "taiyo-records-delicatessen",
+      "name": "Taiyo Records & Delicatessen",
+      "status": "needs_review",
+      "address": "10-10 Akagishita-machi, Shinjuku-ku, Tokyo, Japan",
+      "entrance_coordinates": null,
+      "primary_genres": [],
+      "secondary_tags": [
+        "Brazilian",
+        "Argentine",
+        "Latin"
+      ],
+      "note": "Address reconfirmation required; do not map."
+    }
+  ]
+}
