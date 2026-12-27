@@ -82,9 +82,9 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify
 
     <section class="map-wrap" aria-label="Illustrative world map with launch cities">
       <div class="map-head"><span>VINYL DIG WORLD</span><span>05 CITIES IN THE FIRST EDITION</span></div>
-      <div class="world-frame" id="world-map-rotator" role="application" aria-label="Interactive world map. Drag in a circular motion to rotate 360 degrees. Use the left and right arrow keys for fine rotation." tabindex="0">
-        <img class="world" id="world-map-image" src="./assets/world-map-premium.svg" alt="Dark premium world map highlighting only New York, London, Paris, Kyoto and Tokyo with subtle amber routes" loading="eager" fetchpriority="high" draggable="false">
-        <span class="rotate-hint" aria-hidden="true">SWIPE LEFT / RIGHT TO ROTATE</span>
+      <div class="world-frame" id="world-map-rotator" role="application" aria-label="Interactive 3D globe. Drag in any direction to rotate the Earth." tabindex="0">
+        <div class="globe-stage" id="globe-stage" aria-label="Interactive three-dimensional Earth globe"></div>
+        <span class="rotate-hint" aria-hidden="true">DRAG TO ROTATE THE GLOBE</span>
       </div>
       <div class="map-caption">DISCOVER LOCAL SCENES. SUPPORT INDEPENDENT STORES.</div>
     </section>
@@ -157,7 +157,6 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
       });
     }
     document.querySelector(".map-head span:last-child").textContent=String(registry.cities.length).padStart(2,"0")+" CITIES IN THE FIRST EDITION";
-    document.querySelector(".world").alt="World map for "+registry.cities.map(c=>c.name).join(", ");
     if(window.selectCityRegistry) window.selectCityRegistry(registry);
   } catch(error) { console.warn("VINYL DIG WORLD registry fallback:",error); }
 })();
