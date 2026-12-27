@@ -127,5 +127,35 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   }
 });
 </script>
+
+<script>
+(async function(){
+  try {
+    const response=await fetch("./data/global-registry.json",{cache:"no-store"});
+    if(!response.ok) throw new Error("Registry unavailable");
+    const registry=await response.json();
+    const cityLinks={kyoto:"../",tokyo:"./tokyo/"};
+    const labels={kyoto:["JAPAN / FLAGSHIP","The original VINYL DIG map.","EXPLORE CITY MAP ↗"],tokyo:["JAPAN","From classic shops to new discoveries.","VIEW TOKYO PREVIEW ↗"],paris:["FRANCE","Independent stores and local sounds.","COMING SOON"],"new-york":["UNITED STATES","A city built on digging culture.","COMING SOON"],london:["UNITED KINGDOM","Explore the roots and the new waves.","COMING SOON"]};
+    const container=document.querySelector(".cities");
+    if(container && Array.isArray(registry.cities)){
+      container.replaceChildren();
+      registry.cities.forEach(city=>{
+        const meta=labels[city.id]||[city.country||"", "", "COMING SOON"];
+        const live=city.status==="flagship_live"||city.status==="preview_research";
+        const el=document.createElement(live?"a":"button");
+        el.className="city"+(city.id==="kyoto"?" active":"");
+        el.dataset.cityCard=city.id;
+        if(live){el.href=cityLinks[city.id];}else{el.type="button";el.setAttribute("aria-pressed","false");}
+        const body=document.createElement("div"),small=document.createElement("small"),h=document.createElement("h3"),p=document.createElement("p"),status=document.createElement("div");
+        small.textContent=meta[0];h.textContent=city.name;p.textContent=meta[1];status.className="status";status.textContent=meta[2];
+        body.append(small,h,p);el.append(body,status);container.append(el);
+      });
+    }
+    document.querySelector(".map-head span:last-child").textContent=String(registry.cities.length).padStart(2,"0")+" CITIES IN THE FIRST EDITION";
+    document.querySelector(".world").alt="World map for "+registry.cities.map(c=>c.name).join(", ");
+    if(window.selectCityRegistry) window.selectCityRegistry(registry);
+  } catch(error) { console.warn("VINYL DIG WORLD registry fallback:",error); }
+})();
+</script>
 </body>
 </html>
