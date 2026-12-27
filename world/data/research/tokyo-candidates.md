@@ -36,3 +36,36 @@ Store identity and street address can be supported by the sources below, but exa
 - Confirm each store's current operating status and official social link immediately before launch.
 - Apply the official nine-genre taxonomy only where the shop's own evidence supports it; retain other styles as secondary tags.
 - Only after this review, create `world/data/stores/tokyo.json` and change Tokyo from Coming Soon to Live.
+
+
+## Coordinate verification pass — 2026-12-27
+
+This pass found public map-coordinate evidence for two candidate locations. Neither coordinate is approved as an entrance-level pin yet: both identify a mapped place/building point, and the shop's exact stairway/door or floor access must be checked visually before publication.
+
+| Store | Candidate map coordinate | Evidence | Precision / status |
+|---|---:|---|---|
+| Flash Disc Ranch | 35.66068, 139.66838 | OpenStreetMap place record surfaced through Mapcarta; official shop directions confirm Misuzu Building 2F and the stairway between the game shop entrance and window. | Building/place point only; entrance alignment not independently confirmed. needs_review. |
+| Kankyo Records | 35.639014, 139.670982 | Official Kankyo site confirms Royal Arc Garden #107; a published Google Maps URL in TURN Tokyo's profile resolves to these coordinates. | Map point/building location; #107 unit entrance not confirmed. needs_review. |
+
+### Remaining five
+
+- BIG LOVE RECORDS — exact street address and 3F-A unit confirmed on the official shop page; no reliable entrance coordinate extracted in this pass.
+- Face Records SHIBUYA — official address confirms Shin-Tokyo Building 301; no reliable entrance coordinate extracted in this pass.
+- OH! GOD — current business listing confirms Yutenji Santa Building 201; no reliable entrance coordinate extracted in this pass. The current Yutenji location is a 2026 move and should not be confused with the former Harajuku shop.
+- Uptown Record Store — current listing confirms Fudeno Building 402; no reliable entrance coordinate extracted in this pass.
+- Taiyo Records — current official/authoritative evidence for the previously recorded address was not located in this pass. Keep off-map until the address itself is reconfirmed.
+
+### Decision
+
+No coordinates from this pass are promoted to `verified`. Do not create public Tokyo pins yet. For multi-floor stores, the map marker should represent the correct building entrance at street level, while the record detail should specify the floor / unit. Confirming the exact entrance requires a visual Google Maps / Street View check or a user-provided pin screenshot, not address geocoding alone.
+
+### Sources checked
+
+- Flash Disc Ranch official directions: https://cdsoftcase.com/en/contact/index.html
+- Flash Disc Ranch mapped point (OpenStreetMap): https://mapcarta.com/N3610234894
+- Kankyo Records official access / unit address: https://kankyorecords.com/?mode=f1&tid=2
+- Kankyo Records Google Maps coordinate link published by TURN Tokyo: https://turntokyo.com/tv/%E3%80%90dig-it-vol-1%E3%80%91%E9%9F%B3%E3%81%A8%E7%A9%BA%E9%96%93%E3%82%92%E6%8F%90%E6%A1%88%E3%81%99%E3%82%8B%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%89%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97%E3%80%90kankyo/
+- BIG LOVE RECORDS official visit page: https://bigloverecords.jp/pages/about
+- Face Records official Shibuya contact page: https://www.facerecords.com/shop/contact_us.php/fsid/43c39a93055bd68ae9b6d84742749dea
+- OH! GOD official site: https://ohgod.jp/
+- Uptown Records official information: https://uptown-records.com/pages/about-uptown-records-tokyo-shanghai
