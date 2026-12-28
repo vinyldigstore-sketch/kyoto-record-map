@@ -139,6 +139,15 @@ h1{font-size:clamp(34px,4.4vw,56px);line-height:1.18;letter-spacing:-.035em;marg
 .city{text-align:center;align-items:center}
 .city>div:first-child{width:100%}
 .city .status{width:100%;text-align:center}
+
+/* FORCE IDENTICAL ALIGNMENT FOR LIVE MAP LINKS AND COMING-SOON BUTTONS */
+.cities>.city,.cities>.city:link,.cities>.city:visited,.cities>.city:active{
+ display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;
+}
+.cities>.city>div,.cities>.city>div:first-child{width:100%!important;text-align:center!important}
+.cities>.city small,.cities>.city h3,.cities>.city p,.cities>.city .status{
+ display:block;width:100%;text-align:center!important;
+}
 </style>
 </head>
 <body>
