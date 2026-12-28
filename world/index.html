@@ -146,7 +146,7 @@ footer{border-top-color:rgba(216,183,121,.2);padding:28px 0 38px;font-size:8px;l
     </section>
 
     <section class="map-wrap" aria-label="世界の都市を表示するインタラクティブ地球儀">
-      <div class="map-head"><span>VINYL DIG WORLD</span><span>掲載都市 05</span></div>
+      <div class="map-head"><span>VINYL DIG WORLD</span><span>掲載都市 06</span></div>
       <div class="world-frame" id="world-map-rotator" role="application" aria-label="3D地球儀。ドラッグして好きな方向に回転できます。" tabindex="0">
         <div class="globe-stage" id="globe-stage" aria-label="操作できる3D地球儀"></div>
         <span class="rotate-hint" aria-hidden="true">ドラッグして地球儀を回転</span>
@@ -156,7 +156,7 @@ footer{border-top-color:rgba(216,183,121,.2);padding:28px 0 38px;font-size:8px;l
 
     <section class="section-head">
       <h2>街を選ぶ</h2>
-      <p>FIVE CITIES · ONE RECORD CULTURE</p>
+      <p>SIX CITIES · ONE RECORD CULTURE</p>
     </section>
 
     <section class="cities" aria-label="都市を選択">
@@ -165,6 +165,7 @@ footer{border-top-color:rgba(216,183,121,.2);padding:28px 0 38px;font-size:8px;l
       <button class="city" type="button" data-city-card="paris" aria-pressed="false"><div><small>フランス</small><h3>PARIS</h3><p>独立系ショップと街の音楽を紹介。</p></div><div class="status">近日公開</div></button>
       <button class="city" type="button" data-city-card="new-york" aria-pressed="false"><div><small>アメリカ</small><h3>NEW YORK</h3><p>ディギングカルチャーが息づく街。</p></div><div class="status">COMING SOON</div></button>
       <button class="city" type="button" data-city-card="london" aria-pressed="false"><div><small>イギリス</small><h3>LONDON</h3><p>音楽のルーツと新しい波を探る。</p></div><div class="status">COMING SOON</div></button>
+      <button class="city" type="button" data-city-card="berlin" aria-pressed="false"><div><small>ドイツ</small><h3>BERLIN</h3><p>テクノとハウスの文化が息づく街。</p></div><div class="status">近日公開</div></button>
     </section>
 
     <div class="city-detail" id="city-detail" aria-live="polite"><strong>KYOTO — VINYL DIGの原点</strong>旗艦都市のマップで、掲載レコードショップを巡ろう。</div>
@@ -178,7 +179,8 @@ const cityInfo={
   tokyo:{title:"TOKYO — 120店舗を掲載",text:"東京マップには120店舗を掲載しています。入口位置を確認できた12店舗を除き、108件は概略位置です。順次確認・修正しています。"},
   paris:{title:"PARIS — 近日公開",text:"独立系レコードショップとローカルシーンを調査し、公開に向けて準備しています。"},
   "new-york":{title:"NEW YORK — 近日公開",text:"レコードショップの所在地を確認し、公開に向けて準備しています。"},
-  london:{title:"LONDON — 近日公開",text:"店舗情報と地図上の位置を確認し、公開に向けて準備しています。"}
+  london:{title:"LONDON — 近日公開",text:"店舗情報と地図上の位置を確認し、公開に向けて準備しています。"},
+  berlin:{title:"BERLIN — 近日公開",text:"テクノ、ハウスを中心にレコードショップとローカルシーンを調査し、公開に向けて準備しています。"}
 };
 function selectCity(id){
   const item=cityInfo[id];
@@ -205,7 +207,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
     if(!response.ok) throw new Error("Registry unavailable");
     const registry=await response.json();
     const cityLinks={kyoto:"../",tokyo:"./tokyo/"};
-    const labels={kyoto:["日本 / 旗艦マップ","VINYL DIGの原点となるマップ。","京都マップを見る ↗"],tokyo:["日本 / 120店舗掲載","120店舗を掲載。ピン位置を順次確認中。","東京マップを開く ↗"],paris:["フランス","独立系ショップと街の音楽を紹介。","近日公開"],"new-york":["アメリカ","ディギングカルチャーが息づく街。","近日公開"],london:["イギリス","音楽のルーツと新しい波を探る。","近日公開"]};
+    const labels={kyoto:["日本 / 旗艦マップ","VINYL DIGの原点となるマップ。","京都マップを見る ↗"],tokyo:["日本 / 120店舗掲載","120店舗を掲載。ピン位置を順次確認中。","東京マップを開く ↗"],paris:["フランス","独立系ショップと街の音楽を紹介。","近日公開"],"new-york":["アメリカ","ディギングカルチャーが息づく街。","近日公開"],london:["イギリス","音楽のルーツと新しい波を探る。","近日公開"],berlin:["ドイツ","テクノとハウスの文化が息づく街。","近日公開"]};
     const container=document.querySelector(".cities");
     if(container && Array.isArray(registry.cities)){
       container.replaceChildren();
@@ -238,7 +240,8 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   {name:"LONDON",lat:51.5072,lng:-0.1276},
   {name:"PARIS",lat:48.8566,lng:2.3522},
   {name:"KYOTO",lat:35.0116,lng:135.7681,labelLat:30.5,labelLng:130.8},
-  {name:"TOKYO",lat:35.6762,lng:139.6503,labelLat:41.5,labelLng:143.8}
+  {name:"TOKYO",lat:35.6762,lng:139.6503,labelLat:41.5,labelLng:143.8},
+  {name:"BERLIN",lat:52.52,lng:13.405}
  ];
  const cityMapPaths={KYOTO:"../",TOKYO:"./tokyo/"};
  function openCityMap(city){
@@ -254,7 +257,9 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   {startLat:35.6762,startLng:139.6503,endLat:48.8566,endLng:2.3522},
   {startLat:48.8566,startLng:2.3522,endLat:51.5072,endLng:-0.1276},
   {startLat:51.5072,startLng:-0.1276,endLat:40.7128,endLng:-74.0060},
-  {startLat:40.7128,startLng:-74.0060,endLat:35.0116,endLng:135.7681}
+  {startLat:40.7128,startLng:-74.0060,endLat:35.0116,endLng:135.7681},
+  {startLat:51.5072,startLng:-0.1276,endLat:52.52,endLng:13.405},
+  {startLat:52.52,startLng:13.405,endLat:48.8566,endLng:2.3522}
  ];
  function dateLinePath(){
   return Array.from({length:81},(_,i)=>[-80+i*2,179.999]);
@@ -309,7 +314,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
    .polygonStrokeColor(()=>"rgba(20,26,24,0.55)")
    .polygonAltitude(0.0015).showGraticules(false)).catch(()=>{});
  globe.width(stage.clientWidth).height(stage.clientHeight);
- const cityById={"kyoto":"KYOTO","tokyo":"TOKYO","paris":"PARIS","new-york":"NEW YORK","london":"LONDON"};
+ const cityById={"kyoto":"KYOTO","tokyo":"TOKYO","paris":"PARIS","new-york":"NEW YORK","london":"LONDON","berlin":"BERLIN"};
  document.querySelector(".cities")?.addEventListener("click",event=>{
   const card=event.target.closest("[data-city-card]");
   if(!card)return;
