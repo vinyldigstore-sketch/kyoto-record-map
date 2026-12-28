@@ -248,10 +248,10 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   else{window.setTimeout(()=>{stage.classList.remove("is-entering-city");if(detail){detail.innerHTML="<strong>"+city.name+"</strong>レコードショップマップは公開準備中です。調査が完了次第、この都市のマップを公開します。";}},1500);}
  }
  const links=[
-  {startLat:40.7128,startLng:-74.0060,endLat:51.5072,endLng:-0.1276},
-  {startLat:51.5072,startLng:-0.1276,endLat:48.8566,endLng:2.3522},
-  {startLat:48.8566,startLng:2.3522,endLat:35.0116,endLng:135.7681},
-  {startLat:35.0116,startLng:135.7681,endLat:35.6762,endLng:139.6503}
+  {startLat:35.0116,startLng:135.7681,endLat:35.6762,endLng:139.6503},
+  {startLat:35.6762,startLng:139.6503,endLat:48.8566,endLng:2.3522},
+  {startLat:48.8566,startLng:2.3522,endLat:51.5072,endLng:-0.1276},
+  {startLat:51.5072,startLng:-0.1276,endLat:40.7128,endLng:-74.0060}
  ];
  const globe=new Globe(stage)
   .backgroundColor("rgba(0,0,0,0)")
