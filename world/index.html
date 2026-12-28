@@ -311,7 +311,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
  globe.width(stage.clientWidth).height(stage.clientHeight);
  // Physically inspired day/night shading driven by the current solar position.
  const earthMaterial=globe.globeMaterial();
- const solarUniform={value:new THREE.Vector3(0.2,0.7,0.6).normalize()};
+ const solarUniform={value:[0.2,0.7,0.6]};
  earthMaterial.onBeforeCompile=shader=>{
   shader.uniforms.vdSunDirection=solarUniform;
   shader.vertexShader=shader.vertexShader.replace(
@@ -337,7 +337,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   const decl=23.44*rad*Math.sin(2*Math.PI*(284+day)/365.2422);
   const mins=now.getUTCHours()*60+now.getUTCMinutes()+now.getUTCSeconds()/60;
   const lon=(180-mins/4+540)%360-180,lat=decl/rad,lo=lon*rad,la=lat*rad;
-  solarUniform.value.set(-Math.cos(la)*Math.cos(lo),Math.sin(la),Math.cos(la)*Math.sin(lo)).normalize();
+  const x=-Math.cos(la)*Math.cos(lo),y=Math.sin(la),z=Math.cos(la)*Math.sin(lo),n=Math.hypot(x,y,z);\n  solarUniform.value=[x/n,y/n,z/n];
  };
  updateSolarLight();
  window.setInterval(updateSolarLight,60000);
