@@ -221,6 +221,8 @@ map.on('load',()=>{
  renderShops();
  const allBounds=new maplibregl.LngLatBounds();shops.forEach(s=>allBounds.extend([s.lng,s.lat]));
  map.fitBounds(allBounds,{padding:{top:175,bottom:135,left:28,right:28},maxZoom:12.2,duration:0});
+ map.easeTo({pitch:48,bearing:-8,duration:0});
+ const sightButton=document.getElementById('landmarkToggle');sightButton.setAttribute('aria-pressed','true');sightButton.classList.add('active');
 });
 
 function polygonAround(lng,lat,rx,ry,sides=4,rotation=0){
@@ -274,8 +276,8 @@ function addKyotoLandmarks(){
  add('NIJO CASTLE · EAST WING ROOF','東側の棟の瓦屋根。',135.74868,35.01403,.00020,.00027,10,'#454640',4,.1,8);
  add('NIJO CASTLE · KARAKUMON GATE','唐門をイメージした正門。',135.74815,35.01433,.00010,.000055,7,'#b28a4f',4,.1,4);
  map.addSource('kyoto-landmarks',{type:'geojson',data:{type:'FeatureCollection',features}});
- map.addLayer({id:'landmark-3d',type:'fill-extrusion',source:'kyoto-landmarks',layout:{visibility:'none'},paint:{'fill-extrusion-color':['get','color'],'fill-extrusion-height':['get','height'],'fill-extrusion-base':['get','base'],'fill-extrusion-opacity':.97,'fill-extrusion-vertical-gradient':true}});
- map.addLayer({id:'landmark-labels',type:'symbol',source:'kyoto-landmarks',filter:['==',['get','base'],0],layout:{visibility:'none','text-field':['get','name'],'text-size':10,'text-font':['Open Sans Semibold','Arial Unicode MS Bold'],'text-offset':[0,1.4],'text-anchor':'top','text-allow-overlap':false},paint:{'text-color':'#f1dfb8','text-halo-color':'#142019','text-halo-width':1.5}});
+ map.addLayer({id:'landmark-3d',type:'fill-extrusion',source:'kyoto-landmarks',layout:{visibility:'visible'},paint:{'fill-extrusion-color':['get','color'],'fill-extrusion-height':['get','height'],'fill-extrusion-base':['get','base'],'fill-extrusion-opacity':.97,'fill-extrusion-vertical-gradient':true}});
+ map.addLayer({id:'landmark-labels',type:'symbol',source:'kyoto-landmarks',filter:['==',['get','base'],0],layout:{visibility:'visible','text-field':['get','name'],'text-size':10,'text-font':['Open Sans Semibold','Arial Unicode MS Bold'],'text-offset':[0,1.4],'text-anchor':'top','text-allow-overlap':false},paint:{'text-color':'#f1dfb8','text-halo-color':'#142019','text-halo-width':1.5}});
 }
 function drawFilters(){const el=document.getElementById('filters');el.innerHTML='';genres.forEach(g=>{const b=document.createElement('button');b.className='chip'+(selected===g?' active':'');b.textContent=g;b.onclick=()=>{selected=g;drawFilters();renderShops()};el.appendChild(b)})}
 function renderShops(){const q=document.getElementById('q').value.trim().toLowerCase();const list=shops.filter(s=>(selected==='ALL'||s.genres.includes(selected))&&(!q||(s.name+' '+s.area+' '+s.address).toLowerCase().includes(q)));const mapList=list.filter(s=>s.mapVerified);const features=mapList.map(s=>({type:'Feature',geometry:{type:'Point',coordinates:[s.lng,s.lat]},properties:{id:s.id,name:s.name,area:s.area,recordColor:(['HIP-HOP','R&B'].some(g=>s.genres.includes(g))?'#e64c78':s.genres.includes('SOUL')?'#f0c94a':s.genres.includes('JAZZ')?'#28a9d5':s.genres.includes('FUNK')?'#f28a35':s.genres.includes('HOUSE')||s.genres.includes('TECHNO')?'#8b72d8':'#56b98a')}}));if(map.getSource('shops'))map.getSource('shops').setData({type:'FeatureCollection',features});document.getElementById('status').textContent='検索結果 '+list.length+' / '+shops.length+' 店舗。地図表示 '+mapList.length+' 店舗。店舗の詳細・営業時間は各店の公式情報をもとに掲載しています。訪問前に最新情報をご確認ください。';}
