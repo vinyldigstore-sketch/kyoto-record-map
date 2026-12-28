@@ -190,8 +190,8 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   .pointResolution(12).pointLabel(d=>d.name)
   .arcsData(links).arcStartLat(d=>d.startLat).arcStartLng(d=>d.startLng)
   .arcEndLat(d=>d.endLat).arcEndLng(d=>d.endLng)
-  .arcColor(()=>["rgba(232,182,106,0.30)","rgba(232,182,106,0.30)"])
-  .arcAltitude(0.16).arcStroke(0.45).arcDashLength(0.35).arcDashGap(0.55).arcDashAnimateTime(0);
+   .arcColor(()=>["rgba(244,195,119,0.92)","rgba(244,195,119,0.92)"])
+  .arcAltitude(0.28).arcStroke(0.72).arcDashLength(1).arcDashGap(0).arcDashAnimateTime(0);
  fetch("https://unpkg.com/world-atlas@2/countries-110m.json")
   .then(r=>{if(!r.ok)throw new Error("World data unavailable");return r.json();})
   .then(data=>globe.polygonsData(topojson.feature(data,data.objects.countries).features)
