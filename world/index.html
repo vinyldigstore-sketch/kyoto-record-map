@@ -25,11 +25,11 @@ h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(42px,7vw,88px);line
 .map-wrap{border:1px solid var(--line);background:#080b0c;position:relative;overflow:hidden;box-shadow:none}
 .map-head{padding:16px 20px;border-bottom:1px solid #41463f;display:flex;justify-content:space-between;gap:12px;font-size:9px;letter-spacing:.2em;color:var(--muted)}
 .world{width:100%;height:auto;aspect-ratio:640/399;display:block;min-height:0;filter:none}
-.world-frame{position:relative;width:100%;line-height:0;isolation:isolate;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.world-frame{position:relative;width:100%;line-height:0;isolation:isolate;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
 .world-frame.is-dragging{cursor:grabbing}
 .world-frame:focus-visible{outline:1px solid var(--accent);outline-offset:-3px}
 .world-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:none}
-.world-frame .world{pointer-events:none}.globe-stage{position:relative;width:100%;aspect-ratio:4/3;min-height:360px;background:radial-gradient(ellipse at 50% 48%,#18201f 0%,#080b0c 68%);overflow:hidden}.globe-stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.world-frame .world{pointer-events:none}.globe-stage{position:relative;width:100%;height:560px;min-height:560px;background:radial-gradient(ellipse at 50% 48%,#18201f 0%,#080b0c 68%);overflow:hidden}.globe-stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}
 .rotate-hint{position:absolute;right:12px;top:12px;z-index:3;padding:7px 9px;border:1px solid rgba(232,182,106,.35);background:rgba(8,11,12,.72);color:#d9c39e;font-size:8px;letter-spacing:.18em;line-height:1;opacity:.82;pointer-events:none}
 .map-caption{position:absolute;z-index:2;bottom:14px;left:18px;font-size:9px;letter-spacing:.18em;color:#e0c6a0;text-shadow:0 1px 8px #000}
 .city-detail{border-top:1px solid var(--line);padding:18px 0 0;margin:-42px 0 60px;color:var(--muted);font-size:12px;line-height:1.8}
@@ -53,7 +53,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify
   .hero{padding:54px 0 28px;grid-template-columns:1fr;gap:14px}
   .hero-note{max-width:330px}
   .map-head{font-size:8px}
-  .world{min-height:0}.globe-stage{aspect-ratio:1/1;min-height:360px}
+  .world{min-height:0}.globe-stage{height:440px;min-height:440px}
   .cities{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:52px}
   .city{min-height:142px;padding:14px}
   .city h3{font-size:23px}
