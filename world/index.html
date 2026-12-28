@@ -191,7 +191,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   .arcsData(links).arcStartLat(d=>d.startLat).arcStartLng(d=>d.startLng)
   .arcEndLat(d=>d.endLat).arcEndLng(d=>d.endLng)
    .arcColor(()=>["rgba(244,195,119,0.92)","rgba(244,195,119,0.92)"])
-  .arcAltitude(0.28).arcStroke(0.72).arcDashLength(1).arcDashGap(0).arcDashAnimateTime(0);
+  .arcAltitude(0.62).arcAltitudeAutoScale(0).arcCurveResolution(96).arcCircularResolution(16).arcStroke(1.15).arcDashLength(1).arcDashGap(0).arcDashAnimateTime(0);
  fetch("https://unpkg.com/world-atlas@2/countries-110m.json")
   .then(r=>{if(!r.ok)throw new Error("World data unavailable");return r.json();})
   .then(data=>globe.polygonsData(topojson.feature(data,data.objects.countries).features)
