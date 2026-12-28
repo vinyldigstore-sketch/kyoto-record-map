@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "project": "VINYL DIG WORLD",
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "rules": {
     "city_coordinates": "City-center reference only; never reuse as a record-store entrance pin.",
     "store_coordinates": "Publish only after exact street entrance is visually verified. Building geocodes and address geocodes remain needs_review.",
@@ -83,6 +83,18 @@
       },
       "coordinate_type": "city_center_reference",
       "status": "coming_soon"
+    },
+    {
+      "id": "berlin",
+      "name": "Berlin",
+      "country": "Germany",
+      "coordinates": {
+        "lat": 52.52,
+        "lng": 13.405
+      },
+      "coordinate_type": "city_center_reference",
+      "status": "coming_soon",
+      "note": "City-center reference for the world map only. Do not treat as a shop entrance pin; add individual shops only after address and entrance verification."
     }
   ],
   "tokyo_candidates": [
