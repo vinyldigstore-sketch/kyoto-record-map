@@ -1,64 +1,208 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171714">
-<meta name="description" content="VINYL DIG Tokyo — a preview selection of independent record stores.">
-<title>Tokyo Record Stores — VINYL DIG WORLD</title>
+<meta name="description" content="VINYL DIG — DISCOVER TOKYO. 東京のレコードショップを探すインタラクティブ・レコードマップ。">
+<title>TOKYO RECORD MAP — VINYL DIG</title>
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <style>
-:root{color-scheme:dark;--bg:#171714;--panel:#20201c;--ink:#eee9dc;--muted:#aaa597;--line:#49473e;--accent:#d5b77b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;letter-spacing:.02em}
-.shell{max-width:1000px;margin:auto;padding:0 24px}header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-a{color:inherit;text-decoration:none}.brand{font-size:14px;letter-spacing:.22em;font-weight:700}.brand small{display:block;color:var(--muted);font-size:9px;font-weight:400;margin-top:6px}
-.nav{font-size:10px;letter-spacing:.16em;color:var(--muted)}.hero{padding:70px 0 38px}.kicker{font-size:10px;letter-spacing:.25em;color:var(--accent)}
-h1{font:400 clamp(46px,8vw,78px)/1 Georgia,serif;letter-spacing:-.04em;margin:18px 0}.lead{max-width:650px;color:#c5c0b4;font-size:14px;line-height:1.9}
-.notice{border:1px solid var(--line);padding:16px 18px;margin:26px 0 42px;color:var(--muted);font-size:12px;line-height:1.8}.notice b{color:var(--accent);font-weight:400}
-.list{border-top:1px solid var(--line)}article{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:23px 0;border-bottom:1px solid var(--line)}
-.num{font:italic 24px Georgia,serif;color:var(--accent)}h2{font:400 24px Georgia,serif;margin:0 0 7px}.area{font-size:10px;letter-spacing:.14em;color:var(--accent);margin-bottom:9px}.address{font-size:12px;color:#c5c0b4;line-height:1.8}.status{font-size:9px;letter-spacing:.14em;color:var(--muted);margin-top:9px}
-footer{border-top:1px solid var(--line);margin-top:55px;padding:24px 0 34px;color:var(--muted);font-size:9px;letter-spacing:.14em;display:flex;justify-content:space-between}
-@media(max-width:600px){.shell{padding:0 18px}header{height:66px}.nav{font-size:8px}.hero{padding:50px 0 25px}article{grid-template-columns:38px 1fr;gap:10px}h2{font-size:21px}footer{flex-direction:column;gap:10px}}
-</style></head>
-<body><div class="shell">
-<header><a class="brand" href="../">VINYL DIG<small>THE ART OF DISCOVERY</small></a><div class="nav">WORLD MAP / TOKYO</div></header>
-<main><section class="hero"><div class="kicker">JAPAN / CITY PREVIEW</div><h1>Tokyo<br>Record Stores.</h1><p class="lead">A first selection for the Tokyo digging map. From independent specialists to neighborhood institutions, these are the first stops in a growing city guide.</p></section>
-<div class="notice"><b>PREVIEW EDITION</b><br>Store addresses have been researched, but exact street-entrance coordinates are not yet verified. This page intentionally does not display map pins. Please confirm current access and opening hours with each store before visiting.</div>
-<section class="list">
-<article><div class="num">01</div><div><h2>BIG LOVE RECORDS</h2><div class="area">JINGUMAE / HARAJUKU</div><div class="address">3F-A, 2-31-3 Jingumae, Shibuya-ku, Tokyo 150-0001, Japan</div><div class="status">ADDRESS RESEARCHED · ENTRANCE PIN PENDING</div></div></article>
-<article><div class="num">02</div><div><h2>Face Records SHIBUYA</h2><div class="area">UDAGAWACHO / SHIBUYA</div><div class="address">Shin-Tokyo Building 301, 10-2 Udagawacho, Shibuya-ku, Tokyo 150-0042, Japan</div><div class="status">ADDRESS RESEARCHED · ENTRANCE PIN PENDING</div></div></article>
-<article><div class="num">03</div><div><h2>Flash Disc Ranch</h2><div class="area">KITAZAWA / SHIMOKITAZAWA</div><div class="address">Misuzu Building 2F, 2-12-16 Kitazawa, Setagaya-ku, Tokyo 155-0031, Japan</div><div class="status">BUILDING LOCATION FOUND · ENTRANCE PIN PENDING</div></div></article>
-<article><div class="num">04</div><div><h2>OH! GOD</h2><div class="area">YUTENJI</div><div class="address">Yutenji Santa Building 201, 2-15-17 Yutenji, Meguro-ku, Tokyo 153-0052, Japan</div><div class="status">ADDRESS RESEARCHED · ENTRANCE PIN PENDING</div></div></article>
-<article><div class="num">05</div><div><h2>Uptown Record Store</h2><div class="area">KOENJIKITA / KOENJI</div><div class="address">Fudeno Building 402, 3-8-12 Koenjikita, Suginami-ku, Tokyo 166-0002, Japan</div><div class="status">ADDRESS RESEARCHED · ENTRANCE PIN PENDING</div></div></article>
-<article><div class="num">06</div><div><h2>Kankyo Records</h2><div class="area">KAMI-UMA</div><div class="address">Royal Arc Garden #107, 1-35-13 Kamiuma, Setagaya-ku, Tokyo 154-0011, Japan</div><div class="status">BUILDING LOCATION FOUND · ENTRANCE PIN PENDING</div></div></article>
-<article><div class="num">07</div><div><h2>Taiyo Records &amp; Delicatessen</h2><div class="area">AKAGISHITA-MACHI / KAGURAZAKA</div><div class="address">10-10 Akagishita-machi, Shinjuku-ku, Tokyo, Japan</div><div class="status">ADDRESS REQUIRES RECONFIRMATION · NOT MAPPED</div></div></article>
-</section></main>
-<footer><a href="../">← BACK TO VINYL DIG WORLD</a><span>THE ART OF DISCOVERY</span></footer>
-</div>
+:root{color-scheme:light;--bg:#d8c8a8;--panel:#f1e7d2;--line:#b7a88d;--cream:#38372f;--muted:#777363;--gold:#526d50}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--cream);font-family:Inter,-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}body{overflow:hidden}
+#map{position:absolute;inset:0;background:#101713}#map canvas{filter:none}#map:after{content:none}
+.top{position:absolute;z-index:3;top:env(safe-area-inset-top,12px);left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.brand,.mode{pointer-events:auto;background:#f2e8d4ee;border:1px solid #a99a7c;border-radius:2px;box-shadow:0 8px 28px #594a3030}.brand{padding:13px 16px}.eyebrow{font-size:9px;letter-spacing:.24em;color:var(--gold)}h1{font:500 17px Georgia,serif;letter-spacing:.09em;margin:5px 0 0}.mode{display:flex;padding:4px;gap:3px}.mode button,.search button{border:0;background:transparent;color:var(--muted);padding:9px 11px;font-size:11px;letter-spacing:.05em}.mode button.active{background:var(--gold);color:#171714}.mode button{white-space:nowrap}.mode button#illustrated.active{background:#d6b77a;color:#142033}
+.roulette-wrap{position:absolute;z-index:5;left:50%;bottom:24px;transform:translateX(-50%);width:min(310px,calc(100vw - 34px));display:grid;gap:6px;justify-items:center;pointer-events:none}
+.roulette-button{pointer-events:auto;width:100%;display:flex;align-items:center;gap:11px;padding:9px 13px;background:#142019f2;border:1px solid #b9a77d;box-shadow:0 8px 26px #0008;color:#f0e6d1;text-align:left;cursor:pointer}
+.roulette-disc{width:37px;height:37px;flex:none;border-radius:50%;background:conic-gradient(#d84b78 0 22%,#f0c94a 22% 39%,#2aa7ce 39% 56%,#f28a35 56% 72%,#8b72d8 72% 86%,#56b98a 86%);border:2px solid #ead9b6;display:grid;place-items:center;box-shadow:0 0 0 3px #d5bb7b30}
+.roulette-disc i{width:9px;height:9px;border-radius:50%;background:#132033;border:1px solid #f4e5c7}
+.roulette-copy{display:grid;gap:3px;min-width:0;flex:1}.roulette-copy b{font:12px Georgia,serif;letter-spacing:.16em}.roulette-copy small{font:8px Arial,sans-serif;letter-spacing:.12em;color:#c8b991}.roulette-arrow{font-size:20px;color:#d5bb7b}
+.roulette-button:disabled{opacity:.7;cursor:wait}.roulette-disc.spinning{animation:dig-spin 1.35s cubic-bezier(.16,.75,.25,1) both}@keyframes dig-spin{from{transform:rotate(0)}to{transform:rotate(1440deg)}}
+.roulette-result{display:none;max-width:100%;padding:6px 11px;background:#f2e8d4ed;border:1px solid #a99a7c;color:#283044;font:11px Georgia,serif;letter-spacing:.04em;text-align:center;box-shadow:0 5px 16px #0006}.roulette-result.show{display:block}
+@media(max-width:600px){.roulette-wrap{bottom:calc(76px + env(safe-area-inset-bottom,0px));width:min(285px,calc(100vw - 100px))}.roulette-button{padding:8px 10px;gap:8px}.roulette-disc{width:32px;height:32px}.roulette-copy b{font-size:10px}.roulette-copy small{font-size:7px}.roulette-result{font-size:10px}}
+
+
+.panel{position:absolute;z-index:2;left:14px;top:112px;width:min(310px,calc(100vw - 28px));background:#f0e6d1ed;border:1px solid #a99a7c;padding:15px;backdrop-filter:blur(12px);box-shadow:0 12px 36px #594a3030}.panel-toggle{display:none}.panel h2{font:500 15px Georgia,serif;letter-spacing:.08em;margin:0 0 12px}.search{display:flex;border:1px solid #b7a88d;background:#e8dcc3}.search input{min-width:0;flex:1;background:transparent;border:0;padding:11px;color:#38372f;outline:none;font-size:13px}.search button{color:var(--gold)}.filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chip{border:1px solid #a99a7c;background:transparent;color:#5c594d;border-radius:2px;padding:6px 8px;font-size:10px}.chip.active{background:#526d50;color:#f6ecd8;border-color:#526d50}.grid-note{border:1px solid #b7a88d;background:linear-gradient(135deg,#e7dbc2,#f4ead6);padding:10px 11px;margin:0 0 12px;display:grid;gap:5px}.grid-note b{font:500 13px Georgia,serif;letter-spacing:.08em;color:#526d50}.grid-note span{font-size:10px;color:var(--cream);line-height:1.5}.grid-note small{font-size:9px;color:var(--muted);line-height:1.5}.grid-note button{justify-self:start;margin-top:4px;padding:6px 9px;background:transparent;border:1px solid #75836a;color:#526d50;font-size:10px}.status{font-size:11px;line-height:1.7;color:var(--muted);margin:13px 0 0}.foot{position:absolute;z-index:2;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.foot span{font-size:9px;letter-spacing:.16em;color:#4c4b40;background:#f0e6d1e8;padding:8px 10px;border:1px solid #a99a7c}.maplibregl-ctrl-group{background:#f0e6d1!important;border:1px solid #a99a7c!important}.maplibregl-popup-content{background:#f2e8d4;color:#38372f;border:1px solid #75836a;font-size:12px;box-shadow:0 5px 20px #594a3030}.maplibregl-popup-tip{border-bottom-color:#f2e8d4!important}
+@media(max-width:600px){.panel{top:112px;bottom:auto;width:calc(100vw - 28px);max-height:48vh;overflow:auto;padding:10px 12px}.panel.collapsed{max-height:none;padding:8px 10px}.panel.collapsed>*:not(.panel-toggle){display:none}.panel-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;border:0;background:transparent;color:#526d50;font:600 11px Georgia,serif;letter-spacing:.1em;padding:5px 2px}.panel h2{font-size:13px;margin:0 0 8px}.grid-note{display:none}.brand{padding:10px 12px}h1{font-size:14px}.mode button{padding:8px 7px;font-size:10px}.foot{bottom:calc(12px + env(safe-area-inset-bottom,0px))}.foot #scale{display:none}}
+
+/* DESIGN POLISH — editorial map, refined shop markers and responsive panels */
+.brand{border-color:#9f9278;box-shadow:0 10px 32px rgba(55,45,29,.16)}
+.eyebrow{font-weight:600;letter-spacing:.26em}
+h1{letter-spacing:.12em}
+.mode{border-color:#9f9278;box-shadow:0 10px 32px rgba(55,45,29,.14)}
+.mode button{border-radius:1px;transition:background .2s,color .2s}
+.mode button.active{background:#435b43;color:#fff8e8}
+.panel{border-color:#a99a7c;box-shadow:0 16px 42px rgba(55,45,29,.17)}
+.panel h2{letter-spacing:.11em}
+.search:focus-within{outline:2px solid rgba(82,109,80,.25);outline-offset:2px}
+.search input::placeholder{color:#8a816f}
+.chip{transition:background .18s,border-color .18s,color .18s}
+.chip:focus-visible,.mode button:focus-visible,.search button:focus-visible,.panel-toggle:focus-visible{outline:2px solid #526d50;outline-offset:2px}
+.chip.active{background:#435b43;border-color:#435b43}
+.foot span{backdrop-filter:blur(8px);box-shadow:0 4px 18px rgba(55,45,29,.08)}
+.maplibregl-ctrl-group{overflow:hidden;box-shadow:0 5px 18px rgba(55,45,29,.16)!important}
+.maplibregl-ctrl-group button{width:34px;height:34px}
+.maplibregl-ctrl-group button+button{border-top:1px solid #c8baa0}
+.maplibregl-popup{max-width:min(330px,calc(100vw - 34px))!important;pointer-events:none!important}
+.maplibregl-popup-content{padding:0!important;border:1px solid #9c8d70!important;border-radius:2px!important;overflow-y:auto!important;overflow-x:hidden!important;max-height:min(48dvh,420px);overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;pointer-events:auto!important;box-shadow:0 14px 36px rgba(42,35,24,.22)!important}
+.maplibregl-popup-close-button{pointer-events:auto!important;z-index:2}
+.maplibregl-popup-close-button{right:7px;top:5px;color:#526d50;font-size:20px;padding:3px 7px}
+.maplibregl-popup-tip{border-top-color:#f2e8d4!important}
+.shop-card{min-width:230px;max-width:290px;padding:16px 16px 14px;background:linear-gradient(145deg,#f5ecd9,#e9ddc4)}
+.shop-card-kicker{font-size:9px;letter-spacing:.2em;color:#526d50;margin-bottom:7px}
+.shop-card-title{font:600 17px Georgia,serif;line-height:1.3;letter-spacing:.02em;padding-right:14px}
+.shop-card-area{font-size:10px;color:#777363;margin-top:5px}
+.shop-card-genres{display:flex;flex-wrap:wrap;gap:5px;margin:11px 0}
+.shop-card-genres span{font-size:9px;letter-spacing:.05em;border:1px solid #b7a88d;padding:4px 6px;color:#565346}
+.shop-card-detail{font-size:11px;line-height:1.65;color:#4b493f;margin-top:7px;overflow-wrap:anywhere}.shop-section-label{font-size:8px;letter-spacing:.19em;color:#c1a46b;margin:13px 0 5px;padding-bottom:5px;border-bottom:1px solid #39483e}.shop-info-list{display:grid;gap:7px}.shop-info-row{display:grid;grid-template-columns:48px 1fr;gap:8px;align-items:start}.shop-info-row span{font-size:8px;letter-spacing:.1em;color:#c1a46b;padding-top:2px}.shop-info-row b{font-size:10px;line-height:1.6;color:#e6e0d2;font-weight:400;overflow-wrap:anywhere}.shop-card-link{margin-right:5px}
+.shop-card-source{font-size:9px;color:#8a816f;margin-top:10px;border-top:1px solid #d0c2a8;padding-top:8px}
+.shop-card-link{display:inline-block;margin-top:10px;padding:8px 11px;background:#435b43;color:#fff8e8!important;text-decoration:none;font-size:10px;letter-spacing:.06em}
+@media(max-width:600px){
+ .top{left:10px;right:10px}
+ .brand{padding:9px 11px}
+ .eyebrow{font-size:8px;letter-spacing:.19em}
+ h1{font-size:13px;letter-spacing:.08em}
+ .mode{padding:3px;gap:2px}
+ .mode button{padding:8px 7px;font-size:9px}
+ .panel{left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom,0px));width:auto;max-height:44vh;padding:11px 12px}
+ .panel.collapsed{padding:8px 10px}
+ .filters{gap:5px}
+ .chip{padding:7px 8px;font-size:9px}
+ .status{font-size:10px;margin-top:9px}
+ .foot{left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom,0px))}
+ .foot span{font-size:8px;padding:6px 8px}
+ .maplibregl-ctrl-bottom-right{right:7px;bottom:calc(7px + env(safe-area-inset-bottom,0px))}
+ .maplibregl-popup-content{max-height:48dvh;max-height:48vh}
+  .shop-card{min-width:205px;max-width:260px;padding:14px}
+}
+
+
+/* VINYL DIG DARK LUXURY EDITION */
+:root{color-scheme:dark;--bg:#101512;--panel:#1b2420;--line:#39483e;--cream:#eee8d8;--muted:#a6ad9f;--gold:#b69a63}
+html,body{background:#101512;color:#eee8d8}
+#map{background:#111713}
+.brand,.mode{background:rgba(22,31,26,.94);border-color:#526454;box-shadow:0 12px 34px rgba(0,0,0,.42)}
+.eyebrow{color:#b69a63}
+h1{color:#f0eadb}
+.mode button,.search button{color:#c3c6b9}
+.mode button.active{background:#526d50;color:#fff8e8}
+.panel{background:rgba(23,32,27,.96);border-color:#526454;box-shadow:0 18px 42px rgba(0,0,0,.42)}
+.panel h2{color:#eee8d8}
+.search{background:#111a15;border-color:#526454}
+.search input{color:#f0eadb}
+.search input::placeholder{color:#899589}
+.search button{color:#c1a46b}
+.chip{border-color:#526454;color:#d4d4c8}
+.chip.active{background:#526d50;border-color:#789078;color:#fff8e8}
+.grid-note{background:linear-gradient(135deg,#202d25,#17211b);border-color:#526454}
+.grid-note b{color:#c1a46b}.grid-note span{color:#e5e1d5}.grid-note small,.status{color:#a6ad9f}
+.grid-note button{border-color:#71836f;color:#d4bd8a}
+.panel-toggle{color:#d4bd8a}
+.foot span{background:rgba(22,31,26,.94);border-color:#526454;color:#d8d0bd;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.maplibregl-ctrl-group{background:#1b2420!important;border-color:#526454!important}
+.maplibregl-ctrl-group button{filter:invert(.82) sepia(.18) saturate(.55)}
+.maplibregl-ctrl-group button+button{border-top-color:#39483e!important}
+.maplibregl-ctrl-attrib{background:rgba(20,28,23,.82)!important;color:#c9c6b9!important}
+.maplibregl-ctrl-attrib a{color:#d4bd8a!important}
+.maplibregl-popup-content{background:#1b2420;color:#eee8d8;border-color:#8b7955;box-shadow:0 14px 36px rgba(0,0,0,.55)}
+.maplibregl-popup-tip{border-bottom-color:#1b2420!important}
+.maplibregl-popup-close-button{color:#d4bd8a}
+.shop-card{background:linear-gradient(145deg,#202d25,#151e19);color:#eee8d8}
+.shop-card-kicker{color:#c1a46b}.shop-card-title{color:#f4eedf}
+.shop-card-area{color:#a6ad9f}
+.shop-card-genres span{border-color:#526454;color:#d7d4c8}
+.shop-card-detail{color:#ddd8ca}
+.shop-card-source{color:#9ca596;border-top-color:#39483e}
+.shop-card-link{background:#526d50;color:#fff8e8!important}
+.shop-card-link+ .shop-card-link{background:#9b8050}
+.shop-gallery{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:12px 0 3px}.shop-gallery a{display:block;overflow:hidden;aspect-ratio:1.45;background:#101512}.shop-gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}.shop-gallery a:hover img{transform:scale(1.04)}.shop-gallery-credit{font-size:8px;letter-spacing:.13em;color:#9ca596;margin:0 0 10px}.shop-profile{margin:12px 0;padding:12px;background:linear-gradient(135deg,#26372d,#1b2921);border:1px solid #65785e}.shop-profile-label{font-size:9px;letter-spacing:.2em;color:#c1a46b}.shop-profile p{font:12px/1.75 Georgia,serif;color:#f0eadb;margin:7px 0 10px}.shop-profile-points{display:flex;flex-wrap:wrap;gap:5px}.shop-profile-points span{font-size:9px;color:#e7ddc7;border:1px solid #687963;padding:4px 6px}.shop-profile small{display:block;margin-top:9px;color:#a6ad9f;font-size:9px;line-height:1.5}
+@media(max-width:600px){.panel-toggle{color:#d4bd8a}}
+
+.sirpass-nav{display:inline-block;margin-top:8px;padding:5px 8px;border:1px solid #b69a63;color:#d4bd8a;text-decoration:none;font-size:9px;letter-spacing:.16em;background:#17211b}.sirpass-nav:hover{background:#526d50;color:#fff8e8}
+
+/* MOBILE PANEL FIX — compact collapsed state and scrollable expanded state */
+@media(max-width:600px){
+ #searchpanel{top:82px!important;bottom:auto!important;left:10px;right:10px;width:auto;height:auto;min-height:0;max-height:38vh;overflow-y:auto;overscroll-behavior:contain}
+ #searchpanel.collapsed{height:auto;min-height:0;max-height:none;padding:8px 10px;overflow:hidden}
+ #searchpanel:not(.collapsed){height:auto;max-height:38vh;padding:10px 12px;overflow-y:auto}
+ #searchpanel .panel-toggle{display:flex}
+ #searchpanel:not(.collapsed) h2{display:block;margin:8px 0}
+ #searchpanel:not(.collapsed) .search,
+ #searchpanel:not(.collapsed) .filters,
+ #searchpanel:not(.collapsed) .status{display:block}
+ #searchpanel:not(.collapsed) .search{display:flex}
+ #searchpanel:not(.collapsed) .filters{display:flex;flex-wrap:wrap}
+ #searchpanel .grid-note{display:none}
+}
+
+/* Minimal illustrated genre key */
+.genre-key{position:absolute;z-index:4;right:14px;top:176px;left:auto;bottom:auto;display:none;grid-template-columns:repeat(2,auto);gap:6px 12px;padding:8px 10px;background:#142019e8;border:1px solid #9d9278;color:#eee4d1;box-shadow:0 5px 16px #0005;backdrop-filter:blur(6px);font:9px Inter,-apple-system,sans-serif;letter-spacing:.02em}
+.genre-key.visible{display:grid}.genre-key-title{grid-column:1/-1;font:9px Georgia,serif;letter-spacing:.14em;color:#d7c18f;margin-bottom:1px}.genre-key-item{display:flex;align-items:center;gap:6px;white-space:nowrap}.genre-key-dot{width:8px;height:8px;border-radius:50%;border:1px solid #f3e9d4;flex:none}
+@media(max-width:560px){.genre-key{right:12px;top:172px;left:auto;bottom:auto;gap:5px 9px;padding:7px 8px;font-size:8px}.genre-key-title{font-size:8px}}
+
+.shop-list-toggle{display:block;width:100%;margin-top:10px;padding:10px 12px;border:1px solid #75836a;background:#17231c;color:#e9dfc9;font-size:10px;letter-spacing:.14em;text-align:left}
+.shop-list-toggle span{float:right;color:#c1a46b}
+.shop-list-panel{display:none;position:absolute;z-index:6;left:14px;right:14px;top:150px;max-width:460px;max-height:52vh;overflow:hidden;background:#17231cf5;border:1px solid #a99a7c;box-shadow:0 14px 38px #0009;color:#eee8d8}
+.shop-list-panel.open{display:flex;flex-direction:column}
+.shop-list-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #526454;font:12px Georgia,serif;letter-spacing:.12em}
+.shop-list-head button{border:0;background:transparent;color:#d5bb7b;font-size:22px}
+.shop-list-items{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.shop-list-item{display:flex;width:100%;align-items:center;gap:10px;padding:11px 14px;border:0;border-bottom:1px solid #344239;background:transparent;color:#eee8d8;text-align:left}
+.shop-list-item:active{background:#293a2f}
+.shop-list-item strong{display:block;font:14px Georgia,serif}
+.shop-list-item small{display:block;margin-top:4px;color:#b7b5a8;font-size:10px}
+.shop-list-item em{margin-left:auto;flex:none;color:#c1a46b;font-size:9px;font-style:normal}
+@media(max-width:600px){.shop-list-panel{left:10px;right:10px;top:150px;max-height:48vh}.shop-list-toggle{padding:9px 10px}}
+
+</style>
+</head>
+<body>
+<div id="map" aria-label="東京都の地図"></div>
+<header class="top"><div class="brand"><div class="eyebrow">VINYL DIG — DISCOVER TOKYO</div><h1>TOKYO RECORD MAP</h1></div><div class="mode" aria-label="地図表示切替"><button id="real" class="active">REAL 3D</button><button id="mini">MINIATURE</button><button id="illustrated">ILLUSTRATED</button></div></header>
+<section class="panel collapsed" id="searchpanel"><button class="panel-toggle" id="paneltoggle" type="button"><span>FIND YOUR NEXT DIG · SEARCH & GENRE</span><span id="panelarrow">＋</span></button><h2>THE RECORD GRID OF TOKYO</h2><div class="grid-note"><b>TOKYO DIG AREAS</b><span>神宮前・渋谷・下北沢・祐天寺・高円寺・上馬・神楽坂</span><small>東京の個性豊かなレコードショップを巡る。</small><button id="gridfocus" type="button">TOKYO CITY CENTER ↗</button></div><h2 style="margin-top:15px">FIND YOUR NEXT DIG</h2><div class="search"><input id="q" type="search" placeholder="店名・東京のエリアで検索" aria-label="店名・エリアで検索"><button id="clear">CLEAR</button></div><div class="filters" id="filters"></div><p class="status" id="status">東京のレコードショップ7店舗を掲載。入口位置の確認が完了した店舗から地図ピンを公開します。</p><button class="shop-list-toggle" id="shopListToggle" type="button">BROWSE ALL SHOPS <span id="shopListCount">7 ↗</span></button></section>
+<div class="shop-list-panel" id="shopListPanel" aria-label="全店舗リスト"><div class="shop-list-head"><span>TOKYO RECORD SHOPS</span><button id="shopListClose" type="button" aria-label="閉じる">×</button></div><div class="shop-list-items" id="shopListItems"></div></div>
+<div class="genre-key" id="genreKey" aria-label="ジャンルカラー凡例"><div class="genre-key-title">VINYL GENRE</div><div class="genre-key-item"><i class="genre-key-dot" style="background:#e64c78"></i>HIP-HOP / R&B</div><div class="genre-key-item"><i class="genre-key-dot" style="background:#f0c94a"></i>SOUL</div><div class="genre-key-item"><i class="genre-key-dot" style="background:#28a9d5"></i>JAZZ</div><div class="genre-key-item"><i class="genre-key-dot" style="background:#f28a35"></i>FUNK</div><div class="genre-key-item"><i class="genre-key-dot" style="background:#8b72d8"></i>HOUSE / TECHNO</div><div class="genre-key-item"><i class="genre-key-dot" style="background:#56b98a"></i>OTHER</div></div>
+<footer class="foot"><span>TOKYO · 23 WARDS</span><span id="scale">TOKYO · 23 WARDS</span></footer>
+
+<div class="roulette-wrap" id="rouletteWrap"><button class="roulette-button" id="digRoulette" type="button" aria-label="DIG ROULETTEで今日のショップを選ぶ"><span class="roulette-disc" id="rouletteDisc"><i></i></span><span class="roulette-copy"><b>DIG ROULETTE</b><small>LET THE NEXT DIG FIND YOU</small></span><span class="roulette-arrow">↗</span></button><div class="roulette-result" id="rouletteResult" aria-live="polite">今日の一軒をランダムに選ぼう。</div></div>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
-(async function(){
-  try{
-    const response=await fetch("../data/global-registry.json",{cache:"no-store"});
-    if(!response.ok) throw new Error("Registry unavailable");
-    const registry=await response.json();
-    const entries=registry.tokyo_candidates||[];
-    const list=document.querySelector(".list");
-    if(!list)return;
-    list.replaceChildren();
-    entries.forEach((store,index)=>{
-      const article=document.createElement("article"),num=document.createElement("div"),body=document.createElement("div");
-      num.className="num";num.textContent=String(index+1).padStart(2,"0");
-      const title=document.createElement("h2");title.textContent=store.name;
-      const area=document.createElement("div");area.className="area";area.textContent=store.status==="needs_review"?"TOKYO / LOCATION REVIEW": "TOKYO";
-      const address=document.createElement("div");address.className="address";address.textContent=store.address||"Address pending";
-      const genres=document.createElement("div");genres.className="status";
-      const primary=store.primary_genres||[], secondary=store.secondary_tags||[];
-      genres.textContent=(primary.length?"GENRES: "+primary.join(" / "):"GENRE CLASSIFICATION PENDING")+(secondary.length?" · TAGS: "+secondary.join(", "):"");
-      const status=document.createElement("div");status.className="status";
-      status.textContent=store.entrance_coordinates&&store.entrance_coordinates.verification==="verified"?"ENTRANCE PIN VERIFIED":"ADDRESS RESEARCHED · ENTRANCE PIN PENDING";
-      body.append(title,area,address,genres,status);article.append(num,body);list.append(article);
-    });
-    const count=document.querySelector(".kicker");
-    if(count)count.textContent="JAPAN / CITY PREVIEW · "+entries.length+" STORE CANDIDATES";
-  }catch(error){console.warn("VINYL DIG Tokyo registry fallback:",error);}
-})();
+const genres=["ALL","HIP-HOP","R&B","SOUL","FUNK","JAZZ","DISCO","CITY POP","NEO SOUL","ROCK","AMBIENT","EXPERIMENTAL","LATIN"];
+const shops=[{"id":"big-love-records","name":"BIG LOVE RECORDS","area":"渋谷区・神宮前／原宿","genres":[],"lat":null,"lng":null,"mapVerified":false,"address":"3F-A, 2-31-3 Jingumae, Shibuya-ku, Tokyo 150-0001, Japan","hours":"営業時間は訪問前に公式情報をご確認ください。","url":"https://bigloverecords.jp/pages/about","source":"各店舗の公式案内・公開店舗情報。入口位置は未検証。"},{"id":"face-records-shibuya","name":"Face Records SHIBUYA","area":"渋谷区・宇田川町","genres":["JAZZ","SOUL"],"lat":null,"lng":null,"mapVerified":false,"address":"Shin-Tokyo Building 301, 10-2 Udagawacho, Shibuya-ku, Tokyo 150-0042, Japan","hours":"営業時間は訪問前に公式情報をご確認ください。","url":"https://www.facerecords.com/shop/contact_us.php/fsid/43c39a93055bd68ae9b6d84742749dea","source":"各店舗の公式案内・公開店舗情報。入口位置は未検証。"},{"id":"flash-disc-ranch","name":"Flash Disc Ranch","area":"世田谷区・北沢／下北沢","genres":[],"lat":null,"lng":null,"mapVerified":false,"address":"Misuzu Building 2F, 2-12-16 Kitazawa, Setagaya-ku, Tokyo 155-0031, Japan","hours":"営業時間は訪問前に公式情報をご確認ください。","url":"https://cdsoftcase.com/en/contact/index.html","source":"各店舗の公式案内・公開店舗情報。入口位置は未検証。"},{"id":"oh-god","name":"OH! GOD","area":"目黒区・祐天寺","genres":["SOUL","JAZZ","ROCK"],"lat":null,"lng":null,"mapVerified":false,"address":"Yutenji Santa Building 201, 2-15-17 Yutenji, Meguro-ku, Tokyo 153-0052, Japan","hours":"営業時間は訪問前に公式情報をご確認ください。","url":"https://ohgod.jp/","source":"各店舗の公式案内・公開店舗情報。入口位置は未検証。"},{"id":"uptown-record-store","name":"Uptown Record Store","area":"杉並区・高円寺北","genres":[],"lat":null,"lng":null,"mapVerified":false,"address":"Fudeno Building 402, 3-8-12 Koenjikita, Suginami-ku, Tokyo 166-0002, Japan","hours":"営業時間は訪問前に公式情報をご確認ください。","url":"https://uptown-records.com/pages/about-uptown-records-tokyo-shanghai","source":"各店舗の公式案内・公開店舗情報。入口位置は未検証。"},{"id":"kankyo-records","name":"Kankyo Records","area":"世田谷区・上馬","genres":[],"lat":null,"lng":null,"mapVerified":false,"address":"Royal Arc Garden #107, 1-35-13 Kamiuma, Setagaya-ku, Tokyo 154-0011, Japan","hours":"営業時間は訪問前に公式情報をご確認ください。","url":"https://kankyorecords.com/?mode=f1","source":"各店舗の公式案内・公開店舗情報。入口位置は未検証。"},{"id":"taiyo-records-delicatessen","name":"Taiyo Records & Delicatessen","area":"新宿区・赤城下町／神楽坂","genres":[],"lat":null,"lng":null,"mapVerified":false,"address":"10-10 Akagishita-machi, Shinjuku-ku, Tokyo, Japan","hours":"営業時間は訪問前に公式情報をご確認ください。","url":"https://ellarecords.jp/en/blogs/record-store-map/taiyo-record","source":"各店舗の公式案内・公開店舗情報。入口位置は未検証。"}];
+const googleMapVerifiedPins=new Set([]);
+shops.forEach(s=>{s.mapVerified=googleMapVerifiedPins.has(s.id)});
+let selected='ALL',miniature=false;
+const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/dark',center:[139.6503,35.6762],zoom:10.8,minZoom:9.5,maxZoom:18.5,maxBounds:[[139.35,35.48],[139.95,35.9]],renderWorldCopies:false,pitch:0,bearing:0,antialias:true,attributionControl:true});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right');
+const geolocate=new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:true,timeout:12000,maximumAge:15000},trackUserLocation:true,showUserLocation:true,showAccuracyCircle:true,fitBoundsOptions:{maxZoom:15.5}});
+map.addControl(geolocate,'bottom-right');
+geolocate.on('geolocate',()=>{document.getElementById('status').textContent='現在地を表示中です。緑の現在地マーカーからレコード店を探せます。'});
+geolocate.on('error',()=>{document.getElementById('status').textContent='現在地を取得できません。ブラウザの位置情報許可とGPS設定をご確認ください。'});
+map.on('error',e=>{document.getElementById('status').textContent='地図タイルの読み込みに失敗しました。通信環境をご確認ください。';});
+map.on('load',()=>{
+ const layers=map.getStyle().layers;
+ layers.filter(l=>l.type==='symbol'&&l.layout&&l.layout['text-field']).forEach(l=>map.setLayoutProperty(l.id,'text-field',['coalesce',['get','name:en'],['get','name:latin']]));
+ map.addSource('shops',{type:'geojson',data:{type:'FeatureCollection',features:[]},cluster:false});
+ map.addLayer({id:'shop-halo',type:'circle',source:'shops',paint:{'circle-radius':13,'circle-color':'#d5bb7b','circle-opacity':.28}});
+ map.addLayer({id:'shop-points',type:'circle',source:'shops',paint:{'circle-radius':6.5,'circle-color':'#d5bb7b','circle-stroke-color':'#17211b','circle-stroke-width':2.5}});
+ map.addLayer({id:'shop-vinyl',type:'circle',source:'shops',layout:{visibility:'none'},paint:{'circle-radius':12,'circle-color':['get','recordColor'],'circle-stroke-color':'#f0dfb8','circle-stroke-width':2}});
+ map.addLayer({id:'shop-vinyl-hole',type:'circle',source:'shops',layout:{visibility:'none'},paint:{'circle-radius':2.3,'circle-color':'#101b2c','circle-stroke-color':'#f0dfb8','circle-stroke-width':1}});
+ renderShops();
+ const allBounds=new maplibregl.LngLatBounds();shops.forEach(s=>allBounds.extend([s.lng,s.lat]));
+ map.fitBounds(allBounds,{padding:{top:175,bottom:135,left:28,right:28},maxZoom:12.2,duration:0});
+});
+function drawFilters(){const el=document.getElementById('filters');el.innerHTML='';genres.forEach(g=>{const b=document.createElement('button');b.className='chip'+(selected===g?' active':'');b.textContent=g;b.onclick=()=>{selected=g;drawFilters();renderShops()};el.appendChild(b)})}
+function renderShops(){const q=document.getElementById('q').value.trim().toLowerCase();const list=shops.filter(s=>(selected==='ALL'||s.genres.includes(selected))&&(!q||(s.name+' '+s.area+' '+s.address).toLowerCase().includes(q)));const mapList=list.filter(s=>s.mapVerified);const features=mapList.map(s=>({type:'Feature',geometry:{type:'Point',coordinates:[s.lng,s.lat]},properties:{id:s.id,name:s.name,area:s.area,recordColor:(['HIP-HOP','R&B'].some(g=>s.genres.includes(g))?'#e64c78':s.genres.includes('SOUL')?'#f0c94a':s.genres.includes('JAZZ')?'#28a9d5':s.genres.includes('FUNK')?'#f28a35':s.genres.includes('HOUSE')||s.genres.includes('TECHNO')?'#8b72d8':'#56b98a')}}));if(map.getSource('shops'))map.getSource('shops').setData({type:'FeatureCollection',features});document.getElementById('status').textContent='検索結果 '+list.length+' / '+shops.length+' 店舗。地図表示 '+mapList.length+' 店舗。店舗の詳細・営業時間は各店の公式情報をもとに掲載しています。訪問前に最新情報をご確認ください。';}
+document.getElementById('gridfocus').onclick=()=>{map.easeTo({center:[139.6503,35.6762],zoom:10.8,duration:900,pitch:0,bearing:0});};
+document.getElementById('q').addEventListener('input',()=>{renderShops();if(document.getElementById('shopListPanel').classList.contains('open'))renderShopList()});document.getElementById('clear').onclick=()=>{document.getElementById('q').value='';selected='ALL';drawFilters();renderShops()};
+document.getElementById('real').onclick=()=>setMode('real');document.getElementById('mini').onclick=()=>setMode('mini');document.getElementById('illustrated').onclick=()=>setMode('illustrated');
+function setMode(mode){miniature=mode==='mini';const ill=mode==='illustrated';document.getElementById('genreKey').classList.toggle('visible',ill);document.getElementById('real').classList.toggle('active',mode==='real');document.getElementById('mini').classList.toggle('active',mode==='mini');document.getElementById('illustrated').classList.toggle('active',ill);['shop-points','shop-halo'].forEach(id=>map.setLayoutProperty(id,'visibility',ill?'none':'visible'));['shop-vinyl','shop-vinyl-hole'].forEach(id=>map.setLayoutProperty(id,'visibility',ill?'visible':'none'));map.easeTo({pitch:mode==='mini'?48:0,bearing:mode==='mini'?-8:0,zoom:mode==='mini'?12.45:mode==='illustrated'?12.1:12.35,duration:900});document.getElementById('scale').textContent=ill?'ILLUSTRATED · TOKYO DIG MAP':mode==='mini'?'MINIATURE · TOKYO':'KYOTO CITY · 11 WARDS';document.getElementById('status').textContent=ill?'ILLUSTRATED MAP · ジャンルカラーのレコード盤をタップしてショップを発見。':'東京のレコードショップを検索できます。入口位置確認後、地図上に順次公開します。'}
+
+function renderShopList(){const q=document.getElementById('q').value.trim().toLowerCase();const items=shops.filter(x=>(selected==='ALL'||x.genres.includes(selected))&&(!q||(x.name+' '+x.area+' '+x.address).toLowerCase().includes(q))).slice().sort((a,b)=>a.name.localeCompare(b.name,'ja'));document.getElementById('shopListCount').textContent=items.length+' STORES ↗';document.getElementById('shopListItems').innerHTML=items.map(x=>'<button class="shop-list-item" type="button" data-shop-id="'+String(x.id).replace(/[^a-z0-9_-]/gi,'')+'"><span><strong>'+String(x.name).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</strong><small>'+String(x.area||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+' · '+(x.genres||[]).join(' / ')+'</small></span><em>'+(x.mapVerified?'VIEW ↗':'LOCATION CHECK')+'</em></button>').join('');document.querySelectorAll('.shop-list-item').forEach(b=>b.onclick=()=>{const x=shops.find(y=>y.id===b.dataset.shopId);if(!x)return;if(!x.mapVerified||!Number.isFinite(x.lat)||!Number.isFinite(x.lng)){document.getElementById('status').textContent=x.name+'：住所情報を掲載中。入口位置の確認後に地図ピンを公開します。';return;}document.getElementById('shopListPanel').classList.remove('open');map.easeTo({center:[x.lng,x.lat],zoom:14.4,pitch:0,bearing:0,duration:850});setTimeout(()=>openShopCard(x,[x.lng,x.lat]),900)})}
+document.getElementById('shopListToggle').onclick=()=>{renderShopList();document.getElementById('shopListPanel').classList.toggle('open')};document.getElementById('shopListClose').onclick=()=>document.getElementById('shopListPanel').classList.remove('open');
+function positionGenreKey(){const p=document.getElementById('searchpanel'),k=document.getElementById('genreKey');if(!p||!k)return;k.style.top=(p.offsetTop+p.offsetHeight+8)+'px';}window.addEventListener('resize',positionGenreKey);drawFilters();document.getElementById('paneltoggle').onclick=()=>{const p=document.getElementById('searchpanel');p.classList.toggle('collapsed');document.getElementById('panelarrow').textContent=p.classList.contains('collapsed')?'＋':'－';requestAnimationFrame(positionGenreKey);setTimeout(positionGenreKey,220)};function openShopCard(s,lngLat){const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));const gallery=s.gallery?'<div class="shop-gallery">'+s.gallery.map((src,i)=>'<a href="'+esc(src)+'" target="_blank" rel="noopener"><img src="'+esc(src)+'" alt="'+esc(s.name)+' store photo '+(i+1)+'" loading="lazy"></a>').join('')+'</div><div class="shop-gallery-credit">'+esc(s.galleryCredit||'')+'</div>':'';const profile=s.profile?'<section class="shop-profile"><div class="shop-profile-label">THE STORE · TOKYO</div><p>'+esc(s.profile)+'</p>'+(s.highlights?.length?'<div class="shop-profile-points">'+s.highlights.map(g=>'<span>'+esc(g)+'</span>').join('')+'</div>':'')+'<small>'+esc(s.profileNote||'')+'</small></section>':'';const rows=[['ADDRESS',s.address],['HOURS',s.hours],['PHONE',s.phone]].filter(x=>x[1]).map(x=>'<div class="shop-info-row"><span>'+x[0]+'</span><b>'+esc(x[1])+'</b></div>').join('');const html='<div class="shop-card"><div class="shop-card-kicker">VINYL DIG · TOKYO RECORD GUIDE</div><div class="shop-card-title">'+esc(s.name)+'</div><div class="shop-card-area">'+esc(s.area)+'</div>'+gallery+profile+'<div class="shop-section-label">GENRE SELECTION</div><div class="shop-card-genres">'+(s.genres||[]).map(g=>'<span>'+esc(g)+'</span>').join('')+'</div><div class="shop-section-label">VISIT INFORMATION</div><div class="shop-info-list">'+rows+'</div><div class="shop-card-source">INFORMATION SOURCE · '+esc(s.source||'')+'</div><a class="shop-card-link" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+s.address)+'" target="_blank" rel="noopener">OPEN IN GOOGLE MAPS ↗</a><a class="shop-card-link" href="'+esc(s.url)+'" target="_blank" rel="noopener">SHOP INFORMATION ↗</a>'+'</div>';map.easeTo({center:lngLat,duration:320});setTimeout(()=>new maplibregl.Popup({maxWidth:'320px',closeButton:true,closeOnClick:false,closeOnMove:false,anchor:'bottom',offset:14}).setLngLat(lngLat).setHTML(html).addTo(map),340)}
+map.on('click',['shop-points','shop-vinyl','shop-vinyl-hole'],e=>{const p=e.features[0].properties;const s=shops.find(x=>x.id===p.id);if(s)openShopCard(s,e.lngLat)});
+document.getElementById('digRoulette').onclick=()=>{const query=document.getElementById('q').value.trim().toLowerCase();const eligible=shops.filter(s=>s.mapVerified&&(selected==='ALL'||s.genres.includes(selected))&&(!query||(s.name+' '+s.area+' '+s.address).toLowerCase().includes(query)));const btn=document.getElementById('digRoulette'),disc=document.getElementById('rouletteDisc'),result=document.getElementById('rouletteResult');if(!eligible.length){result.textContent='入口位置を確認済みの店舗はまだありません。住所・店舗情報は全店舗リストから確認できます。';result.classList.add('show');return}btn.disabled=true;disc.classList.remove('spinning');void disc.offsetWidth;disc.classList.add('spinning');result.textContent='SHUFFLING THE CRATES…';result.classList.add('show');setTimeout(()=>{const s=eligible[Math.floor(Math.random()*eligible.length)];disc.classList.remove('spinning');btn.disabled=false;result.textContent='TODAY’S DIG  ✦  '+s.name;map.easeTo({center:[s.lng,s.lat],zoom:15.2,pitch:0,bearing:0,duration:1500});setTimeout(()=>openShopCard(s,[s.lng,s.lat]),1550)},1400)};
 </script>
 </body></html>
