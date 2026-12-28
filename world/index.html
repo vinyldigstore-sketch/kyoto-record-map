@@ -276,7 +276,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   .pointColor(()=>"rgba(255,198,112,1)").pointAltitude(0.022).pointRadius(0.38)
   .pointResolution(12).pointLabel(d=>d.name)
   .labelsData([...cities,...flightMarkers]).labelLat(d=>d.labelLat??d.lat).labelLng(d=>d.labelLng??d.lng)
-  .labelType(()=>"html")
+  .labelType("html")
   .labelHtml(d=>d.isFlight
    ? '<span style="display:block;color:#ffc670;font:700 19px Arial,sans-serif;text-shadow:0 0 8px rgba(255,198,112,.9);transform:rotate(-18deg)">✈</span>'
    : '<span style="color:#ffe0ae;font:11px Arial,sans-serif;letter-spacing:1px;text-shadow:0 1px 6px #000">'+d.name+'</span>')
