@@ -169,11 +169,11 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
  if(!stage)return;
  if(!window.Globe){stage.textContent="3D地球儀の読み込みに失敗しました";return;}
  const cities=[
-  {name:"ニューヨーク",lat:40.7128,lng:-74.0060},
-  {name:"ロンドン",lat:51.5072,lng:-0.1276},
-  {name:"パリ",lat:48.8566,lng:2.3522},
-  {name:"京都",lat:35.0116,lng:135.7681,labelLat:30.5,labelLng:130.8},
-  {name:"東京",lat:35.6762,lng:139.6503,labelLat:41.5,labelLng:143.8}
+  {name:"NEW YORK",lat:40.7128,lng:-74.0060},
+  {name:"LONDON",lat:51.5072,lng:-0.1276},
+  {name:"PARIS",lat:48.8566,lng:2.3522},
+  {name:"KYOTO",lat:35.0116,lng:135.7681,labelLat:30.5,labelLng:130.8},
+  {name:"TOKYO",lat:35.6762,lng:139.6503,labelLat:41.5,labelLng:143.8}
  ];
  const cityMapPaths={KYOTO:"../",TOKYO:"./tokyo/"};
  function openCityMap(city){
