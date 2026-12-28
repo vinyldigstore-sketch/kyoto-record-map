@@ -46,7 +46,10 @@
       "status": "preview_research",
       "map_path": "./tokyo/",
       "store_data_source": "./research/tokyo-candidates.md",
-      "note": "No shop entrance pins are approved yet; keep the preview disclaimer."
+      "note": "Tokyo map currently lists 120 shop locations. 12 entrance positions are verified; 108 pins are approximate and awaiting individual location checks. Keep the city in preview_research status until location verification is complete.",
+      "listed_store_count": 120,
+      "verified_entrance_pin_count": 12,
+      "approximate_pin_count": 108
     },
     {
       "id": "paris",
