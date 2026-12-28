@@ -161,13 +161,12 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   } catch(error) { console.warn("VINYL DIG WORLD registry fallback:",error); }
 })();
 </script>
-<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 <script src="https://unpkg.com/globe.gl@2.41.12/dist/globe.gl.min.js"></script>
 <script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script>
 (function(){
  const stage=document.getElementById("globe-stage");
- if(!stage||!window.Globe||!window.topojson||!window.THREE)return;
+ if(!stage||!window.Globe||!window.topojson)return;
  const cities=[
   {name:"NEW YORK",lat:40.7128,lng:-74.0060},
   {name:"LONDON",lat:51.5072,lng:-0.1276},
@@ -184,7 +183,6 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
  const globe=Globe()(stage)
   .backgroundColor("rgba(0,0,0,0)")
   .showAtmosphere(true).atmosphereColor("#9ba9a4").atmosphereAltitude(0.12)
-  .globeMaterial(new THREE.MeshPhongMaterial({color:"#59615e",shininess:3}))
   .pointsData(cities).pointLat(d=>d.lat).pointLng(d=>d.lng)
   .pointColor(()=>"rgba(244,195,119,0.98)").pointAltitude(0.012).pointRadius(0.34)
   .pointResolution(12).pointLabel(d=>d.name)
