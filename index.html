@@ -226,11 +226,13 @@ map.on('load',()=>{
 });
 
 function polygonAround(lng,lat,rx,ry,sides=4,rotation=0){
+ // Enlarge landmark footprints so they remain legible at city-wide mobile zoom.
+ const footprintScale=3.5;rx*=footprintScale;ry*=footprintScale;
  const ring=[];for(let i=0;i<sides;i++){const a=rotation+2*Math.PI*i/sides;ring.push([lng+Math.cos(a)*rx,lat+Math.sin(a)*ry]);}
  ring.push(ring[0]);return ring;
 }
 function landmarkFeature(name,description,lng,lat,rx,ry,height,color,sides=4,rotation=0,base=0){
- return {type:'Feature',properties:{name,description,height,base,color},geometry:{type:'Polygon',coordinates:[polygonAround(lng,lat,rx,ry,sides,rotation)]}};
+ return {type:'Feature',properties:{name,description,height:height*1.6,base:base*1.6,color},geometry:{type:'Polygon',coordinates:[polygonAround(lng,lat,rx,ry,sides,rotation)]}};
 }
 function addKyotoLandmarks(){
  const features=[];
