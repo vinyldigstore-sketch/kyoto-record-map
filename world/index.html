@@ -127,6 +127,12 @@ footer{border-top-color:rgba(216,183,121,.2);padding:28px 0 38px;font-size:8px;l
 }
 @media(prefers-reduced-motion:reduce){.city{transition:none}}
 
+
+/* WORLD HERO & CITY LABEL REFINEMENT */
+h1{font-size:clamp(34px,4.4vw,56px);line-height:1.18;letter-spacing:-.035em;margin:16px 0 18px}
+.section-head h2{text-transform:uppercase;font-size:25px;letter-spacing:.08em}
+.city h3{text-transform:uppercase}
+@media(max-width:760px){h1{font-size:clamp(30px,7.2vw,40px);line-height:1.2}.section-head h2{font-size:22px}}
 </style>
 </head>
 <body>
@@ -155,7 +161,7 @@ footer{border-top-color:rgba(216,183,121,.2);padding:28px 0 38px;font-size:8px;l
     </section>
 
     <section class="section-head">
-      <h2>街を選ぶ</h2>
+      <h2>CHOOSE YOUR CITY</h2>
       <p>SIX CITIES · ONE RECORD CULTURE</p>
     </section>
 
@@ -219,7 +225,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
         el.dataset.cityCard=city.id;
         if(live){el.href=cityLinks[city.id];}else{el.type="button";el.setAttribute("aria-pressed","false");}
         const body=document.createElement("div"),small=document.createElement("small"),h=document.createElement("h3"),p=document.createElement("p"),status=document.createElement("div");
-        small.textContent=meta[0];h.textContent=({kyoto:"KYOTO",tokyo:"TOKYO",paris:"PARIS","new-york":"NEW YORK",london:"LONDON"}[city.id]||city.name);p.textContent=meta[1];status.className="status";status.textContent=meta[2];
+        small.textContent=meta[0];h.textContent=({kyoto:"KYOTO",tokyo:"TOKYO",paris:"PARIS","new-york":"NEW YORK",london:"LONDON",berlin:"BERLIN"}[city.id]||String(city.name).toUpperCase());p.textContent=meta[1];status.className="status";status.textContent=meta[2];
         body.append(small,h,p);el.append(body,status);container.append(el);
       });
     }
