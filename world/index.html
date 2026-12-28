@@ -223,7 +223,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
  });
  globe.controls().autoRotate=false;globe.controls().enableDamping=true;
  globe.controls().dampingFactor=0.08;globe.controls().rotateSpeed=0.65;globe.controls().zoomSpeed=0.65;
- globe.pointOfView({lat:25,lng:15,altitude:2.15},0);
+ globe.pointOfView({lat:35.0116,lng:135.7681,altitude:2.15},0);
  new ResizeObserver(()=>globe.width(stage.clientWidth).height(stage.clientHeight)).observe(stage);
  stage.addEventListener("keydown",e=>{
   const c=globe.controls();let handled=true;
