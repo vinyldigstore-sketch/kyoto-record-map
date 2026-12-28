@@ -43,7 +43,7 @@ h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(42px,7vw,88px);line
 .city[aria-pressed='true']{border-color:var(--accent);background:linear-gradient(150deg,#353126,#222019)}
 .city.active{background:linear-gradient(150deg,#353126,#222019);border-color:#9d875c}
 .city small{font-size:9px;letter-spacing:.18em;color:var(--muted)}
-.city h3{font:400 26px Georgia,serif;margin:12px 0 5px}
+.city h3{font:400 clamp(18px,2.1vw,26px) Georgia,serif;letter-spacing:.08em;margin:12px 0 5px;white-space:nowrap}
 .city p{font-size:10px;color:var(--muted);margin:0;line-height:1.6}
 .city .status{font-size:8px;letter-spacing:.16em;color:var(--accent);margin-top:18px}
 footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:9px;letter-spacing:.14em}
@@ -56,7 +56,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify
   .world{min-height:0}.globe-stage{height:440px;min-height:440px}
   .cities{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:52px}
   .city{min-height:142px;padding:14px}
-  .city h3{font-size:23px}
+  .city h3{font-size:clamp(17px,4.5vw,22px);letter-spacing:.06em}
   .section-head{margin-top:40px}
   .section-head h2{font-size:24px}
   footer{flex-direction:column}
@@ -95,25 +95,25 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify
     </section>
 
     <section class="cities" aria-label="都市を選択">
-      <a class="city active" href="../" data-city-card="kyoto"><div><small>日本 / 旗艦マップ</small><h3>京都</h3><p>VINYL DIGの原点となるマップ。</p></div><div class="status">京都マップを見る ↗</div></a>
-      <a class="city" href="./tokyo/" data-city-card="tokyo"><div><small>日本</small><h3>東京</h3><p>120店舗を掲載。ピン位置を順次確認中。</p></div><div class="status">東京マップを開く ↗</div></a>
-      <button class="city" type="button" data-city-card="paris" aria-pressed="false"><div><small>フランス</small><h3>パリ</h3><p>独立系ショップと街の音楽を紹介。</p></div><div class="status">近日公開</div></button>
-      <button class="city" type="button" data-city-card="new-york" aria-pressed="false"><div><small>アメリカ</small><h3>ニューヨーク</h3><p>ディギングカルチャーが息づく街。</p></div><div class="status">COMING SOON</div></button>
-      <button class="city" type="button" data-city-card="london" aria-pressed="false"><div><small>イギリス</small><h3>ロンドン</h3><p>音楽のルーツと新しい波を探る。</p></div><div class="status">COMING SOON</div></button>
+      <a class="city active" href="../" data-city-card="kyoto"><div><small>日本 / 旗艦マップ</small><h3>KYOTO</h3><p>VINYL DIGの原点となるマップ。</p></div><div class="status">京都マップを見る ↗</div></a>
+      <a class="city" href="./tokyo/" data-city-card="tokyo"><div><small>日本</small><h3>TOKYO</h3><p>120店舗を掲載。ピン位置を順次確認中。</p></div><div class="status">東京マップを開く ↗</div></a>
+      <button class="city" type="button" data-city-card="paris" aria-pressed="false"><div><small>フランス</small><h3>PARIS</h3><p>独立系ショップと街の音楽を紹介。</p></div><div class="status">近日公開</div></button>
+      <button class="city" type="button" data-city-card="new-york" aria-pressed="false"><div><small>アメリカ</small><h3>NEW YORK</h3><p>ディギングカルチャーが息づく街。</p></div><div class="status">COMING SOON</div></button>
+      <button class="city" type="button" data-city-card="london" aria-pressed="false"><div><small>イギリス</small><h3>LONDON</h3><p>音楽のルーツと新しい波を探る。</p></div><div class="status">COMING SOON</div></button>
     </section>
 
-    <div class="city-detail" id="city-detail" aria-live="polite"><strong>京都 — VINYL DIGの原点</strong>旗艦都市のマップで、掲載レコードショップを巡ろう。</div>
+    <div class="city-detail" id="city-detail" aria-live="polite"><strong>KYOTO — VINYL DIGの原点</strong>旗艦都市のマップで、掲載レコードショップを巡ろう。</div>
   </main>
   <footer><span>VINYL DIG WORLD MAP</span><span>THE ART OF DISCOVERY — VINYL DIG</span></footer>
 </div>
 
 <script>
 const cityInfo={
-  kyoto:{title:"京都 — VINYL DIGの原点",text:"旗艦都市のマップで、掲載レコードショップを巡ろう。"},
-  tokyo:{title:"東京 — 120店舗を掲載",text:"東京マップには120店舗を掲載しています。入口位置を確認できた12店舗を除き、108件は概略位置です。順次確認・修正しています。"},
-  paris:{title:"パリ — 近日公開",text:"独立系レコードショップとローカルシーンを調査し、公開に向けて準備しています。"},
-  "new-york":{title:"ニューヨーク — 近日公開",text:"レコードショップの所在地を確認し、公開に向けて準備しています。"},
-  london:{title:"ロンドン — 近日公開",text:"店舗情報と地図上の位置を確認し、公開に向けて準備しています。"}
+  kyoto:{title:"KYOTO — VINYL DIGの原点",text:"旗艦都市のマップで、掲載レコードショップを巡ろう。"},
+  tokyo:{title:"TOKYO — 120店舗を掲載",text:"東京マップには120店舗を掲載しています。入口位置を確認できた12店舗を除き、108件は概略位置です。順次確認・修正しています。"},
+  paris:{title:"PARIS — 近日公開",text:"独立系レコードショップとローカルシーンを調査し、公開に向けて準備しています。"},
+  "new-york":{title:"NEW YORK — 近日公開",text:"レコードショップの所在地を確認し、公開に向けて準備しています。"},
+  london:{title:"LONDON — 近日公開",text:"店舗情報と地図上の位置を確認し、公開に向けて準備しています。"}
 };
 function selectCity(id){
   const item=cityInfo[id];
@@ -152,7 +152,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
         el.dataset.cityCard=city.id;
         if(live){el.href=cityLinks[city.id];}else{el.type="button";el.setAttribute("aria-pressed","false");}
         const body=document.createElement("div"),small=document.createElement("small"),h=document.createElement("h3"),p=document.createElement("p"),status=document.createElement("div");
-        small.textContent=meta[0];h.textContent=({kyoto:"京都",tokyo:"東京",paris:"パリ","new-york":"ニューヨーク",london:"ロンドン"}[city.id]||city.name);p.textContent=meta[1];status.className="status";status.textContent=meta[2];
+        small.textContent=meta[0];h.textContent=({kyoto:"KYOTO",tokyo:"TOKYO",paris:"PARIS","new-york":"NEW YORK",london:"LONDON"}[city.id]||city.name);p.textContent=meta[1];status.className="status";status.textContent=meta[2];
         body.append(small,h,p);el.append(body,status);container.append(el);
       });
     }
@@ -182,7 +182,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   globe.pointOfView({lat:city.lat,lng:city.lng,altitude:0.72},1500);
   stage.classList.add("is-entering-city");
   if(path){window.setTimeout(()=>{window.location.href=path;},1650);}
-  else{window.setTimeout(()=>{stage.classList.remove("is-entering-city");if(detail){detail.innerHTML="<strong>"+city.name+"</strong>Detailed record map is being prepared. The city has been selected; its record-store map will open when research is complete.";}},1500);}
+  else{window.setTimeout(()=>{stage.classList.remove("is-entering-city");if(detail){detail.innerHTML="<strong>"+city.name+"</strong>レコードショップマップは公開準備中です。調査が完了次第、この都市のマップを公開します。";}},1500);}
  }
  const links=[
   {startLat:40.7128,startLng:-74.0060,endLat:51.5072,endLng:-0.1276},
@@ -212,7 +212,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
    .polygonStrokeColor(()=>"rgba(20,26,24,0.55)")
    .polygonAltitude(0.0015).showGraticules(false)).catch(()=>{});
  globe.width(stage.clientWidth).height(stage.clientHeight);
- const cityById={"kyoto":"京都","tokyo":"東京","paris":"パリ","new-york":"ニューヨーク","london":"ロンドン"};
+ const cityById={"kyoto":"KYOTO","tokyo":"TOKYO","paris":"PARIS","new-york":"NEW YORK","london":"LONDON"};
  document.querySelector(".cities")?.addEventListener("click",event=>{
   const card=event.target.closest("[data-city-card]");
   if(!card)return;
