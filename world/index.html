@@ -96,7 +96,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify
 
     <section class="cities" aria-label="Choose a city">
       <a class="city active" href="../" data-city-card="kyoto"><div><small>JAPAN / FLAGSHIP</small><h3>Kyoto</h3><p>The original VINYL DIG map.</p></div><div class="status">EXPLORE CITY MAP ↗</div></a>
-      <a class="city" href="./tokyo/" data-city-card="tokyo"><div><small>JAPAN</small><h3>Tokyo</h3><p>From classic shops to new discoveries.</p></div><div class="status">VIEW TOKYO PREVIEW ↗</div></a>
+      <a class="city" href="./tokyo/" data-city-card="tokyo"><div><small>JAPAN</small><h3>Tokyo</h3><p>120 shop locations listed; pin verification is ongoing.</p></div><div class="status">OPEN TOKYO MAP ↗</div></a>
       <button class="city" type="button" data-city-card="paris" aria-pressed="false"><div><small>FRANCE</small><h3>Paris</h3><p>Independent stores and local sounds.</p></div><div class="status">COMING SOON</div></button>
       <button class="city" type="button" data-city-card="new-york" aria-pressed="false"><div><small>UNITED STATES</small><h3>New York</h3><p>A city built on digging culture.</p></div><div class="status">COMING SOON</div></button>
       <button class="city" type="button" data-city-card="london" aria-pressed="false"><div><small>UNITED KINGDOM</small><h3>London</h3><p>Explore the roots and the new waves.</p></div><div class="status">COMING SOON</div></button>
@@ -110,7 +110,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify
 <script>
 const cityInfo={
   kyoto:{title:"Kyoto — The original map",text:"Explore the flagship city map and its verified record-store locations."},
-  tokyo:{title:"Tokyo — Preview",text:"A first selection of seven record shops is now available. Exact street-entrance pins are still being checked; locations are shown as address references, not verified map pins."},
+  tokyo:{title:"Tokyo — 120 shop locations listed",text:"The Tokyo map currently displays 120 record-shop locations. 12 entrance positions have been verified; 108 pins are approximate and will be refined as each location is checked."},
   paris:{title:"Paris — Coming soon",text:"Paris city curation is planned. Independent stores and local scenes will be researched before launch."},
   "new-york":{title:"New York — Coming soon",text:"New York city curation is planned. Record-store locations will be checked before publication."},
   london:{title:"London — Coming soon",text:"London city curation is planned. Store information and map pins will be verified before publication."}
@@ -140,7 +140,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
     if(!response.ok) throw new Error("Registry unavailable");
     const registry=await response.json();
     const cityLinks={kyoto:"../",tokyo:"./tokyo/"};
-    const labels={kyoto:["JAPAN / FLAGSHIP","The original VINYL DIG map.","EXPLORE CITY MAP ↗"],tokyo:["JAPAN","From classic shops to new discoveries.","VIEW TOKYO PREVIEW ↗"],paris:["FRANCE","Independent stores and local sounds.","COMING SOON"],"new-york":["UNITED STATES","A city built on digging culture.","COMING SOON"],london:["UNITED KINGDOM","Explore the roots and the new waves.","COMING SOON"]};
+    const labels={kyoto:["JAPAN / FLAGSHIP","The original VINYL DIG map.","EXPLORE CITY MAP ↗"],tokyo:["JAPAN / 120 LOCATIONS","120 shop locations listed; pin verification is ongoing.","OPEN TOKYO MAP ↗"],paris:["FRANCE","Independent stores and local sounds.","COMING SOON"],"new-york":["UNITED STATES","A city built on digging culture.","COMING SOON"],london:["UNITED KINGDOM","Explore the roots and the new waves.","COMING SOON"]};
     const container=document.querySelector(".cities");
     if(container && Array.isArray(registry.cities)){
       container.replaceChildren();
