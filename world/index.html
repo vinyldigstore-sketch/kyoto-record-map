@@ -26,7 +26,7 @@ h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(42px,7vw,88px);line
 .map-head{padding:16px 20px;border-bottom:1px solid #41463f;display:flex;justify-content:space-between;gap:12px;font-size:9px;letter-spacing:.2em;color:var(--muted)}
 .world{width:100%;height:auto;aspect-ratio:640/399;display:block;min-height:0;filter:none}
 .world-frame{position:relative;width:100%;line-height:0;isolation:isolate;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
-.world-frame.is-dragging{cursor:grabbing}
+.world-frame.is-dragging{cursor:grabbing}\n.world-frame.is-entering-city .globe-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(232,182,106,.18),transparent 58%);animation:portalPulse 1.5s ease-out forwards}\n@keyframes portalPulse{0%{opacity:0}35%{opacity:1}100%{opacity:0}}
 .world-frame:focus-visible{outline:1px solid var(--accent);outline-offset:-3px}
 .world-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:none}
 .world-frame .world{pointer-events:none}.globe-stage{position:relative;width:100%;height:560px;min-height:560px;overflow:hidden;background-color:#02040a;background-image:radial-gradient(1px 1px at 7% 14%,rgba(255,255,255,.85) 99%,transparent 100%),radial-gradient(1px 1px at 18% 72%,rgba(215,226,255,.72) 99%,transparent 100%),radial-gradient(1.5px 1.5px at 28% 32%,rgba(255,255,255,.8) 99%,transparent 100%),radial-gradient(1px 1px at 39% 86%,rgba(255,255,255,.65) 99%,transparent 100%),radial-gradient(1px 1px at 51% 17%,rgba(225,232,255,.8) 99%,transparent 100%),radial-gradient(1.5px 1.5px at 63% 61%,rgba(255,255,255,.72) 99%,transparent 100%),radial-gradient(1px 1px at 74% 25%,rgba(255,255,255,.78) 99%,transparent 100%),radial-gradient(1px 1px at 86% 78%,rgba(220,230,255,.7) 99%,transparent 100%),radial-gradient(1.5px 1.5px at 94% 43%,rgba(255,255,255,.75) 99%,transparent 100%),radial-gradient(ellipse at 50% 48%,rgba(18,27,49,.28) 0%,rgba(2,4,10,.96) 75%)}.globe-stage canvas{display:block;width:100%;height:100%;touch-action:none}
@@ -178,9 +178,11 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
  const cityMapPaths={KYOTO:"../",TOKYO:"./tokyo/"};
  function openCityMap(city){
   const path=cityMapPaths[city.name];
-  if(path){window.location.href=path;return;}
   const detail=document.getElementById("city-detail");
-  if(detail){detail.innerHTML="<strong>"+city.name+"</strong>Detailed record map is being prepared. Please check back soon.";}
+  globe.pointOfView({lat:city.lat,lng:city.lng,altitude:0.72},1500);
+  stage.classList.add("is-entering-city");
+  if(path){window.setTimeout(()=>{window.location.href=path;},1650);}
+  else{window.setTimeout(()=>{stage.classList.remove("is-entering-city");if(detail){detail.innerHTML="<strong>"+city.name+"</strong>Detailed record map is being prepared. The city has been selected; its record-store map will open when research is complete.";}},1500);}
  }
  const links=[
   {startLat:40.7128,startLng:-74.0060,endLat:51.5072,endLng:-0.1276},
@@ -210,6 +212,15 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
    .polygonStrokeColor(()=>"rgba(20,26,24,0.55)")
    .polygonAltitude(0.0015).showGraticules(false)).catch(()=>{});
  globe.width(stage.clientWidth).height(stage.clientHeight);
+ const cityById={"kyoto":"KYOTO","tokyo":"TOKYO","paris":"PARIS","new-york":"NEW YORK","london":"LONDON"};
+ document.querySelector(".cities")?.addEventListener("click",event=>{
+  const card=event.target.closest("[data-city-card]");
+  if(!card)return;
+  const city=cities.find(item=>item.name===cityById[card.dataset.cityCard]);
+  if(!city)return;
+  event.preventDefault();
+  openCityMap(city);
+ });
  globe.controls().autoRotate=false;globe.controls().enableDamping=true;
  globe.controls().dampingFactor=0.08;globe.controls().rotateSpeed=0.65;globe.controls().zoomSpeed=0.65;
  globe.pointOfView({lat:25,lng:15,altitude:2.15},0);
