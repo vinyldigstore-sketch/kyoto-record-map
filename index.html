@@ -172,20 +172,21 @@ h1{color:#f0eadb}
 <div id="map" aria-label="京都市の地図"></div>
 
 <style>
-#vdAccount{position:absolute;z-index:8;right:14px;top:66px;display:flex;gap:7px;align-items:center}
-#vdAccount button,#vdFavoritesToggle{background:#17231b;border:1px solid #b69a63;color:#f0eadb;padding:8px 11px;font:10px Arial;letter-spacing:.08em;cursor:pointer}
-#vdAccountStatus{font:10px Arial;color:#e8dfcb;text-shadow:0 1px 5px #000}
-#vdAuthPanel{display:none;position:absolute;z-index:20;right:14px;top:108px;width:min(320px,calc(100vw - 28px));padding:16px;background:#18221c;border:1px solid #b69a63;box-shadow:0 14px 38px #0009;color:#f0eadb}
+#vdAccount{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:10px 0 8px;padding:10px 12px;background:#101a14;border:1px solid #526454}
+#vdAccount button,#vdFavoritesToggle{background:#17231b;border:1px solid #b69a63;color:#f0eadb;padding:9px 12px;font:10px Arial;letter-spacing:.08em;cursor:pointer}
+#vdAccountStatus{font:10px Arial;color:#e8dfcb;overflow-wrap:anywhere}
+#vdAuthPanel{display:none;width:100%;box-sizing:border-box;margin:0 0 12px;padding:14px;background:#18221c;border:1px solid #b69a63;box-shadow:0 8px 22px #0006;color:#f0eadb}
 #vdAuthPanel.open{display:block}#vdAuthPanel h3{font:16px Georgia;margin:0 0 10px}
-#vdAuthPanel input{display:block;width:100%;padding:10px;margin:8px 0;background:#0e1712;border:1px solid #526454;color:#fff}
+#vdAuthPanel input{display:block;box-sizing:border-box;width:100%;padding:10px;margin:8px 0;background:#0e1712;border:1px solid #526454;color:#fff}
 #vdAuthPanel button{padding:9px 11px;margin:5px 5px 0 0;background:#526d50;border:1px solid #b69a63;color:#fff;cursor:pointer}
 #vdAuthMessage{font:11px/1.6 Arial;color:#d7cba9;margin-top:9px}
 #vdFavoritesToggle{margin-top:9px;width:100%;text-align:left}
 .shop-list-item{display:flex;align-items:stretch;gap:6px}.shop-list-open{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;text-align:left;background:transparent;border:0;color:inherit;padding:10px;cursor:pointer}.vd-remove-favorite{flex:0 0 auto;align-self:center;margin-right:8px;padding:7px 9px;border:1px solid #b69a63;background:#30221e;color:#f0c9b8;font-size:10px;letter-spacing:.04em;cursor:pointer;border-radius:3px}.vd-remove-favorite:active{opacity:.65}
 .shop-favorite-action{display:inline-block;margin-top:10px;padding:9px 12px;background:#17231b;border:1px solid #b69a63;color:#f0eadb;cursor:pointer;font-size:11px}
-@media(max-width:600px){#vdAccount{top:58px;right:10px}#vdAccount button{padding:7px 8px;font-size:9px}#vdAccountStatus{display:none}#vdAuthPanel{top:96px;right:10px}}
+@media(max-width:600px){#vdAccount{margin:8px 0;padding:8px}#vdAccount button{padding:8px 9px;font-size:9px}#vdAccountStatus{display:block;font-size:9px}}
 </style>
-<div id="vdAccount"><span id="vdAccountStatus">MY VINYL DIG</span><button id="vdAccountButton" type="button">LOGIN / ACCOUNT</button></div>
+<header class="top"><div class="brand"><div class="eyebrow">VINYL DIG — DISCOVER KYOTO</div><h1>KYOTO RECORD MAP</h1></div><div class="mode" aria-label="地図表示切替"><button id="real" class="active">REAL 3D</button><button id="mini">MINIATURE</button><button id="illustrated">ILLUSTRATED</button></div></header>
+<section class="panel collapsed" id="searchpanel"><button class="panel-toggle" id="paneltoggle" type="button"><span>FIND YOUR NEXT DIG · SEARCH & GENRE</span><span id="panelarrow">＋</span></button><h2>THE GRID OF KYOTO</h2><div id="vdAccount"><span id="vdAccountStatus">MY VINYL DIG</span><button id="vdAccountButton" type="button">LOGIN / ACCOUNT</button></div>
 <div id="vdAuthPanel" role="dialog" aria-label="VINYL DIG アカウント">
 <h3>MY VINYL DIG</h3>
 <input id="vdEmail" type="email" autocomplete="email" placeholder="メールアドレス">
@@ -194,8 +195,7 @@ h1{color:#f0eadb}
 <div id="vdAuthMessage">MY COLLECTION / DJ MY ROOMと同じアカウントでログインできます。</div>
 </div>
 
-<header class="top"><div class="brand"><div class="eyebrow">VINYL DIG — DISCOVER KYOTO</div><h1>KYOTO RECORD MAP</h1></div><div class="mode" aria-label="地図表示切替"><button id="real" class="active">REAL 3D</button><button id="mini">MINIATURE</button><button id="illustrated">ILLUSTRATED</button></div></header>
-<section class="panel collapsed" id="searchpanel"><button class="panel-toggle" id="paneltoggle" type="button"><span>FIND YOUR NEXT DIG · SEARCH & GENRE</span><span id="panelarrow">＋</span></button><h2>THE GRID OF KYOTO</h2><div class="grid-note"><b>田の字エリア</b><span>御池通〜五条通 × 堀川通〜河原町通</span><small>東西と南北の通りが交差する、京都の中心街を歩く。</small><button id="gridfocus" type="button">碁盤の目の中心へ戻る ↗</button></div><h2 style="margin-top:15px">FIND YOUR NEXT DIG</h2><div class="search"><input id="q" type="search" placeholder="店名・京都市内のエリアで検索" aria-label="店名・エリアで検索"><button id="clear">CLEAR</button></div><div class="filters" id="filters"></div><p class="status" id="status">京都中心部の碁盤の目を基準にレコード店を探せます。営業時間・臨時休業は訪問前に公式情報をご確認ください。</p><button class="shop-list-toggle" id="shopListToggle" type="button">BROWSE ALL SHOPS <span id="shopListCount">24 ↗</span></button></section>
+<div class="grid-note"><b>田の字エリア</b><span>御池通〜五条通 × 堀川通〜河原町通</span><small>東西と南北の通りが交差する、京都の中心街を歩く。</small><button id="gridfocus" type="button">碁盤の目の中心へ戻る ↗</button></div><h2 style="margin-top:15px">FIND YOUR NEXT DIG</h2><div class="search"><input id="q" type="search" placeholder="店名・京都市内のエリアで検索" aria-label="店名・エリアで検索"><button id="clear">CLEAR</button></div><div class="filters" id="filters"></div><p class="status" id="status">京都中心部の碁盤の目を基準にレコード店を探せます。営業時間・臨時休業は訪問前に公式情報をご確認ください。</p><button class="shop-list-toggle" id="shopListToggle" type="button">BROWSE ALL SHOPS <span id="shopListCount">24 ↗</span></button></section>
 <div class="shop-list-panel" id="shopListPanel" aria-label="全店舗リスト"><div class="shop-list-head"><span>KYOTO RECORD SHOPS</span><button id="shopListClose" type="button" aria-label="閉じる">×</button></div><div class="shop-list-items" id="shopListItems"></div></div>
 <div class="genre-key" id="genreKey" aria-label="ジャンルカラー凡例"><div class="genre-key-title">VINYL GENRE</div><div class="genre-key-item"><i class="genre-key-dot" style="background:#e64c78"></i>HIP-HOP / R&B</div><div class="genre-key-item"><i class="genre-key-dot" style="background:#f0c94a"></i>SOUL</div><div class="genre-key-item"><i class="genre-key-dot" style="background:#28a9d5"></i>JAZZ</div><div class="genre-key-item"><i class="genre-key-dot" style="background:#f28a35"></i>FUNK</div><div class="genre-key-item"><i class="genre-key-dot" style="background:#8b72d8"></i>HOUSE / TECHNO</div><div class="genre-key-item"><i class="genre-key-dot" style="background:#56b98a"></i>OTHER</div></div>
 <footer class="foot"><span>KYOTO CITY · 11 WARDS ONLY</span><span id="scale">KYOTO CITY · 11 WARDS</span></footer>
