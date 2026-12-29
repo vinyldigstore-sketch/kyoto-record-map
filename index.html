@@ -185,26 +185,6 @@ h1{color:#f0eadb}
 .shop-favorite-action{display:inline-block;margin-top:10px;padding:9px 12px;background:#17231b;border:1px solid #b69a63;color:#f0eadb;cursor:pointer;font-size:11px}
 @media(max-width:600px){#vdAccount{margin:8px 0;padding:8px}#vdAccount button{padding:8px 9px;font-size:9px}#vdAccountStatus{display:block;font-size:9px}}
 
-#vdWantedOpen{margin-top:8px;width:100%;padding:10px 12px;background:#17231b;border:1px solid #b69a63;color:#f0eadb;text-align:left;font-size:10px;letter-spacing:.12em;cursor:pointer}
-#vdWantedPanel{display:none;position:fixed;z-index:30;inset:0;background:#050806d9;backdrop-filter:blur(5px);padding:18px;align-items:center;justify-content:center}
-#vdWantedPanel.open{display:flex}
-.vd-wanted-card{width:min(540px,100%);max-height:min(88vh,820px);overflow:auto;background:#18221c;border:1px solid #b69a63;box-shadow:0 24px 70px #000b;color:#eee8d8;padding:18px}
-.vd-wanted-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #526454;padding-bottom:12px;margin-bottom:14px}
-.vd-wanted-head strong{font:16px Georgia,serif;letter-spacing:.12em}
-.vd-wanted-head button{border:0;background:transparent;color:#d4bd8a;font-size:24px}
-.vd-wanted-intro{font:10px/1.6 Arial;color:#b8b6a9;margin:0 0 12px}
-.vd-wanted-form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.vd-wanted-form input,.vd-wanted-form select,.vd-wanted-form textarea{min-width:0;width:100%;box-sizing:border-box;padding:10px;background:#0e1712;border:1px solid #526454;color:#f0eadb;font:12px Arial}
-.vd-wanted-form textarea{grid-column:1/-1;min-height:58px;resize:vertical}
-.vd-wanted-form button{grid-column:1/-1;padding:11px;background:#526d50;border:1px solid #b69a63;color:white;font-size:11px;letter-spacing:.1em}
-.vd-wanted-list{display:grid;gap:7px;margin-top:16px}
-.vd-wanted-item{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px;border:1px solid #39483e;background:#111a15}
-.vd-wanted-item b{font:14px Georgia,serif}.vd-wanted-item small{display:block;color:#b7b5a8;font:10px/1.5 Arial;margin-top:4px}
-.vd-wanted-actions{display:flex;gap:5px;align-items:center}
-.vd-wanted-actions button{padding:6px 8px;background:#17231b;border:1px solid #8e805e;color:#e8dfcb;font-size:9px;white-space:nowrap}
-.vd-wanted-actions .remove{color:#e8b9aa;border-color:#805b50}
-.vd-wanted-empty{font:11px Arial;color:#aaa995;text-align:center;padding:18px 8px;border:1px dashed #526454}
-@media(max-width:480px){.vd-wanted-card{padding:13px}.vd-wanted-form{grid-template-columns:1fr}.vd-wanted-form textarea,.vd-wanted-form button{grid-column:1}.vd-wanted-item{grid-template-columns:1fr}.vd-wanted-actions{justify-content:flex-end}}
 </style>
 <header class="top"><div class="brand"><div class="eyebrow">VINYL DIG — DISCOVER KYOTO</div><h1>KYOTO RECORD MAP</h1></div><div class="mode" aria-label="地図表示切替"><button id="real" class="active">REAL 3D</button><button id="mini">MINIATURE</button><button id="illustrated">ILLUSTRATED</button></div></header>
 <section class="panel collapsed" id="searchpanel"><button class="panel-toggle" id="paneltoggle" type="button"><span>FIND YOUR NEXT DIG · SEARCH & GENRE</span><span id="panelarrow">＋</span></button><h2>THE GRID OF KYOTO</h2><div id="vdAccount"><span id="vdAccountStatus">MY VINYL DIG</span><button id="vdAccountButton" type="button">LOGIN / ACCOUNT</button></div>
@@ -218,23 +198,6 @@ h1{color:#f0eadb}
 
 <div class="grid-note"><b>田の字エリア</b><span>御池通〜五条通 × 堀川通〜河原町通</span><small>東西と南北の通りが交差する、京都の中心街を歩く。</small><button id="gridfocus" type="button">碁盤の目の中心へ戻る ↗</button></div><h2 style="margin-top:15px">FIND YOUR NEXT DIG</h2><div class="search"><input id="q" type="search" placeholder="店名・京都市内のエリアで検索" aria-label="店名・エリアで検索"><button id="clear">CLEAR</button></div><div class="filters" id="filters"></div><p class="status" id="status">京都中心部の碁盤の目を基準にレコード店を探せます。営業時間・臨時休業は訪問前に公式情報をご確認ください。</p><button class="shop-list-toggle" id="shopListToggle" type="button">BROWSE ALL SHOPS <span id="shopListCount">24 ↗</span></button></section>
 <div class="shop-list-panel" id="shopListPanel" aria-label="全店舗リスト"><div class="shop-list-head"><span>KYOTO RECORD SHOPS</span><button id="shopListClose" type="button" aria-label="閉じる">×</button></div><div class="shop-list-items" id="shopListItems"></div></div>
-<div id="vdWantedPanel" aria-label="WANTED LIST">
- <div class="vd-wanted-card">
-  <div class="vd-wanted-head"><strong>MY WANTED RECORDS</strong><button id="vdWantedClose" type="button" aria-label="閉じる">×</button></div>
-  <p class="vd-wanted-intro">京都で探しているレコードを保存。リストはログイン中のアカウントに紐づきます。</p>
-  <form class="vd-wanted-form" id="vdWantedForm">
-   <input id="vdWantedArtist" required maxlength="120" placeholder="ARTIST / アーティスト">
-   <input id="vdWantedAlbum" required maxlength="160" placeholder="ALBUM / タイトル">
-   <input id="vdWantedGenre" maxlength="60" placeholder="GENRE / ジャンル">
-   <input id="vdWantedYear" maxlength="12" placeholder="YEAR / 年代">
-   <select id="vdWantedPriority" aria-label="優先度"><option value="1">PRIORITY 1 · HIGH</option><option value="2" selected>PRIORITY 2 · NORMAL</option><option value="3">PRIORITY 3 · LOW</option></select>
-   <textarea id="vdWantedNotes" maxlength="500" placeholder="NOTES / メモ（盤質・プレス・探している条件など）"></textarea>
-   <button id="vdWantedSubmit" type="submit">＋ ADD TO WANTED LIST</button>
-  </form>
-  <div id="vdWantedMessage" class="vd-wanted-intro" aria-live="polite"></div>
-  <div id="vdWantedItems" class="vd-wanted-list"><div class="vd-wanted-empty">ログインするとWANTED LISTを表示します。</div></div>
- </div>
-</div>
 <div class="genre-key" id="genreKey" aria-label="ジャンルカラー凡例"><div class="genre-key-title">VINYL GENRE</div><div class="genre-key-item"><i class="genre-key-dot" style="background:#e64c78"></i>HIP-HOP / R&B</div><div class="genre-key-item"><i class="genre-key-dot" style="background:#f0c94a"></i>SOUL</div><div class="genre-key-item"><i class="genre-key-dot" style="background:#28a9d5"></i>JAZZ</div><div class="genre-key-item"><i class="genre-key-dot" style="background:#f28a35"></i>FUNK</div><div class="genre-key-item"><i class="genre-key-dot" style="background:#8b72d8"></i>HOUSE / TECHNO</div><div class="genre-key-item"><i class="genre-key-dot" style="background:#56b98a"></i>OTHER</div></div>
 <footer class="foot"><span>KYOTO CITY · 11 WARDS ONLY</span><span id="scale">KYOTO CITY · 11 WARDS</span></footer>
 
@@ -372,41 +335,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-vd-favorit
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vd-remove]');if(b){e.preventDefault();e.stopPropagation();vdToggleFavorite(b.dataset.vdRemove);}});
 const vdFavToggle=document.createElement('button');vdFavToggle.id='vdFavoritesToggle';vdFavToggle.type='button';vdFavToggle.textContent='☆ MY FAVORITES';vdFavToggle.onclick=()=>{if(!vdSession){vdEl('vdAuthPanel').classList.add('open');vdMessage('お気に入り一覧を見るにはログインしてください。');return;}vdFavoriteOnly=!vdFavoriteOnly;vdFavToggle.textContent=vdFavoriteOnly?'★ SHOW ALL SHOPS':'☆ MY FAVORITES';renderShopList();vdEl('shopListPanel').classList.add('open');};
 vdEl('searchpanel').appendChild(vdFavToggle);
-const vdWantedOpen=document.createElement('button');
-vdWantedOpen.id='vdWantedOpen';vdWantedOpen.type='button';vdWantedOpen.textContent='＋ MY WANTED RECORDS';
-vdWantedOpen.onclick=()=>{if(!vdSession){vdEl('vdAuthPanel').classList.add('open');vdMessage('WANTED LISTを使うにはログインしてください。');return;}vdEl('vdWantedPanel').classList.add('open');vdLoadWanted();};
-vdEl('searchpanel').appendChild(vdWantedOpen);
-vdEl('vdWantedClose').onclick=()=>vdEl('vdWantedPanel').classList.remove('open');
-vdEl('vdWantedPanel').addEventListener('click',e=>{if(e.target.id==='vdWantedPanel')vdEl('vdWantedPanel').classList.remove('open');});
-function vdEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-async function vdLoadWanted(){
- if(!vdSession)return;
- const box=vdEl('vdWantedItems');box.innerHTML='<div class="vd-wanted-empty">LOADING…</div>';
- const {data,error}=await vdDb.from('wanted_records').select('id,artist,album,genre,release_year,notes,priority,status,created_at').eq('user_id',vdSession.user.id).eq('map_id','kyoto').order('priority',{ascending:true}).order('created_at',{ascending:false});
- if(error){box.innerHTML='<div class="vd-wanted-empty">読み込みエラー: '+vdEscape(error.message)+'</div>';return;}
- if(!data.length){box.innerHTML='<div class="vd-wanted-empty">まだ登録がありません。探している一枚を追加しましょう。</div>';return;}
- box.innerHTML=data.map(r=>'<div class="vd-wanted-item"><div><b>'+vdEscape(r.artist)+' — '+vdEscape(r.album)+'</b><small>'+vdEscape([r.genre,r.release_year,r.status==='FOUND'?'FOUND':'WANTED'].filter(Boolean).join(' · '))+(r.notes?'<br>'+vdEscape(r.notes):'')+'</small></div><div class="vd-wanted-actions">'+(r.status==='FOUND'?'<button type="button" data-vd-wanted-status="'+r.id+'" data-next-status="WANTED">REOPEN</button>':'<button type="button" data-vd-wanted-status="'+r.id+'" data-next-status="FOUND">FOUND</button>')+'<button class="remove" type="button" data-vd-wanted-delete="'+r.id+'">DELETE</button></div></div>').join('');
-}
-vdEl('vdWantedForm').addEventListener('submit',async e=>{
- e.preventDefault();if(!vdSession){vdEl('vdWantedMessage').textContent='ログインしてください。';return;}
- const artist=vdEl('vdWantedArtist').value.trim(),album=vdEl('vdWantedAlbum').value.trim();
- if(!artist||!album)return;
- const submit=vdEl('vdWantedSubmit');submit.disabled=true;submit.textContent='SAVING…';
- try{
-  const payload={user_id:vdSession.user.id,map_id:'kyoto',artist,album,genre:vdEl('vdWantedGenre').value.trim()||null,release_year:vdEl('vdWantedYear').value.trim()||null,notes:vdEl('vdWantedNotes').value.trim()||null,priority:Number(vdEl('vdWantedPriority').value)};
-  const {error}=await vdDb.from('wanted_records').insert(payload);if(error)throw error;
-  vdEl('vdWantedForm').reset();vdEl('vdWantedPriority').value='2';vdEl('vdWantedMessage').textContent='WANTED LISTに保存しました。';await vdLoadWanted();
- }catch(err){vdEl('vdWantedMessage').textContent='保存できませんでした: '+err.message;}
- finally{submit.disabled=false;submit.textContent='＋ ADD TO WANTED LIST';}
-});
-vdEl('vdWantedItems').addEventListener('click',async e=>{
- const statusBtn=e.target.closest('[data-vd-wanted-status]');
- const deleteBtn=e.target.closest('[data-vd-wanted-delete]');
- try{
-  if(statusBtn){const {error}=await vdDb.from('wanted_records').update({status:statusBtn.dataset.nextStatus}).eq('id',statusBtn.dataset.vdWantedStatus).eq('user_id',vdSession.user.id);if(error)throw error;await vdLoadWanted();}
-  if(deleteBtn){if(!confirm('このレコードをWANTED LISTから削除しますか？'))return;const {error}=await vdDb.from('wanted_records').delete().eq('id',deleteBtn.dataset.vdWantedDelete).eq('user_id',vdSession.user.id);if(error)throw error;await vdLoadWanted();}
- }catch(err){vdEl('vdWantedMessage').textContent='更新できませんでした: '+err.message;}
-});
 vdInit().catch(e=>{console.error('[VINYL DIG favorites]',e);vdMessage('認証接続に失敗しました: '+e.message);});
 
 </script>
