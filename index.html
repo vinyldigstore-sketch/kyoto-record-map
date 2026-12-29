@@ -170,6 +170,29 @@ h1{color:#f0eadb}
 </head>
 <body>
 <div id="map" aria-label="京都市の地図"></div>
+
+<style>
+#vdAccount{position:absolute;z-index:8;right:14px;top:66px;display:flex;gap:7px;align-items:center}
+#vdAccount button,#vdFavoritesToggle{background:#17231b;border:1px solid #b69a63;color:#f0eadb;padding:8px 11px;font:10px Arial;letter-spacing:.08em;cursor:pointer}
+#vdAccountStatus{font:10px Arial;color:#e8dfcb;text-shadow:0 1px 5px #000}
+#vdAuthPanel{display:none;position:absolute;z-index:20;right:14px;top:108px;width:min(320px,calc(100vw - 28px));padding:16px;background:#18221c;border:1px solid #b69a63;box-shadow:0 14px 38px #0009;color:#f0eadb}
+#vdAuthPanel.open{display:block}#vdAuthPanel h3{font:16px Georgia;margin:0 0 10px}
+#vdAuthPanel input{display:block;width:100%;padding:10px;margin:8px 0;background:#0e1712;border:1px solid #526454;color:#fff}
+#vdAuthPanel button{padding:9px 11px;margin:5px 5px 0 0;background:#526d50;border:1px solid #b69a63;color:#fff;cursor:pointer}
+#vdAuthMessage{font:11px/1.6 Arial;color:#d7cba9;margin-top:9px}
+#vdFavoritesToggle{margin-top:9px;width:100%;text-align:left}
+.shop-favorite-action{display:inline-block;margin-top:10px;padding:9px 12px;background:#17231b;border:1px solid #b69a63;color:#f0eadb;cursor:pointer;font-size:11px}
+@media(max-width:600px){#vdAccount{top:58px;right:10px}#vdAccount button{padding:7px 8px;font-size:9px}#vdAccountStatus{display:none}#vdAuthPanel{top:96px;right:10px}}
+</style>
+<div id="vdAccount"><span id="vdAccountStatus">MY VINYL DIG</span><button id="vdAccountButton" type="button">LOGIN / ACCOUNT</button></div>
+<div id="vdAuthPanel" role="dialog" aria-label="VINYL DIG アカウント">
+<h3>MY VINYL DIG</h3>
+<input id="vdEmail" type="email" autocomplete="email" placeholder="メールアドレス">
+<input id="vdPassword" type="password" autocomplete="current-password" placeholder="パスワード（8文字以上）">
+<button id="vdSignIn" type="button">ログイン</button><button id="vdSignUp" type="button">新規登録</button><button id="vdSignOut" type="button" style="display:none">ログアウト</button>
+<div id="vdAuthMessage">MY COLLECTION / DJ MY ROOMと同じアカウントでログインできます。</div>
+</div>
+
 <header class="top"><div class="brand"><div class="eyebrow">VINYL DIG — DISCOVER KYOTO</div><h1>KYOTO RECORD MAP</h1></div><div class="mode" aria-label="地図表示切替"><button id="real" class="active">REAL 3D</button><button id="mini">MINIATURE</button><button id="illustrated">ILLUSTRATED</button></div></header>
 <section class="panel collapsed" id="searchpanel"><button class="panel-toggle" id="paneltoggle" type="button"><span>FIND YOUR NEXT DIG · SEARCH & GENRE</span><span id="panelarrow">＋</span></button><h2>THE GRID OF KYOTO</h2><div class="grid-note"><b>田の字エリア</b><span>御池通〜五条通 × 堀川通〜河原町通</span><small>東西と南北の通りが交差する、京都の中心街を歩く。</small><button id="gridfocus" type="button">碁盤の目の中心へ戻る ↗</button></div><h2 style="margin-top:15px">FIND YOUR NEXT DIG</h2><div class="search"><input id="q" type="search" placeholder="店名・京都市内のエリアで検索" aria-label="店名・エリアで検索"><button id="clear">CLEAR</button></div><div class="filters" id="filters"></div><p class="status" id="status">京都中心部の碁盤の目を基準にレコード店を探せます。営業時間・臨時休業は訪問前に公式情報をご確認ください。</p><button class="shop-list-toggle" id="shopListToggle" type="button">BROWSE ALL SHOPS <span id="shopListCount">24 ↗</span></button></section>
 <div class="shop-list-panel" id="shopListPanel" aria-label="全店舗リスト"><div class="shop-list-head"><span>KYOTO RECORD SHOPS</span><button id="shopListClose" type="button" aria-label="閉じる">×</button></div><div class="shop-list-items" id="shopListItems"></div></div>
@@ -177,6 +200,7 @@ h1{color:#f0eadb}
 <footer class="foot"><span>KYOTO CITY · 11 WARDS ONLY</span><span id="scale">KYOTO CITY · 11 WARDS</span></footer>
 
 <div class="roulette-wrap" id="rouletteWrap"><button class="roulette-button" id="digRoulette" type="button" aria-label="DIG ROULETTEで今日のショップを選ぶ"><span class="roulette-disc" id="rouletteDisc"><i></i></span><span class="roulette-copy"><b>DIG ROULETTE</b><small>LET THE NEXT DIG FIND YOU</small></span><span class="roulette-arrow">↗</span></button><div class="roulette-result" id="rouletteResult" aria-live="polite">今日の一軒をランダムに選ぼう。</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 const genres=['ALL','HIP-HOP','R&B','SOUL','FUNK','JAZZ','DISCO','HOUSE','TECHNO','ROCK','CITY POP','J-POP','AMBIENT','REGGAE','LATIN','INDIE POP'];
@@ -239,10 +263,69 @@ document.getElementById('q').addEventListener('input',()=>{renderShops();if(docu
 document.getElementById('real').onclick=()=>setMode('real');document.getElementById('mini').onclick=()=>setMode('mini');document.getElementById('illustrated').onclick=()=>setMode('illustrated');
 function setMode(mode){miniature=mode==='mini';const ill=mode==='illustrated';document.getElementById('genreKey').classList.toggle('visible',ill);document.getElementById('real').classList.toggle('active',mode==='real');document.getElementById('mini').classList.toggle('active',mode==='mini');document.getElementById('illustrated').classList.toggle('active',ill);['shop-points','shop-halo'].forEach(id=>map.setLayoutProperty(id,'visibility',ill?'none':'visible'));['shop-vinyl','shop-vinyl-hole'].forEach(id=>map.setLayoutProperty(id,'visibility',ill?'visible':'none'));map.easeTo({pitch:mode==='mini'?48:0,bearing:mode==='mini'?-8:0,zoom:mode==='mini'?12.45:mode==='illustrated'?12.1:12.35,duration:900});document.getElementById('scale').textContent=ill?'ILLUSTRATED · KYOTO DIG MAP':mode==='mini'?'MINIATURE · KYOTO CITY':'KYOTO CITY · 11 WARDS';document.getElementById('status').textContent=ill?'ILLUSTRATED MAP · ジャンルカラーのレコード盤をタップしてショップを発見。':'京都のレコードショップを地図から探せます。'}
 
-function renderShopList(){const q=document.getElementById('q').value.trim().toLowerCase();const items=shops.filter(x=>(selected==='ALL'||x.genres.includes(selected))&&(!q||(x.name+' '+x.area+' '+x.address).toLowerCase().includes(q))).slice().sort((a,b)=>a.name.localeCompare(b.name,'ja'));document.getElementById('shopListCount').textContent=items.length+' STORES ↗';document.getElementById('shopListItems').innerHTML=items.map(x=>'<button class="shop-list-item" type="button" data-shop-id="'+String(x.id).replace(/[^a-z0-9_-]/gi,'')+'"><span><strong>'+String(x.name).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</strong><small>'+String(x.area||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+' · '+(x.genres||[]).join(' / ')+'</small></span><em>'+(x.mapVerified?'VIEW ↗':'LOCATION CHECK')+'</em></button>').join('');document.querySelectorAll('.shop-list-item').forEach(b=>b.onclick=()=>{const x=shops.find(y=>y.id===b.dataset.shopId);if(!x)return;document.getElementById('shopListPanel').classList.remove('open');map.easeTo({center:[x.lng,x.lat],zoom:14.4,pitch:0,bearing:0,duration:850});setTimeout(()=>openShopCard(x,[x.lng,x.lat]),900)})}
+function renderShopList(){const q=document.getElementById('q').value.trim().toLowerCase();const items=shops.filter(x=>(!vdFavoriteOnly||vdFavorites.has(x.id))&&(selected==='ALL'||x.genres.includes(selected))&&(!q||(x.name+' '+x.area+' '+x.address).toLowerCase().includes(q))).slice().sort((a,b)=>a.name.localeCompare(b.name,'ja'));document.getElementById('shopListCount').textContent=items.length+' STORES ↗';document.getElementById('shopListItems').innerHTML=items.map(x=>'<button class="shop-list-item" type="button" data-shop-id="'+String(x.id).replace(/[^a-z0-9_-]/gi,'')+'"><span><strong>'+String(x.name).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</strong><small>'+String(x.area||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+' · '+(x.genres||[]).join(' / ')+'</small></span><em>'+(x.mapVerified?'VIEW ↗':'LOCATION CHECK')+'</em></button>').join('');document.querySelectorAll('.shop-list-item').forEach(b=>b.onclick=()=>{const x=shops.find(y=>y.id===b.dataset.shopId);if(!x)return;document.getElementById('shopListPanel').classList.remove('open');map.easeTo({center:[x.lng,x.lat],zoom:14.4,pitch:0,bearing:0,duration:850});setTimeout(()=>openShopCard(x,[x.lng,x.lat]),900)})}
 document.getElementById('shopListToggle').onclick=()=>{renderShopList();document.getElementById('shopListPanel').classList.toggle('open')};document.getElementById('shopListClose').onclick=()=>document.getElementById('shopListPanel').classList.remove('open');
-function positionGenreKey(){const p=document.getElementById('searchpanel'),k=document.getElementById('genreKey');if(!p||!k)return;k.style.top=(p.offsetTop+p.offsetHeight+8)+'px';}window.addEventListener('resize',positionGenreKey);if(window.innerWidth>600){document.getElementById('searchpanel').classList.remove('collapsed');document.getElementById('panelarrow').textContent='－';}drawFilters();document.getElementById('paneltoggle').onclick=()=>{const p=document.getElementById('searchpanel');p.classList.toggle('collapsed');document.getElementById('panelarrow').textContent=p.classList.contains('collapsed')?'＋':'－';requestAnimationFrame(positionGenreKey);setTimeout(positionGenreKey,220)};function openShopCard(s,lngLat){const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));const gallery=s.gallery?'<div class="shop-gallery">'+s.gallery.map((src,i)=>'<a href="'+esc(src)+'" target="_blank" rel="noopener"><img src="'+esc(src)+'" alt="'+esc(s.name)+' store photo '+(i+1)+'" loading="lazy"></a>').join('')+'</div><div class="shop-gallery-credit">'+esc(s.galleryCredit||'')+'</div>':'';const profile=s.profile?'<section class="shop-profile"><div class="shop-profile-label">THE STORE · KYOTO</div><p>'+esc(s.profile)+'</p>'+(s.highlights?.length?'<div class="shop-profile-points">'+s.highlights.map(g=>'<span>'+esc(g)+'</span>').join('')+'</div>':'')+'<small>'+esc(s.profileNote||'')+'</small></section>':'';const rows=[['ADDRESS',s.address],['HOURS',s.hours],['PHONE',s.phone]].filter(x=>x[1]).map(x=>'<div class="shop-info-row"><span>'+x[0]+'</span><b>'+esc(x[1])+'</b></div>').join('');const html='<div class="shop-card"><div class="shop-card-kicker">VINYL DIG · KYOTO RECORD GUIDE</div><div class="shop-card-title">'+esc(s.name)+'</div><div class="shop-card-area">'+esc(s.area)+'</div>'+gallery+profile+'<div class="shop-section-label">GENRE SELECTION</div><div class="shop-card-genres">'+(s.genres||[]).map(g=>'<span>'+esc(g)+'</span>').join('')+'</div><div class="shop-section-label">VISIT INFORMATION</div><div class="shop-info-list">'+rows+'</div><div class="shop-card-source">INFORMATION SOURCE · '+esc(s.source||'')+'</div><a class="shop-card-link" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+s.address)+'" target="_blank" rel="noopener">OPEN IN GOOGLE MAPS ↗</a><a class="shop-card-link" href="'+esc(s.url)+'" target="_blank" rel="noopener">SHOP INFORMATION ↗</a>'+'</div>';map.easeTo({center:lngLat,duration:320});setTimeout(()=>new maplibregl.Popup({maxWidth:'320px',closeButton:true,closeOnClick:false,closeOnMove:false,anchor:'bottom',offset:14}).setLngLat(lngLat).setHTML(html).addTo(map),340)}
+function positionGenreKey(){const p=document.getElementById('searchpanel'),k=document.getElementById('genreKey');if(!p||!k)return;k.style.top=(p.offsetTop+p.offsetHeight+8)+'px';}window.addEventListener('resize',positionGenreKey);if(window.innerWidth>600){document.getElementById('searchpanel').classList.remove('collapsed');document.getElementById('panelarrow').textContent='－';}drawFilters();document.getElementById('paneltoggle').onclick=()=>{const p=document.getElementById('searchpanel');p.classList.toggle('collapsed');document.getElementById('panelarrow').textContent=p.classList.contains('collapsed')?'＋':'－';requestAnimationFrame(positionGenreKey);setTimeout(positionGenreKey,220)};function openShopCard(s,lngLat){const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));const gallery=s.gallery?'<div class="shop-gallery">'+s.gallery.map((src,i)=>'<a href="'+esc(src)+'" target="_blank" rel="noopener"><img src="'+esc(src)+'" alt="'+esc(s.name)+' store photo '+(i+1)+'" loading="lazy"></a>').join('')+'</div><div class="shop-gallery-credit">'+esc(s.galleryCredit||'')+'</div>':'';const profile=s.profile?'<section class="shop-profile"><div class="shop-profile-label">THE STORE · KYOTO</div><p>'+esc(s.profile)+'</p>'+(s.highlights?.length?'<div class="shop-profile-points">'+s.highlights.map(g=>'<span>'+esc(g)+'</span>').join('')+'</div>':'')+'<small>'+esc(s.profileNote||'')+'</small></section>':'';const rows=[['ADDRESS',s.address],['HOURS',s.hours],['PHONE',s.phone]].filter(x=>x[1]).map(x=>'<div class="shop-info-row"><span>'+x[0]+'</span><b>'+esc(x[1])+'</b></div>').join('');const html='<div class="shop-card"><div class="shop-card-kicker">VINYL DIG · KYOTO RECORD GUIDE</div><div class="shop-card-title">'+esc(s.name)+'</div><button class="shop-favorite-action" type="button" data-vd-favorite="'+esc(s.id)+'">'+(vdFavorites.has(s.id)?'★ FAVORITED':'☆ ADD TO FAVORITES')+'</button><div class="shop-card-area">'+esc(s.area)+'</div>'+gallery+profile+'<div class="shop-section-label">GENRE SELECTION</div><div class="shop-card-genres">'+(s.genres||[]).map(g=>'<span>'+esc(g)+'</span>').join('')+'</div><div class="shop-section-label">VISIT INFORMATION</div><div class="shop-info-list">'+rows+'</div><div class="shop-card-source">INFORMATION SOURCE · '+esc(s.source||'')+'</div><a class="shop-card-link" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+s.address)+'" target="_blank" rel="noopener">OPEN IN GOOGLE MAPS ↗</a><a class="shop-card-link" href="'+esc(s.url)+'" target="_blank" rel="noopener">SHOP INFORMATION ↗</a>'+'</div>';map.easeTo({center:lngLat,duration:320});setTimeout(()=>new maplibregl.Popup({maxWidth:'320px',closeButton:true,closeOnClick:false,closeOnMove:false,anchor:'bottom',offset:14}).setLngLat(lngLat).setHTML(html).addTo(map),340)}
 map.on('click',['shop-points','shop-vinyl','shop-vinyl-hole'],e=>{const p=e.features[0].properties;const s=shops.find(x=>x.id===p.id);if(s)openShopCard(s,e.lngLat)});
 document.getElementById('digRoulette').onclick=()=>{const query=document.getElementById('q').value.trim().toLowerCase();const eligible=shops.filter(s=>s.mapVerified&&(selected==='ALL'||s.genres.includes(selected))&&(!query||(s.name+' '+s.area+' '+s.address).toLowerCase().includes(query)));const btn=document.getElementById('digRoulette'),disc=document.getElementById('rouletteDisc'),result=document.getElementById('rouletteResult');if(!eligible.length){result.textContent='この条件で地図表示できるショップがありません。検索条件を変えてみて。';result.classList.add('show');return}btn.disabled=true;disc.classList.remove('spinning');void disc.offsetWidth;disc.classList.add('spinning');result.textContent='SHUFFLING THE CRATES…';result.classList.add('show');setTimeout(()=>{const s=eligible[Math.floor(Math.random()*eligible.length)];disc.classList.remove('spinning');btn.disabled=false;result.textContent='TODAY’S DIG  ✦  '+s.name;map.easeTo({center:[s.lng,s.lat],zoom:15.2,pitch:0,bearing:0,duration:1500});setTimeout(()=>openShopCard(s,[s.lng,s.lat]),1550)},1400)};
+
+/* VINYL DIG shared account + cloud favorites */
+const VD_SUPABASE_URL='https://jogisbfsyjeqxduaebhy.supabase.co';
+const VD_SUPABASE_KEY='sb_publishable_pSkU62wy-HysJsXveZL8TQ_zrE7XYHE';
+let vdDb=null,vdSession=null,vdFavorites=new Set(),vdFavoriteOnly=false;
+const vdMapId=location.pathname.includes('/tokyo/')?'tokyo':'kyoto';
+const vdEl=id=>document.getElementById(id);
+function vdMessage(t){vdEl('vdAuthMessage').textContent=t;}
+async function vdInit(){
+ if(!window.supabase?.createClient) throw new Error('認証ライブラリを読み込めませんでした。');
+ vdDb=window.supabase.createClient(VD_SUPABASE_URL,VD_SUPABASE_KEY);
+ const {data,error}=await vdDb.auth.getSession(); if(error) throw error; vdSession=data.session;
+ vdDb.auth.onAuthStateChange((_event,session)=>{vdSession=session;setTimeout(vdRefresh,0);});
+ await vdRefresh();
+}
+async function vdRefresh(){
+ vdEl('vdAccountStatus').textContent=vdSession?'SIGNED IN · '+vdSession.user.email:'MY VINYL DIG';
+ vdEl('vdSignIn').style.display=vdSession?'none':'inline-block';
+ vdEl('vdSignUp').style.display=vdSession?'none':'inline-block';
+ vdEl('vdSignOut').style.display=vdSession?'inline-block':'none';
+ vdFavorites.clear();
+ if(vdSession){
+  const {data,error}=await vdDb.from('shop_favorites').select('shop_id').eq('user_id',vdSession.user.id).eq('map_id',vdMapId);
+  if(error){vdMessage('お気に入りを読み込めません: '+error.message);} else {data.forEach(x=>vdFavorites.add(x.shop_id));vdMessage('ログイン中。お気に入り '+vdFavorites.size+' 店舗を同期しました。');}
+ } else vdMessage('MY COLLECTION / DJ MY ROOMと同じメールアドレス・パスワードでログインしてください。');
+ if(typeof renderShopList==='function'&&vdEl('shopListPanel')?.classList.contains('open'))renderShopList();
+}
+async function vdAuth(mode){
+ const email=vdEl('vdEmail').value.trim(),password=vdEl('vdPassword').value;
+ if(!email||!password){vdMessage('メールアドレスとパスワードを入力してください。');return;}
+ if(mode==='signup'&&password.length<8){vdMessage('パスワードは8文字以上にしてください。');return;}
+ vdEl('vdSignIn').disabled=vdEl('vdSignUp').disabled=true;
+ try{
+  const r=mode==='signup'?await vdDb.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0]}}):await vdDb.auth.signInWithPassword({email,password});
+  if(r.error)throw r.error;
+  if(mode==='signup'&&!r.data.session)vdMessage('確認メールを送信しました。メール内のリンクを開いてください。');
+  else {vdSession=r.data.session;await vdRefresh();}
+ }catch(e){vdMessage('認証エラー: '+e.message);}
+ finally{vdEl('vdSignIn').disabled=vdEl('vdSignUp').disabled=false;}
+}
+vdEl('vdAccountButton').onclick=()=>vdEl('vdAuthPanel').classList.toggle('open');
+vdEl('vdSignIn').onclick=()=>vdAuth('signin');vdEl('vdSignUp').onclick=()=>vdAuth('signup');
+vdEl('vdSignOut').onclick=async()=>{const {error}=await vdDb.auth.signOut();if(error)vdMessage(error.message);};
+async function vdToggleFavorite(shopId){
+ if(!vdSession){vdEl('vdAuthPanel').classList.add('open');vdMessage('お気に入り登録にはMY VINYL DIGへのログインが必要です。');return;}
+ const active=vdFavorites.has(shopId);
+ try{
+  if(active){const {error}=await vdDb.from('shop_favorites').delete().eq('user_id',vdSession.user.id).eq('map_id',vdMapId).eq('shop_id',shopId);if(error)throw error;vdFavorites.delete(shopId);}
+  else {const {error}=await vdDb.from('shop_favorites').insert({user_id:vdSession.user.id,map_id:vdMapId,shop_id:shopId});if(error)throw error;vdFavorites.add(shopId);}
+  vdMessage('お気に入り '+vdFavorites.size+' 店舗を保存しました。');
+  const b=document.querySelector('[data-vd-favorite="'+CSS.escape(shopId)+'"]');if(b)b.textContent=vdFavorites.has(shopId)?'★ FAVORITED':'☆ ADD TO FAVORITES';
+  if(vdFavoriteOnly&&typeof renderShopList==='function')renderShopList();
+ }catch(e){vdMessage('保存できませんでした: '+e.message);}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vd-favorite]');if(b){e.preventDefault();e.stopPropagation();vdToggleFavorite(b.dataset.vdFavorite);}});
+const vdFavToggle=document.createElement('button');vdFavToggle.id='vdFavoritesToggle';vdFavToggle.type='button';vdFavToggle.textContent='☆ MY FAVORITES';vdFavToggle.onclick=()=>{if(!vdSession){vdEl('vdAuthPanel').classList.add('open');vdMessage('お気に入り一覧を見るにはログインしてください。');return;}vdFavoriteOnly=!vdFavoriteOnly;vdFavToggle.textContent=vdFavoriteOnly?'★ SHOW ALL SHOPS':'☆ MY FAVORITES';renderShopList();vdEl('shopListPanel').classList.add('open');};
+vdEl('searchpanel').appendChild(vdFavToggle);
+vdInit().catch(e=>{console.error('[VINYL DIG favorites]',e);vdMessage('認証接続に失敗しました: '+e.message);});
+
 </script>
 </body></html>
