@@ -288,6 +288,12 @@ function vdMessage(t){vdEl('vdAuthMessage').textContent=t;}
 async function vdInit(){
  if(!window.supabase?.createClient) throw new Error('認証ライブラリを読み込めませんでした。');
  vdDb=window.supabase.createClient(VD_SUPABASE_URL,VD_SUPABASE_KEY);
+ const handoffToken=new URLSearchParams(location.hash.replace(/^#/,'')).get('token_hash');
+ if(handoffToken){
+  history.replaceState(null,document.title,location.pathname+location.search);
+  const handoffResult=await vdDb.auth.verifyOtp({token_hash:handoffToken,type:'magiclink'});
+  if(handoffResult.error) throw new Error('共通ログインを引き継げませんでした。もう一度MY RECORD COLLECTIONから開いてください。');
+ }
  const {data,error}=await vdDb.auth.getSession(); if(error) throw error; vdSession=data.session;
  vdDb.auth.onAuthStateChange((_event,session)=>{vdSession=session;setTimeout(vdRefresh,0);});
  await vdRefresh();
