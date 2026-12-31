@@ -389,11 +389,27 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
     link.style.textDecoration='underline';
     nav.append(status,link);
   };
+  async function renderValidated(session) {
+    if (!session) { render(null); return; }
+    const {data,error}=await client.auth.getUser(session.access_token);
+    const valid=!error && data.user && data.user.id===session.user.id;
+    if (!valid) {
+      await client.auth.signOut({scope:'local'});
+      render(null);
+      return;
+    }
+    render(session);
+  }
   try {
     const {data,error}=await client.auth.getSession();
     if(error) throw error;
-    render(data.session);
-    client.auth.onAuthStateChange((_event,session)=>render(session));
+    await renderValidated(data.session);
+    client.auth.onAuthStateChange((_event,session)=> {
+      setTimeout(()=>renderValidated(session).catch(error=>{
+        nav.textContent='MY VINYL DIG · SESSION UNAVAILABLE';
+        console.warn('[VINYL DIG WORLD session validation]',error);
+      }),0);
+    });
   } catch(error) {
     nav.textContent='MY VINYL DIG · SESSION UNAVAILABLE';
     console.warn('[VINYL DIG WORLD auth status]',error);
