@@ -364,5 +364,42 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
  });
 })();
 </script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* VINYL DIG shared session indicator — central auth preparation */
+(async function(){
+  const nav=document.querySelector('header .nav');
+  if(!nav || !window.supabase?.createClient) return;
+  const loginUrl='https://vinyldigstore.com/';
+  const client=window.supabase.createClient(
+    'https://jogisbfsyjeqxduaebhy.supabase.co',
+    'sb_publishable_pSkU62wy-HysJsXveZL8TQ_zrE7XYHE'
+  );
+  const render=(session)=>{
+    nav.replaceChildren();
+    const status=document.createElement('span');
+    status.textContent=session ? 'MY VINYL DIG · SIGNED IN' : 'MY VINYL DIG · GUEST';
+    status.setAttribute('aria-live','polite');
+    const link=document.createElement('a');
+    link.href=loginUrl;
+    link.textContent=session ? 'ACCOUNT' : 'LOGIN';
+    link.style.marginLeft='14px';
+    link.style.color='var(--accent)';
+    link.style.textDecoration='underline';
+    nav.append(status,link);
+  };
+  try {
+    const {data,error}=await client.auth.getSession();
+    if(error) throw error;
+    render(data.session);
+    client.auth.onAuthStateChange((_event,session)=>render(session));
+  } catch(error) {
+    nav.textContent='MY VINYL DIG · SESSION UNAVAILABLE';
+    console.warn('[VINYL DIG WORLD auth status]',error);
+  }
+})();
+</script>
+
 </body>
 </html>
