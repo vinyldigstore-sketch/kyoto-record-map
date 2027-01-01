@@ -400,6 +400,52 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
     }
     render(session);
   }
+  const parentOrigin = 'https://vinyldigstore.com';
+  const target = 'world-map';
+  let applyingCentralSession = false;
+  let centralSessionApplied = false;
+  const reply = (payload) => window.parent.postMessage({ target, ...payload }, parentOrigin);
+  const handleCentralSessionMessage = async (event) => {
+    if (event.origin !== parentOrigin || event.source !== window.parent) return;
+    const message = event.data || {};
+    if (message.target !== target) return;
+    if (message.type === 'VD_CENTRAL_AUTH_PING') {
+      reply({ type: 'VD_CENTRAL_AUTH_READY' });
+      return;
+    }
+    if (message.type !== 'VD_CENTRAL_AUTH_SESSION' || applyingCentralSession || centralSessionApplied) return;
+
+    const accessToken = message.session?.access_token;
+    const refreshToken = message.session?.refresh_token;
+    if (typeof accessToken !== 'string' || typeof refreshToken !== 'string') {
+      reply({ type: 'VD_CENTRAL_AUTH_RESULT', ok: false, reason: 'invalid_payload' });
+      return;
+    }
+
+    applyingCentralSession = true;
+    try {
+      const { data, error: setSessionError } = await client.auth.setSession({
+        access_token: accessToken,
+        refresh_token: refreshToken,
+      });
+      if (setSessionError || !data.session) throw setSessionError || new Error('No session returned');
+      const verified = await client.auth.getUser(data.session.access_token);
+      if (verified.error || !verified.data.user || verified.data.user.id !== data.session.user.id) {
+        throw verified.error || new Error('Session validation failed');
+      }
+      await renderValidated(data.session);
+      centralSessionApplied = true;
+      reply({ type: 'VD_CENTRAL_AUTH_RESULT', ok: true, user_id: data.session.user.id });
+    } catch (error) {
+      console.warn('[VINYL DIG WORLD central session handoff] Session could not be restored.');
+      reply({ type: 'VD_CENTRAL_AUTH_RESULT', ok: false, reason: 'session_rejected' });
+    } finally {
+      applyingCentralSession = false;
+    }
+  };
+  window.addEventListener('message', handleCentralSessionMessage);
+  reply({ type: 'VD_CENTRAL_AUTH_READY' });
+
   try {
     const {data,error}=await client.auth.getSession();
     if(error) throw error;
