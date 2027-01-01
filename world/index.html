@@ -186,8 +186,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display
     </section>
 
     <section class="cities" aria-label="都市を選択">
-      <a class="city active" href="../" data-city-card="kyoto"><div><small>日本 / 旗艦マップ</small><h3>KYOTO</h3><p>VINYL DIGの原点となるマップ。</p></div><div class="status">京都マップを見る ↗</div></a>
-      <a class="city" href="./tokyo/" data-city-card="tokyo"><div><small>日本</small><h3>TOKYO</h3><p>120店舗を掲載。ピン位置を順次確認中。</p></div><div class="status">東京マップを開く ↗</div></a>
+      <a class="city active" href="../" target="_blank" rel="noopener noreferrer" data-city-card="kyoto"><div><small>日本 / 旗艦マップ</small><h3>KYOTO</h3><p>VINYL DIGの原点となるマップ。</p></div><div class="status">京都マップを見る ↗</div></a>
+      <a class="city" href="./tokyo/" target="_blank" rel="noopener noreferrer" data-city-card="tokyo"><div><small>日本</small><h3>TOKYO</h3><p>120店舗を掲載。ピン位置を順次確認中。</p></div><div class="status">東京マップを開く ↗</div></a>
       <button class="city" type="button" data-city-card="paris" aria-pressed="false"><div><small>フランス</small><h3>PARIS</h3><p>独立系ショップと街の音楽を紹介。</p></div><div class="status">近日公開</div></button>
       <button class="city" type="button" data-city-card="new-york" aria-pressed="false"><div><small>アメリカ</small><h3>NEW YORK</h3><p>ディギングカルチャーが息づく街。</p></div><div class="status">COMING SOON</div></button>
       <button class="city" type="button" data-city-card="london" aria-pressed="false"><div><small>イギリス</small><h3>LONDON</h3><p>音楽のルーツと新しい波を探る。</p></div><div class="status">COMING SOON</div></button>
@@ -243,7 +243,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
         const el=document.createElement(live?"a":"button");
         el.className="city"+(city.id==="kyoto"?" active":"");
         el.dataset.cityCard=city.id;
-        if(live){el.href=cityLinks[city.id];}else{el.type="button";el.setAttribute("aria-pressed","false");}
+        if(live){el.href=cityLinks[city.id];el.target="_blank";el.rel="noopener noreferrer";}else{el.type="button";el.setAttribute("aria-pressed","false");}
         const body=document.createElement("div"),small=document.createElement("small"),h=document.createElement("h3"),p=document.createElement("p"),status=document.createElement("div");
         small.textContent=meta[0];h.textContent=({kyoto:"KYOTO",tokyo:"TOKYO",paris:"PARIS","new-york":"NEW YORK",london:"LONDON",berlin:"BERLIN"}[city.id]||String(city.name).toUpperCase());p.textContent=meta[1];status.className="status";status.textContent=meta[2];
         body.append(small,h,p);el.append(body,status);container.append(el);
@@ -273,10 +273,14 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
  function openCityMap(city){
   const path=cityMapPaths[city.name];
   const detail=document.getElementById("city-detail");
+  if(path){
+    /* Open the standalone city map as a top-level page so browser geolocation/GPS permission works. */
+    window.open(new URL(path,window.location.href).href,"_blank","noopener,noreferrer");
+    return;
+  }
   globe.pointOfView({lat:city.lat,lng:city.lng,altitude:0.72},1500);
   stage.classList.add("is-entering-city");
-  if(path){window.setTimeout(()=>{window.location.href=path;},1650);}
-  else{window.setTimeout(()=>{stage.classList.remove("is-entering-city");if(detail){detail.innerHTML="<strong>"+city.name+"</strong>レコードショップマップは公開準備中です。調査が完了次第、この都市のマップを公開します。";}},1500);}
+  window.setTimeout(()=>{stage.classList.remove("is-entering-city");if(detail){detail.innerHTML="<strong>"+city.name+"</strong>レコードショップマップは公開準備中です。調査が完了次第、この都市のマップを公開します。";}},1500);
  }
  const links=[
   {startLat:35.0116,startLng:135.7681,endLat:35.6762,endLng:139.6503},
