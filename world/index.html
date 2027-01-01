@@ -639,7 +639,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
    let inventory=[];
    try{const {data,error}=await db.from('record_shop_inventory').select('map_id,shop_id,shop_name,shop_address,shop_map_url,purchase_url,availability_status,checked_at').eq('record_id',record.id).eq('is_published',true).order('map_id');if(error)throw error;inventory=data||[];}
    catch(error){console.warn('[VINYL DIG WORLD inventory lookup]',error);}
-   results.appendChild(renderRecord(record,inventory));
+   results.appendChild(await renderRecord(record,inventory));
   }
  });
 })();
