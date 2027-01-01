@@ -595,7 +595,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
    info.innerHTML='<strong>'+esc(site.name)+'</strong><small>'+esc(site.city==='kyoto'?'KYOTO':'TOKYO')+(site.area?' · '+esc(site.area):'')+'</small>';
    const actions=document.createElement('div');actions.className='finder-shop-links';
    const search=document.createElement('a');
-   const host=new URL(site.url).hostname.replace(/^www\\./,'');
+   const host=new URL(site.url).hostname.replace(/^www\./,'');
    search.href='https://www.google.com/search?q='+encodeURIComponent('site:'+host+' "'+query+'"');
    search.target='_blank';search.rel='noopener';search.textContent='この店舗のサイト内を検索 ↗';
    actions.appendChild(search);
@@ -616,10 +616,10 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
     const response=await fetch(source.url,{cache:'no-store'});if(!response.ok)continue;
     const html=await response.text();
     if(source.city==='kyoto'){
-     const re=/\\{id:'([^']+)',name:'([^']+)',area:'([^']*)'[\\s\\S]*?url:'(https?:[^']*)'/g;let match;
+     const re=/\{id:'([^']+)',name:'([^']+)',area:'([^']*)'[\s\S]*?url:'(https?:[^']*)'/g;let match;
      while((match=re.exec(html))!==null)shopSitesCache.push({city:source.city,id:match[1],name:match[2],area:match[3],url:match[4]});
     }else{
-     const re=/"id"\\s*:\\s*"([^"]+)"[\\s\\S]*?"name"\\s*:\\s*"([^"]+)"[\\s\\S]*?"area"\\s*:\\s*"([^"]*)"[\\s\\S]*?"url"\\s*:\\s*"(https?:[^"]*)"/g;let match;
+     const re=/"id"\s*:\s*"([^"]+)"[\s\S]*?"name"\s*:\s*"([^"]+)"[\s\S]*?"area"\s*:\s*"([^"]*)"[\s\S]*?"url"\s*:\s*"(https?:[^"]*)"/g;let match;
      while((match=re.exec(html))!==null)shopSitesCache.push({city:source.city,id:match[1],name:match[2],area:match[3],url:match[4]});
     }
    }catch(error){console.warn('[VINYL DIG shop site discovery]',source.city,error);}
