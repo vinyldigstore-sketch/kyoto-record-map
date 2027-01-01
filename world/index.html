@@ -381,13 +381,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
     const status=document.createElement('span');
     status.textContent=session ? 'MY VINYL DIG · SIGNED IN' : 'MY VINYL DIG · GUEST';
     status.setAttribute('aria-live','polite');
-    const link=document.createElement('a');
-    link.href=loginUrl;
-    link.textContent=session ? 'ACCOUNT' : 'LOGIN';
-    link.style.marginLeft='14px';
-    link.style.color='var(--accent)';
-    link.style.textDecoration='underline';
-    nav.append(status,link);
+    nav.append(status);
   };
   async function renderValidated(session) {
     if (!session) { render(null); return; }
