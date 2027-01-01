@@ -180,6 +180,7 @@ h1{font-size:clamp(34px,4.4vw,56px);line-height:1.18;letter-spacing:-.035em;marg
 .finder-status.is-stock{color:#a9c69b}
 .finder-status.is-muted{color:#999587}
 .finder-count{font-size:9px;color:#a9a194;margin:0 0 2px}.finder-site-list{display:grid;gap:7px}.finder-site-list .finder-shop{padding:9px 10px}.finder-site-list .finder-shop-links a{font-size:8px}
+.finder-filter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:2px 0 4px}.finder-filter input,.finder-filter select{box-sizing:border-box;min-width:0;width:100%;padding:10px 11px;border:1px solid rgba(216,183,121,.3);border-radius:0;background:#11120f;color:#eee8dc;font:11px Arial,sans-serif}.finder-filter-count{font-size:9px;color:#aaa194;letter-spacing:.06em;margin:0 0 3px}
 @media(max-width:760px){.record-finder{margin:48px 0 56px;padding:22px 16px}.finder-heading h2{font-size:22px}.finder-heading p{font-size:10px}.finder-search input{padding:13px 11px;font-size:12px}.finder-search button{padding:0 13px;font-size:9px}.finder-result{grid-template-columns:1fr;gap:12px}.finder-shops{grid-column:auto}.finder-shop{align-items:flex-start;flex-direction:column}.finder-shop-links{justify-content:flex-start}.finder-mark{font-size:8px}}
 
 </style>
@@ -586,11 +587,18 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
    });
   }
   const siteTitle=document.createElement('div');siteTitle.className='finder-shops-title';siteTitle.textContent='SEARCH EACH SHOP WEBSITE · KYOTO / TOKYO';shops.appendChild(siteTitle);
+  const filter=document.createElement('div');filter.className='finder-filter';
+  const shopSearch=document.createElement('input');shopSearch.type='search';shopSearch.placeholder='店舗名・エリアで絞り込む';shopSearch.setAttribute('aria-label','店舗名・エリアで絞り込む');
+  const citySelect=document.createElement('select');citySelect.setAttribute('aria-label','都市で絞り込む');citySelect.innerHTML='<option value="all">ALL CITIES</option><option value="kyoto">KYOTO</option><option value="tokyo">TOKYO</option>';
+  filter.append(shopSearch,citySelect);shops.appendChild(filter);
+  const filterCount=document.createElement('div');filterCount.className='finder-filter-count';shops.appendChild(filterCount);
   const siteList=document.createElement('div');siteList.className='finder-site-list';
   const query=record.artist+' '+record.album;
   const sites=await loadShopSites();
+  const shopRows=[];
   sites.forEach(site=>{
    const row=document.createElement('div');row.className='finder-shop';
+   row.dataset.city=site.city;row.dataset.search=(site.name+' '+(site.area||'')).toLocaleLowerCase();
    const info=document.createElement('div');
    info.innerHTML='<strong>'+esc(site.name)+'</strong><small>'+esc(site.city==='kyoto'?'KYOTO':'TOKYO')+(site.area?' · '+esc(site.area):'')+'</small>';
    const actions=document.createElement('div');actions.className='finder-shop-links';
@@ -601,8 +609,17 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
    actions.appendChild(search);
    const official=document.createElement('a');official.href=site.url;official.target='_blank';official.rel='noopener';official.textContent='公式サイト ↗';actions.appendChild(official);
    const map=document.createElement('a');map.href=(cityMap[site.city]||cityMap.kyoto)+'?shop='+encodeURIComponent(site.id);map.target='_blank';map.rel='noopener';map.textContent='地図 ↗';actions.appendChild(map);
-   row.append(info,actions);siteList.appendChild(row);
+   row.append(info,actions);siteList.appendChild(row);shopRows.push(row);
   });
+  const applyShopFilter=()=>{
+   const term=shopSearch.value.trim().toLocaleLowerCase(),city=citySelect.value;let visible=0;
+   shopRows.forEach(row=>{const show=(city==='all'||row.dataset.city===city)&&(!term||row.dataset.search.includes(term));row.hidden=!show;if(show)visible++;});
+   filterCount.textContent=visible+' / '+shopRows.length+' STORES';
+   let empty=siteList.querySelector('.finder-no-match');
+   if(!visible&&!empty){empty=document.createElement('div');empty.className='finder-status is-muted finder-no-match';empty.textContent='該当する店舗がありません。都市や検索語を変更してください。';siteList.appendChild(empty);}
+   if(visible&&empty)empty.remove();
+  };
+  shopSearch.addEventListener('input',applyShopFilter);citySelect.addEventListener('change',applyShopFilter);applyShopFilter();
   shops.appendChild(siteList);
   card.appendChild(shops);return card;
  }
