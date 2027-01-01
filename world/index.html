@@ -619,7 +619,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
  async function checkAdmin(session){
   panel.classList.remove('is-authorized');
   if(!session?.access_token)return;
-  try{const {data,error}=await db.auth.getUser(session.access_token);if(error||!data.user?.email||data.user.email.trim().toLowerCase()!=='vinyldigstore@gmail.com')return;panel.classList.add('is-authorized');}
+  try{const {data,error}=await db.functions.invoke('record-shop-admin',{body:{action:'verify'}});if(error||data?.success!==true||data?.administrator!==true)return;panel.classList.add('is-authorized');}
   catch(_){panel.classList.remove('is-authorized');}
  }
  try{
