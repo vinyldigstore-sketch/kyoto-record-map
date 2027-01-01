@@ -404,16 +404,17 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   const target = 'world-map';
   let applyingCentralSession = false;
   let centralSessionApplied = false;
+  let authInitialized = false;
   const reply = (payload) => window.parent.postMessage({ target, ...payload }, parentOrigin);
   const handleCentralSessionMessage = async (event) => {
     if (event.origin !== parentOrigin || event.source !== window.parent) return;
     const message = event.data || {};
     if (message.target !== target) return;
     if (message.type === 'VD_CENTRAL_AUTH_PING') {
-      reply({ type: 'VD_CENTRAL_AUTH_READY' });
+      if (authInitialized) reply({ type: 'VD_CENTRAL_AUTH_READY' });
       return;
     }
-    if (message.type !== 'VD_CENTRAL_AUTH_SESSION' || applyingCentralSession || centralSessionApplied) return;
+    if (message.type !== 'VD_CENTRAL_AUTH_SESSION' || !authInitialized || applyingCentralSession || centralSessionApplied) return;
 
     const accessToken = message.session?.access_token;
     const refreshToken = message.session?.refresh_token;
@@ -444,7 +445,6 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
     }
   };
   window.addEventListener('message', handleCentralSessionMessage);
-  reply({ type: 'VD_CENTRAL_AUTH_READY' });
 
   try {
     const {data,error}=await client.auth.getSession();
@@ -459,6 +459,9 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   } catch(error) {
     nav.textContent='MY VINYL DIG · SESSION UNAVAILABLE';
     console.warn('[VINYL DIG WORLD auth status]',error);
+  } finally {
+    authInitialized = true;
+    reply({ type: 'VD_CENTRAL_AUTH_READY' });
   }
 })();
 </script>
