@@ -568,7 +568,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
     info.innerHTML='<strong>'+esc(item.shop_name)+'</strong><small>'+esc(item.map_id==='kyoto'?'KYOTO':'TOKYO')+(item.shop_address?' · '+esc(item.shop_address):'')+(item.checked_at?' · 確認 '+esc(new Date(item.checked_at).toLocaleDateString('ja-JP')):'')+'</small>';
     info.appendChild(stock);row.appendChild(info);
     const actions=document.createElement('div');actions.className='finder-shop-links';
-    const mapLink=document.createElement('a');mapLink.href=item.shop_map_url||cityMap[item.map_id]||cityMap.kyoto;mapLink.target='_blank';mapLink.rel='noopener';mapLink.textContent='マップで店舗を見る ↗';actions.appendChild(mapLink);
+    const mapLink=document.createElement('a');mapLink.href=item.shop_map_url||((cityMap[item.map_id]||cityMap.kyoto)+'?shop='+encodeURIComponent(item.shop_id));mapLink.target='_blank';mapLink.rel='noopener';mapLink.textContent='マップで店舗を見る ↗';actions.appendChild(mapLink);
     if(item.purchase_url){const buy=document.createElement('a');buy.href=item.purchase_url;buy.target='_blank';buy.rel='noopener';buy.textContent='購入ページ ↗';actions.appendChild(buy);}
     row.appendChild(actions);shops.appendChild(row);
    });
