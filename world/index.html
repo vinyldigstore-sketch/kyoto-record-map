@@ -148,6 +148,40 @@ h1{font-size:clamp(34px,4.4vw,56px);line-height:1.18;letter-spacing:-.035em;marg
 .cities>.city small,.cities>.city h3,.cities>.city p,.cities>.city .status{
  display:block;width:100%;text-align:center!important;
 }
+
+/* WORLD MAP RECORD FINDER */
+.record-finder{margin:70px 0 76px;padding:30px 32px 28px;border:1px solid rgba(216,183,121,.34);background:linear-gradient(145deg,rgba(29,31,26,.96),rgba(13,16,14,.98));box-shadow:0 24px 70px rgba(0,0,0,.24)}
+.finder-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.finder-kicker{font-size:8px;letter-spacing:.3em;color:#d8b779}
+.finder-heading h2{font:400 clamp(22px,3vw,32px) Georgia,serif;letter-spacing:.06em;margin:10px 0;color:#f0eadc}
+.finder-heading p{font-size:11px;line-height:1.8;color:#aaa69a;margin:0}
+.finder-mark{font:10px Georgia,serif;letter-spacing:.18em;color:#b8a77e;white-space:nowrap}
+.finder-search{display:flex;gap:0;margin-top:24px;border:1px solid rgba(216,183,121,.48);background:#090d0a}
+.finder-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#f2eee4;padding:15px 16px;font:13px Arial,sans-serif}
+.finder-search input::placeholder{color:#77796f}
+.finder-search button{border:0;border-left:1px solid rgba(216,183,121,.35);background:#b69a63;color:#11150f;padding:0 22px;font-size:10px;letter-spacing:.15em;cursor:pointer}
+.finder-note{font-size:9px;color:#999587;line-height:1.7;margin:12px 0 0}
+.finder-results{display:grid;gap:10px;margin-top:20px}
+.finder-empty{padding:18px 14px;border-top:1px solid rgba(216,183,121,.18);color:#999587;font-size:11px;line-height:1.8}
+.finder-result{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:17px 15px;border:1px solid rgba(216,183,121,.2);background:rgba(255,255,255,.018)}
+.finder-record{min-width:0}
+.finder-record small{display:block;color:#c1a46b;font-size:8px;letter-spacing:.2em;margin-bottom:6px}
+.finder-record h3{font:400 19px Georgia,serif;color:#f0eadc;margin:0 0 4px}
+.finder-record p{font-size:10px;color:#aaa69a;margin:0;line-height:1.7;overflow-wrap:anywhere}
+.finder-record a,.finder-shop a{display:inline-block;margin-top:10px;color:#d8b779;font-size:9px;letter-spacing:.08em;text-decoration:underline;text-underline-offset:3px}
+.finder-shops{grid-column:1/-1;border-top:1px solid rgba(216,183,121,.15);padding-top:12px;display:grid;gap:8px}
+.finder-shops-title{font-size:8px;letter-spacing:.2em;color:#c1a46b}
+.finder-shop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 10px;background:rgba(0,0,0,.2);border:1px solid rgba(216,183,121,.12)}
+.finder-shop strong{display:block;font:13px Georgia,serif;color:#e8e1d2}
+.finder-shop small{display:block;margin-top:4px;color:#a6a194;font-size:9px;line-height:1.6}
+.finder-shop-links{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.finder-shop-links a{white-space:nowrap;margin:0}
+.finder-status{font-size:9px;color:#c7b68e;line-height:1.6}
+.finder-status.is-stock{color:#a9c69b}
+.finder-status.is-muted{color:#999587}
+.finder-count{font-size:9px;color:#a9a194;margin:0 0 2px}
+@media(max-width:760px){.record-finder{margin:48px 0 56px;padding:22px 16px}.finder-heading h2{font-size:22px}.finder-heading p{font-size:10px}.finder-search input{padding:13px 11px;font-size:12px}.finder-search button{padding:0 13px;font-size:9px}.finder-result{grid-template-columns:1fr;gap:12px}.finder-shops{grid-column:auto}.finder-shop{align-items:flex-start;flex-direction:column}.finder-shop-links{justify-content:flex-start}.finder-mark{font-size:8px}}
+
 </style>
 <style id="vd-hide-visible-scrollbars">
 /* Hide visible scrollbar tracks/thumbs while preserving scrolling */
@@ -178,6 +212,16 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display
         <span class="rotate-hint" aria-hidden="true">ドラッグして地球儀を回転</span>
       </div>
       <div class="map-caption">街の音楽文化を発見し、独立系レコードショップを応援しよう。</div>
+    </section>
+
+    <section class="record-finder" id="record-finder" aria-labelledby="record-finder-title">
+      <div class="finder-heading"><div><div class="finder-kicker">VINYL DIG · RECORD DISCOVERY</div><h2 id="record-finder-title">WORLD MAP RECORD FINDER</h2><p>アルバムを検索して、京都・東京のレコードショップ情報へ。</p></div><span class="finder-mark">01 / FIND</span></div>
+      <form class="finder-search" id="recordFinderForm">
+        <input id="recordFinderQuery" type="search" placeholder="アーティスト名・アルバム名で検索" aria-label="アーティスト名・アルバム名で検索" autocomplete="off">
+        <button type="submit">SEARCH ↗</button>
+      </form>
+      <p class="finder-note">VINYL DIG掲載作品を検索できます。店舗の取扱・在庫は確認できた情報のみ表示します。</p>
+      <div class="finder-results" id="recordFinderResults" aria-live="polite"><div class="finder-empty">作品名やアーティスト名を入力してください。</div></div>
     </section>
 
     <section class="section-head">
@@ -482,5 +526,72 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   setTimeout(schedule,0);setTimeout(schedule,500);setTimeout(schedule,1500);setTimeout(schedule,3000);
 })();
 </script>
+
+<script id="vd-world-record-finder">
+(async function(){
+ const root=document.getElementById('record-finder');
+ if(!root||!window.supabase?.createClient)return;
+ const db=window.supabase.createClient('https://jogisbfsyjeqxduaebhy.supabase.co','sb_publishable_pSkU62wy-HysJsXveZL8TQ_zrE7XYHE');
+ const form=document.getElementById('recordFinderForm'),input=document.getElementById('recordFinderQuery'),results=document.getElementById('recordFinderResults');
+ const esc=(value)=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const cityMap={kyoto:'https://vinyldigstore-sketch.github.io/kyoto-record-map/',tokyo:'https://vinyldigstore-sketch.github.io/kyoto-record-map/world/tokyo/'};
+ const statusLabel={in_stock:'在庫確認済み',previously_carried:'取扱実績あり',out_of_stock:'現在在庫なし',unverified:'取扱情報確認中'};
+ let catalog=[];
+ results.innerHTML='<div class="finder-empty">作品データを読み込んでいます…</div>';
+ try{
+  const {data,error}=await db.from('records').select('id,artist,album,genre,article_url,article_slug,cover_image_url').eq('is_published',true).order('created_at',{ascending:false});
+  if(error)throw error;
+  catalog=data||[];
+  results.innerHTML='<div class="finder-empty">VINYL DIG掲載作品 '+catalog.length+'作品を検索できます。</div>';
+ }catch(error){
+  results.innerHTML='<div class="finder-empty">作品データを読み込めませんでした。時間をおいて再度お試しください。</div>';
+  console.warn('[VINYL DIG WORLD record finder]',error);
+ }
+ function renderRecord(record,inventory){
+  const card=document.createElement('article');card.className='finder-result';
+  const recordBox=document.createElement('div');recordBox.className='finder-record';
+  recordBox.innerHTML='<small>'+esc(record.genre||'VINYL DIG RECORD')+'</small><h3>'+esc(record.artist)+' — '+esc(record.album)+'</h3><p>VINYL DIG · 掲載作品</p>'+(record.article_url?'<a href="'+esc(record.article_url)+'" target="_blank" rel="noopener">記事を読む ↗</a>':'');
+  card.appendChild(recordBox);
+  const shops=document.createElement('div');shops.className='finder-shops';
+  const title=document.createElement('div');title.className='finder-shops-title';title.textContent='KYOTO / TOKYO · SHOP INFORMATION';shops.appendChild(title);
+  if(!inventory.length){
+   const note=document.createElement('div');note.className='finder-status is-muted';note.textContent='この作品の京都・東京での店舗取扱情報は、まだ登録されていません。取扱店がないという意味ではありません。';shops.appendChild(note);
+   const links=document.createElement('div');links.className='finder-shop-links';
+   links.innerHTML='<a href="'+cityMap.kyoto+'" target="_blank" rel="noopener">京都マップを開く ↗</a><a href="'+cityMap.tokyo+'" target="_blank" rel="noopener">東京マップを開く ↗</a>';
+   shops.appendChild(links);
+  }else{
+   inventory.forEach(item=>{
+    const row=document.createElement('div');row.className='finder-shop';
+    const info=document.createElement('div');
+    const state=item.availability_status||'unverified';
+    const stock=document.createElement('span');stock.className='finder-status '+(state==='in_stock'?'is-stock':'is-muted');stock.textContent=statusLabel[state]||'取扱情報確認中';
+    info.innerHTML='<strong>'+esc(item.shop_name)+'</strong><small>'+esc(item.map_id==='kyoto'?'KYOTO':'TOKYO')+(item.shop_address?' · '+esc(item.shop_address):'')+(item.checked_at?' · 確認 '+esc(new Date(item.checked_at).toLocaleDateString('ja-JP')):'')+'</small>';
+    info.appendChild(stock);row.appendChild(info);
+    const actions=document.createElement('div');actions.className='finder-shop-links';
+    const mapLink=document.createElement('a');mapLink.href=item.shop_map_url||cityMap[item.map_id]||cityMap.kyoto;mapLink.target='_blank';mapLink.rel='noopener';mapLink.textContent='マップで店舗を見る ↗';actions.appendChild(mapLink);
+    if(item.purchase_url){const buy=document.createElement('a');buy.href=item.purchase_url;buy.target='_blank';buy.rel='noopener';buy.textContent='購入ページ ↗';actions.appendChild(buy);}
+    row.appendChild(actions);shops.appendChild(row);
+   });
+  }
+  card.appendChild(shops);return card;
+ }
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const query=input.value.trim().toLocaleLowerCase();
+  if(!query){results.innerHTML='<div class="finder-empty">アーティスト名またはアルバム名を入力してください。</div>';return;}
+  const matches=catalog.filter(r=>(r.artist+' '+r.album+' '+(r.genre||'')+' '+(r.article_slug||'')).toLocaleLowerCase().includes(query));
+  results.replaceChildren();
+  if(!matches.length){results.innerHTML='<div class="finder-empty">該当する作品が見つかりませんでした。別の表記でも検索してください。</div>';return;}
+  const count=document.createElement('p');count.className='finder-count';count.textContent=matches.length+'作品が見つかりました';results.appendChild(count);
+  for(const record of matches.slice(0,30)){
+   let inventory=[];
+   try{const {data,error}=await db.from('record_shop_inventory').select('map_id,shop_id,shop_name,shop_address,shop_map_url,purchase_url,availability_status,checked_at').eq('record_id',record.id).eq('is_published',true).order('map_id');if(error)throw error;inventory=data||[];}
+   catch(error){console.warn('[VINYL DIG WORLD inventory lookup]',error);}
+   results.appendChild(renderRecord(record,inventory));
+  }
+ });
+})();
+</script>
+
 </body>
 </html>
