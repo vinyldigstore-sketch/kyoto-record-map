@@ -561,7 +561,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   results.innerHTML='<div class="finder-empty">作品データを読み込めませんでした。時間をおいて再度お試しください。</div>';
   console.warn('[VINYL DIG WORLD record finder]',error);
  }
- function renderRecord(record,inventory){
+ async function renderRecord(record,inventory){
   const card=document.createElement('article');card.className='finder-result';
   const recordBox=document.createElement('div');recordBox.className='finder-record';
   recordBox.innerHTML='<small>'+esc(record.genre||'VINYL DIG RECORD')+'</small><h3>'+esc(record.artist)+' — '+esc(record.album)+'</h3><p>VINYL DIG · 掲載作品</p>'+(record.article_url?'<a href="'+esc(record.article_url)+'" target="_blank" rel="noopener">記事を読む ↗</a>':'');
