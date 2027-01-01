@@ -192,6 +192,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display
 <style id="vd-inventory-admin-style">
 #vd-inventory-admin{display:none;margin:28px 0 34px;padding:22px;border:1px solid #9d895f;background:#171714;color:#f1ede3;border-radius:14px}#vd-inventory-admin.is-authorized{display:block}#vd-inventory-admin h2{font-size:19px;letter-spacing:.08em;margin:0 0 8px}#vd-inventory-admin p{color:#aaa398;font-size:12px;line-height:1.7}#vd-inventory-admin .vd-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#vd-inventory-admin label{display:flex;flex-direction:column;gap:6px;color:#c8b994;font-size:11px;letter-spacing:.04em}#vd-inventory-admin input,#vd-inventory-admin select,#vd-inventory-admin textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #514b3e;border-radius:7px;background:#24231f;color:#f1ede3;font:inherit;font-size:13px}#vd-inventory-admin textarea{min-height:64px;resize:vertical}#vd-inventory-admin .wide{grid-column:1/-1}#vd-inventory-admin button{padding:12px 18px;background:#9d895f;color:#171714;border:0;border-radius:7px;font-weight:700;cursor:pointer}#vd-inventory-admin #vdAdminMessage{margin-top:10px;color:#e0d2b3;min-height:18px}@media(max-width:600px){#vd-inventory-admin{padding:16px}#vd-inventory-admin .vd-admin-grid{grid-template-columns:1fr}#vd-inventory-admin .wide{grid-column:auto}}
 </style>
+<style id="vd-inventory-admin-style">#vd-inventory-admin{display:none;margin:28px 0;padding:22px;border:1px solid #9d895f;background:#171714;color:#f1ede3;border-radius:14px}#vd-inventory-admin.is-authorized{display:block}#vd-inventory-admin h2{font-size:19px;letter-spacing:.08em;margin:0 0 8px}#vd-inventory-admin p{color:#aaa398;font-size:12px;line-height:1.7}#vd-inventory-admin .vd-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#vd-inventory-admin label{display:flex;flex-direction:column;gap:6px;color:#c8b994;font-size:11px}#vd-inventory-admin input,#vd-inventory-admin select,#vd-inventory-admin textarea{box-sizing:border-box;width:100%;padding:11px;border:1px solid #514b3e;border-radius:7px;background:#24231f;color:#f1ede3;font:inherit;font-size:13px}#vd-inventory-admin textarea{min-height:64px}#vd-inventory-admin .wide{grid-column:1/-1}#vd-inventory-admin button{padding:12px 18px;background:#9d895f;color:#171714;border:0;border-radius:7px;font-weight:700}#vdAdminMessage{margin-top:10px;color:#e0d2b3;min-height:18px}@media(max-width:600px){#vd-inventory-admin{padding:16px}#vd-inventory-admin .vd-admin-grid{grid-template-columns:1fr}#vd-inventory-admin .wide{grid-column:auto}}</style>
 </head>
 <body>
 <div class="shell">
@@ -228,7 +229,16 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display
       <div class="finder-results" id="recordFinderResults" aria-live="polite"><div class="finder-empty">作品名やアーティスト名を入力してください。</div></div>
     </section>
 
-    <section class="section-head">
+    <section id="vd-inventory-admin" aria-labelledby="vd-inventory-admin-title"><div class="finder-kicker">VINYL DIG · PRIVATE OPERATIONS</div><h2 id="vd-inventory-admin-title">RECORD SHOP INVENTORY ADMIN</h2><p>管理者専用。確認できた店舗取扱情報を登録します。公開チェックなしは下書き保存です。在庫ありの公開には確認日時と情報ソースURLが必須です。</p><form id="vdInventoryAdminForm"><div class="vd-admin-grid">
+<label class="wide">作品<select id="vdAdminRecord" required><option value="">作品データを読み込み中…</option></select></label>
+<label>都市<select id="vdAdminMap"><option value="kyoto">KYOTO</option><option value="tokyo">TOKYO</option></select></label>
+<label>状況<select id="vdAdminStatus"><option value="unverified">確認中</option><option value="in_stock">在庫あり（確認済み）</option><option value="previously_carried">過去に取扱あり</option><option value="out_of_stock">現在在庫なし</option></select></label>
+<label>店舗ID（地図の既存ID）<input id="vdAdminShopId" required placeholder="例：sirpass"></label><label>店舗名<input id="vdAdminShopName" required placeholder="地図に表示される店舗名"></label>
+<label class="wide">店舗住所<input id="vdAdminAddress"></label><label>レコード状態<input id="vdAdminCondition" placeholder="中古 / NM など"></label><label>価格（円）<input id="vdAdminPrice" type="number" min="0" step="1"></label>
+<label>購入ページURL<input id="vdAdminPurchase" type="url" placeholder="https://..."></label><label>店舗マップURL（任意）<input id="vdAdminMapUrl" type="url" placeholder="未入力なら店舗IDから自動生成"></label>
+<label>確認日時<input id="vdAdminChecked" type="datetime-local"></label><label class="wide">確認元URL（公開時必須）<input id="vdAdminSource" type="url" placeholder="https://..."></label>
+<label class="wide">備考<textarea id="vdAdminNotes"></textarea></label><label class="wide"><span><input id="vdAdminPublish" type="checkbox" style="width:auto;margin-right:8px">検索結果に公開する</span></label><div class="wide"><button type="submit">SAVE INVENTORY ↗</button><div id="vdAdminMessage" role="status" aria-live="polite"></div></div></div></form></section>
+<section class="section-head">
       <h2>CHOOSE YOUR CITY</h2>
       <p>SIX CITIES · ONE RECORD CULTURE</p>
     </section>
