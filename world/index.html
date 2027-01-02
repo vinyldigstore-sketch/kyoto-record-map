@@ -183,7 +183,7 @@ h1{font-size:clamp(34px,4.4vw,56px);line-height:1.18;letter-spacing:-.035em;marg
 .finder-filter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:2px 0 4px}.finder-filter input,.finder-filter select{box-sizing:border-box;min-width:0;width:100%;padding:10px 11px;border:1px solid rgba(216,183,121,.3);border-radius:0;background:#11120f;color:#eee8dc;font:11px Arial,sans-serif}.finder-filter-count{font-size:9px;color:#aaa194;letter-spacing:.06em;margin:0 0 3px}
 @media(max-width:760px){.record-finder{margin:48px 0 56px;padding:22px 16px}.finder-heading h2{font-size:22px}.finder-heading p{font-size:10px}.finder-search input{padding:13px 11px;font-size:12px}.finder-search button{padding:0 13px;font-size:9px}.finder-result{grid-template-columns:1fr;gap:12px}.finder-shops{grid-column:auto}.finder-shop{align-items:flex-start;flex-direction:column}.finder-shop-links{justify-content:flex-start}.finder-mark{font-size:8px}}
 
-</style>
+\n.finder-stock-evidence{display:block;margin-top:6px;color:#c7c0b1;font-size:10px;line-height:1.7;overflow-wrap:anywhere}\n</style>
 <style id="vd-hide-visible-scrollbars">
 /* Hide visible scrollbar tracks/thumbs while preserving scrolling */
 html, body, * { scrollbar-width: none !important; }
@@ -576,7 +576,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
     }
    }catch(error){console.warn('[VINYL DIG shop site discovery]',source.city,error);}
   }
-  const unique=new Map();found.forEach(s=>{if(s.url&&!unique.has(s.city+':'+s.id))unique.set(s.city+':'+s.id,s);});
+  const unique=new Map();found.forEach(s=>{try{const u=new URL(s.url);const host=u.hostname.toLowerCase().replace(/^www\\./,'');if(!['http:','https:'].includes(u.protocol)||/(^|\\.)(instagram\\.com|facebook\\.com|m\\.facebook\\.com|tiktok\\.com|x\\.com|twitter\\.com|linktr\\.ee|lit\\.link)$/i.test(host))return;if(!unique.has(s.city+':'+s.id))unique.set(s.city+':'+s.id,s);}catch{}});
   shopSitesCache=[...unique.values()];return shopSitesCache;
  }
  function renderLiveResults(record,live){
@@ -593,8 +593,8 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   live.forEach(item=>{
    const row=document.createElement('div');row.className='finder-shop';
    const info=document.createElement('div');
-   const status=item.availability_status==='in_stock'?'在庫表示あり':'在庫未確認';
-   info.innerHTML='<strong>'+esc(item.shop_name)+'</strong><small>'+esc(item.map_id==='kyoto'?'KYOTO':'TOKYO')+' · '+esc(item.title||'公式サイトの商品ページ')+'</small><span class="finder-status '+(item.availability_status==='in_stock'?'is-stock':'is-muted')+'">'+status+'</span>';
+   const status=item.availability_status==='in_stock'?'商品ページに在庫あり表示':'在庫未確認';
+   info.innerHTML='<strong>'+esc(item.shop_name)+'</strong><small>'+esc(item.map_id==='kyoto'?'KYOTO':'TOKYO')+' · '+esc(item.title||'公式サイトの商品ページ')+'</small><span class="finder-status '+(item.availability_status==='in_stock'?'is-stock':'is-muted')+'">'+status+'</span>'+(item.snippet?'<small class="finder-stock-evidence">確認できた掲載文：'+esc(item.snippet)+'</small>':'<small class="finder-stock-evidence">在庫を裏付ける掲載文は取得できませんでした。</small>');
    const actions=document.createElement('div');actions.className='finder-shop-links';
    const product=document.createElement('a');product.href=item.product_url;product.target='_blank';product.rel='noopener';product.textContent='商品ページ ↗';actions.appendChild(product);
    const map=document.createElement('a');map.href=(cityMap[item.map_id]||cityMap.kyoto)+'?shop='+encodeURIComponent(item.shop_id);map.target='_blank';map.rel='noopener';map.textContent='地図で店舗を見る ↗';actions.appendChild(map);
