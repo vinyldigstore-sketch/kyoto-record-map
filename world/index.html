@@ -221,7 +221,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display
     </section>
 
     <section class="record-finder" id="record-finder" aria-labelledby="record-finder-title">
-      <div class="finder-heading"><div><div class="finder-kicker">VINYL DIG · RECORD DISCOVERY</div><h2 id="record-finder-title">WORLD MAP RECORD FINDER</h2><p>アルバムを検索して、京都・東京のレコードショップ情報へ。</p></div><span class="finder-mark">01 / FIND</span></div>
+      <div class="finder-heading"><div><div class="finder-kicker">VINYL DIG · RECORD DISCOVERY</div><h2 id="record-finder-title">WORLD MAP RECORD FINDER</h2><p>アルバムを検索して、登録店舗から世界各国のレコードショップ・オンラインストアまで探せます。</p></div><span class="finder-mark">01 / FIND</span></div>
       <form class="finder-search" id="recordFinderForm">
         <select id="recordFinderMode" aria-label="検索範囲" style="border:0;border-right:1px solid rgba(216,183,121,.35);background:#11150f;color:#d8c49a;padding:0 9px;font-size:10px"><option value="registered">登録店舗</option><option value="global">世界中の店舗・WEB</option></select>
         <input id="recordFinderQuery" type="search" placeholder="アーティスト名・アルバム名で検索" aria-label="アーティスト名・アルバム名で検索" autocomplete="off">
@@ -597,15 +597,15 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   box.innerHTML='<small>'+esc(record.genre||'VINYL DIG RECORD')+'</small><h3>'+esc(record.artist)+' — '+esc(record.album)+'</h3><p>VINYL DIG · 掲載作品</p>'+(record.article_url?'<a href="'+esc(record.article_url)+'" target="_blank" rel="noopener">記事を読む ↗</a>':'');
   card.appendChild(box);
   const section=document.createElement('div');section.className='finder-shops';
-  const heading=document.createElement('div');heading.className='finder-shops-title';heading.textContent=live.some(x=>x.match_type==='global_web')?'GLOBAL WEB MATCHES · REGISTERED & UNREGISTERED SHOPS':'LIVE MATCHES · OFFICIAL SHOP WEBSITES';section.appendChild(heading);
-  const meta=document.createElement('p');meta.className='finder-status is-muted';meta.textContent='検索時点で公式サイト上に作品名が見つかった店舗のみ表示しています。';section.appendChild(meta);
+  const heading=document.createElement('div');heading.className='finder-shops-title';heading.textContent=diagnostics.mode==='global'?'WORLDWIDE RECORD SHOP & WEB RESULTS':'LIVE MATCHES · OFFICIAL SHOP WEBSITES';section.appendChild(heading);
+  const meta=document.createElement('p');meta.className='finder-status is-muted';meta.textContent=diagnostics.mode==='global'?'世界各国のレコードショップ・オンラインストアの公開商品ページを検索しています。':'検索時点で公式サイト上に作品名が見つかった店舗のみ表示しています。';section.appendChild(meta);
   if(!live.length){
-   const empty=document.createElement('div');empty.className='finder-empty';empty.textContent='今回の商品ページは確認できませんでした。登録店舗：'+(diagnostics.shops_received??diagnostics.shops_checked??'不明')+'店舗／公式サイト検索可能：'+(diagnostics.shops_checked??'不明')+'店舗／検索失敗：'+(diagnostics.failed_searches??'不明')+'件。公式URL未登録の店舗は検索対象に含まれていません。';section.appendChild(empty);
+   const empty=document.createElement('div');empty.className='finder-empty';empty.textContent=diagnostics.mode==='global'?'商品ページ候補は確認できませんでした。検索エンジン取得結果：'+(diagnostics.search_results??'不明')+'件／検索失敗：'+(diagnostics.failed_searches??'不明')+'件。検索語を変えて再度お試しください。':'今回の商品ページは確認できませんでした。登録店舗：'+(diagnostics.shops_received??diagnostics.shops_checked??'不明')+'店舗／公式サイト検索可能：'+(diagnostics.shops_checked??'不明')+'店舗／検索失敗：'+(diagnostics.failed_searches??'不明')+'件。公式URL未登録の店舗は検索対象に含まれていません。';section.appendChild(empty);
   }
   live.forEach(item=>{
    const row=document.createElement('div');row.className='finder-shop';
    const info=document.createElement('div');
-   const status=item.availability_status==='in_stock'?'商品ページに在庫あり表示':'在庫未確認';
+   const status=item.availability_status==='in_stock'?'商品ページに在庫あり表示':item.availability_status==='out_of_stock'?'売り切れ表示':'在庫未確認';
    info.innerHTML='<strong>'+esc(item.shop_name)+'</strong><small>'+esc(item.map_id==='kyoto'?'KYOTO':'TOKYO')+' · '+esc(item.title||'公式サイトの商品ページ')+'</small><span class="finder-status '+(item.availability_status==='in_stock'?'is-stock':'is-muted')+'">'+status+'</span>'+(item.snippet?'<small class="finder-stock-evidence">確認できた掲載文：'+esc(item.snippet)+'</small>':'<small class="finder-stock-evidence">在庫を裏付ける掲載文は取得できませんでした。</small>');
    const actions=document.createElement('div');actions.className='finder-shop-links';
    const product=document.createElement('a');product.href=item.product_url;product.target='_blank';product.rel='noopener';product.textContent='商品ページ ↗';actions.appendChild(product);
@@ -635,7 +635,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
     all.push(card);
    }
    results.replaceChildren();
-   const count=document.createElement('p');count.className='finder-count';count.textContent=matches.length+'作品が見つかりました · '+(mode==='global'?'全店舗・ウェブ検索':'登録店舗検索');results.appendChild(count);
+   const count=document.createElement('p');count.className='finder-count';count.textContent=matches.length+'作品が見つかりました · '+(mode==='global'?'世界中の店舗・WEB検索':'登録店舗検索');results.appendChild(count);
    all.forEach(card=>results.appendChild(card));
   }catch(error){
    results.innerHTML='<div class="finder-empty">リアルタイム検索に接続できませんでした。APIキー登録と検索サービスの利用状況を確認してください。</div>';
