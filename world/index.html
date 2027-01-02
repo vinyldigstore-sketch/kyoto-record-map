@@ -579,7 +579,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   const unique=new Map();found.forEach(s=>{try{const u=new URL(s.url);const host=u.hostname.toLowerCase().replace(/^www\\./,'');if(!['http:','https:'].includes(u.protocol)||/(^|\\.)(instagram\\.com|facebook\\.com|m\\.facebook\\.com|tiktok\\.com|x\\.com|twitter\\.com|linktr\\.ee|lit\\.link)$/i.test(host))return;if(!unique.has(s.city+':'+s.id))unique.set(s.city+':'+s.id,s);}catch{}});
   shopSitesCache=[...unique.values()];return shopSitesCache;
  }
- function renderLiveResults(record,live){
+ function renderLiveResults(record,live,diagnostics={}){
   const card=document.createElement('article');card.className='finder-result';
   const box=document.createElement('div');box.className='finder-record';
   box.innerHTML='<small>'+esc(record.genre||'VINYL DIG RECORD')+'</small><h3>'+esc(record.artist)+' — '+esc(record.album)+'</h3><p>VINYL DIG · 掲載作品</p>'+(record.article_url?'<a href="'+esc(record.article_url)+'" target="_blank" rel="noopener">記事を読む ↗</a>':'');
@@ -588,7 +588,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   const heading=document.createElement('div');heading.className='finder-shops-title';heading.textContent='LIVE MATCHES · OFFICIAL SHOP WEBSITES';section.appendChild(heading);
   const meta=document.createElement('p');meta.className='finder-status is-muted';meta.textContent='検索時点で公式サイト上に作品名が見つかった店舗のみ表示しています。';section.appendChild(meta);
   if(!live.length){
-   const empty=document.createElement('div');empty.className='finder-empty';empty.textContent='今回の検索では、京都・東京の登録店舗公式サイト上に作品ページを確認できませんでした。取扱店舗が存在しないという意味ではありません。';section.appendChild(empty);
+   const empty=document.createElement('div');empty.className='finder-empty';empty.textContent='今回の検索では商品ページを確認できませんでした。検索対象：${diagnostics.shops_checked??"不明"}店舗／検索失敗：${diagnostics.failed_searches??"不明"}件。取扱店舗が存在しないという意味ではありません。';section.appendChild(empty);
   }
   live.forEach(item=>{
    const row=document.createElement('div');row.className='finder-shop';
@@ -618,7 +618,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
     const {data,error}=await db.functions.invoke('record-shop-live-search',{body:{artist:record.artist,album:record.album,shops}});
     if(error)throw error;
     if(data?.error)throw new Error(data.error);
-    const card=renderLiveResults(record,Array.isArray(data?.results)?data.results:[]);
+    const card=renderLiveResults(record,Array.isArray(data?.results)?data.results:[],data||{});
     all.push(card);
    }
    results.replaceChildren();
