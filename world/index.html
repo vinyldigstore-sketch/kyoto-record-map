@@ -571,12 +571,23 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
      const re=/\{id:'([^']+)',name:'([^']+)',area:'([^']*)'[\s\S]*?url:'(https?:[^']*)'/g;let m;
      while((m=re.exec(html))!==null)found.push({city:source.city,id:m[1],name:m[2],area:m[3],url:m[4]});
     }else{
-     const re=/"id"\s*:\s*"([^"]+)"[\s\S]*?"name"\s*:\s*"([^"]+)"[\s\S]*?"area"\s*:\s*"([^"]*)"[\s\S]*?"url"\s*:\s*"(https?:[^"]*)"/g;let m;
-     while((m=re.exec(html))!==null)found.push({city:source.city,id:m[1],name:m[2],area:m[3],url:m[4]});
+     const start=html.indexOf('const shops = [');
+     const finish=start>=0?html.indexOf('];',start):-1;
+     if(start>=0&&finish>start){
+      const block=html.slice(start,finish);
+      const objects=block.match(/\{[\s\S]*?\n  \}/g)||[];
+      for(const object of objects){
+       const id=object.match(/"id"\s*:\s*"([^"]+)"/);
+       const name=object.match(/"name"\s*:\s*"([^"]+)"/);
+       const area=object.match(/"area"\s*:\s*"([^"]*)"/);
+       const url=object.match(/"url"\s*:\s*"(https?:[^"]*)"/);
+       if(id&&name&&area)found.push({city:source.city,id:id[1],name:name[1],area:area[1],url:url?url[1]:''});
+      }
+     }
     }
    }catch(error){console.warn('[VINYL DIG shop site discovery]',source.city,error);}
   }
-  const unique=new Map();found.forEach(s=>{try{const u=new URL(s.url);const host=u.hostname.toLowerCase().replace(/^www\\./,'');if(!['http:','https:'].includes(u.protocol)||/(^|\\.)(instagram\\.com|facebook\\.com|m\\.facebook\\.com|tiktok\\.com|x\\.com|twitter\\.com|linktr\\.ee|lit\\.link)$/i.test(host))return;if(!unique.has(s.city+':'+s.id))unique.set(s.city+':'+s.id,s);}catch{}});
+  const unique=new Map();found.forEach(s=>{if(!unique.has(s.city+':'+s.id))unique.set(s.city+':'+s.id,s);});
   shopSitesCache=[...unique.values()];return shopSitesCache;
  }
  function renderLiveResults(record,live,diagnostics={}){
