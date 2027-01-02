@@ -599,7 +599,7 @@ document.querySelectorAll("[data-city-card]").forEach(el=>{
   const heading=document.createElement('div');heading.className='finder-shops-title';heading.textContent='LIVE MATCHES · OFFICIAL SHOP WEBSITES';section.appendChild(heading);
   const meta=document.createElement('p');meta.className='finder-status is-muted';meta.textContent='検索時点で公式サイト上に作品名が見つかった店舗のみ表示しています。';section.appendChild(meta);
   if(!live.length){
-   const empty=document.createElement('div');empty.className='finder-empty';empty.textContent='今回の商品ページは確認できませんでした。検索対象：'+(diagnostics.shops_checked??'不明')+'店舗／検索失敗：'+(diagnostics.failed_searches??'不明')+'件。取扱店舗が存在しないという意味ではありません。';section.appendChild(empty);
+   const empty=document.createElement('div');empty.className='finder-empty';empty.textContent='今回の商品ページは確認できませんでした。登録店舗：'+(diagnostics.shops_received??diagnostics.shops_checked??'不明')+'店舗／公式サイト検索可能：'+(diagnostics.shops_checked??'不明')+'店舗／検索失敗：'+(diagnostics.failed_searches??'不明')+'件。公式URL未登録の店舗は検索対象に含まれていません。';section.appendChild(empty);
   }
   live.forEach(item=>{
    const row=document.createElement('div');row.className='finder-shop';
